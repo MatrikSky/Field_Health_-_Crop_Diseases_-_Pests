@@ -298,10 +298,10 @@ Modden er realistisk, men tilgivende for avslappet spilling: en trussel dekker a
         <text name="fh_help_intro_05" text="Viktige tall" />
         <text name="fh_help_intro_06" text="Standardverdier. Administratoren kan endre hver av dem i innstillingene (siste kolonne)." />
         <text name="fh_help_intro_08" text="Hvor du sjekker åkrene dine" />
-        <text name="fh_help_intro_09" text="– Åkerinfoboksen (mens du er på en åker): trusler med stadiet sitt, risikoen og hovedårsaken, åkerens vern.
+        <text name="fh_help_intro_09" text="– Boksen «Sykdommer og skadedyr» nederst til høyre (mens du er på en åker): trusler og stadiet deres, risikoen og hovedårsaken, åkerens vern, ødelagt avling.
 – Kart (ESC &gt; Kart &gt; Plantevern): fem lag – vern, sykdommer, skadedyr, sykdomstyper og skadedyrtyper.
 – Minikart: bytt lag med venstre Alt + \.
-– Varsler: om en ny trussel, om det alvorlige stadiet og om en trussel som kom fra en naboåker.
+– Varsler: om en ny trussel, om det alvorlige stadiet og om en trussel som kom fra en naboåker. De vises i panelet nederst på skjermen og blir stående til du lukker dem med venstre museknap.
 En syk vekst ser normal ut i spillet, så trusler ser du bare disse stedene og ikke på plantene. Korte tips nederst på skjermen viser deg vei steg for steg (du kan slå dem av i innstillingene)." />
         <text name="fh_help_origin" text="Hvor truslene kommer fra" />
         <text name="fh_help_origin_01" text="Hver spilleråker med en voksende avling kan få høyst én sykdom og én sort skadedyr per sesong. NPC-åkre, poppel og fangvekster får aldri trusler; eng, gress, kløver og luserne bare når det er slått på i innstillingene. Bananer og kaffe fra DLC-en Beans &amp; Alpacas har egne sykdommer i DLC-en, så modden lar dem være.
@@ -359,21 +359,22 @@ En trussel dukker ikke opp på en tilfeldig dag. Hver dag regner modden ut smitt
 – Med kortere vern fra sprøyting (innstilling) slutter vernet av hele åkeren så lenge etter den siste sprøytingen." />
         <text name="fh_help_map" text="Kart og åkerinfo" />
         <text name="fh_help_map_01" text="Åkerinfoboksen" />
-        <text name="fh_help_map_02" text="Mens du er på en åker, viser åkerinfoboksen:
+        <text name="fh_help_map_02" text="Mens du er på en åker, viser boksen «Sykdommer og skadedyr» nederst til høyre, ved siden av spillets åkerinfo:
 – Sykdom og Skadedyr: den aktive trusselen og stadiet (lett, middels, alvorlig),
 – Sykdomsrisiko og Skadedyrrisiko: lav, normal, forhøyet eller høy, og fra forhøyet også hovedårsaken,
 – Sykdomsvern og Skadedyrvern: hvor mye av åkeren som er sprøytet,
-– et tips om hvilket middel som bekjemper trusselen." />
+– et tips om hvilket middel som bekjemper trusselen.
+– Ødelagt avling: hvor mye avling det alvorlige stadiet har ødelagt denne sesongen (areal og andel av åkeren)." />
         <text name="fh_help_map_03" text="Kart" />
         <text name="fh_help_map_04" text="Velg siden «Plantevern» i ESC &gt; Kart. Under tittelen bytter en annen velger med piler mellom fem lag. Et klikk på et punkt i tegnforklaringen skjuler det på kartet. Bare åkre på gården din med en voksende avling vises. Klikk på et jordstykke for å se truslene og vernet på åkrene der. Åkre med en vekst som ikke kan få trusler (f.eks. eng, gress og fangvekster eller en vekst som er slått av i innstillingene) vises ikke, og på en åker delt mellom flere vekster ser du bare delen med sesongens vekst." />
         <text name="fh_help_map_06" text="Fargene til trusseltypene" />
         <text name="fh_help_map_08" text="Minikart" />
-        <text name="fh_help_map_09" text="Venstre Alt + \ bytter laget på minikartet: vern, sykdommer, skadedyr og ingen lag. Du kan endre tastene under spillet i ESC &gt; Innstillinger &gt; Kontroller, punktet «Field Health – plantevernlag på minikartet» (hovedmenyen viser ikke taster for modder, fordi modder lastes med lagringen). Når du sprøyter soppmiddel eller insektmiddel og minikartets lag er slått av, slår vernlaget seg på av seg selv og forsvinner noen sekunder etter at du slår av sprøyta. Trykker du på tasten mens du sprøyter, blir valget ditt stående." />
+        <text name="fh_help_map_09" text="Venstre Alt + \ bytter laget på minikartet: vern, sykdommer, skadedyr og ingen lag. Du kan endre tastene under spillet i ESC &gt; Innstillinger &gt; Kontroller, punktet «Field Health – plantevernlag på minikartet» (hovedmenyen viser ikke taster for modder, fordi modder lastes med lagringen). Når du sitter i en traktor med motoren i gang og en sprøyte med soppmiddel eller insektmiddel, og minikartets lag er slått av, slås vernlaget på av seg selv og forsvinner noen sekunder etter at du slår av motoren eller går ut av traktoren. Trykker du på tasten i mellomtiden, blir valget ditt stående. Hvert trykk på tasten viser lagets navn på skjermen." />
         <text name="fh_help_pf" text="Presisjonsgårdbruk" />
         <text name="fh_help_pf_01" text="Med Presisjonsgårdbruk fungerer Field Health som en utvidelse av det og bruker jordkartene. I stedet for gjødsling generelt teller nitrogenet sammenlignet med målet, og i stedet for kalking generelt jordens pH." />
         <text name="fh_help_pf_03" text="Det beste vernet er det samme arbeidet du gjør for avlingen: gjødsling til målet, kalking til optimal pH og fangvekster. Konsollkommandoen fhPrecisionFarming skriver i loggen hvordan modden leser data fra Presisjonsgårdbruk." />
         <text name="fh_help_settings" text="Innstillinger" />
-        <text name="fh_help_settings_01" text="Du finner innstillingene for modden i ESC &gt; Innstillinger, på en egen fane, «Field Health», delt inn i deler. De lagres med lagringen. Alle spillere ser dem, men i flerspiller kan bare administratoren endre dem (på en dedikert server logger du først inn som administrator). Hold pekeren over et valg for å se beskrivelsen. Delen «Vekster» slår av trusler for utvalgte vekster på kartet. Delen «Tips» er egen for hver spiller og lagres ikke i det lagrede spillet: den slår de korte tipsene nederst på skjermen av eller på, stiller inn hvor ofte de kommer, og lar deg starte dem på nytt." />
+        <text name="fh_help_settings_01" text="Du finner innstillingene for modden i ESC &gt; Innstillinger, på en egen fane, «Field Health», delt inn i deler. De lagres med lagringen. Alle spillere ser dem, men i flerspiller kan bare administratoren endre dem (på en dedikert server logger du først inn som administrator). Hold pekeren over et valg for å se beskrivelsen. Delen «Vekster» slår av trusler for utvalgte vekster på kartet. Delen «Tips» er egen for hver spiller og lagres ikke i det lagrede spillet: den slår de korte tipsene nederst på skjermen av eller på, stiller inn hvor ofte de kommer, og lar deg starte dem på nytt. Der velger du også hvordan varsler om trusler vises: i panelet nederst på skjermen, som et lite varsel fra spillet eller slått av. Tips og varsler i panelet lukker du med venstre museknap." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="En plan for friske åkre" />
         <text name="fh_help_tips_02" text="1. Gjødsle etter behov, kalk, og ikke så samme vekst to år på rad. Så en fangvekst mellom hovedvekstene.
@@ -489,6 +490,20 @@ Tipshistorikken til hver spiller ligger i spillerens spillprofil (modSettings/FS
         <text name="fh_tipThreat_pea_leaf_weevil" text="Ertesnutebiller er små gråbrune snutebiller som gnager halvrunde hakk i bladkantene hos erter, bønner og soya. Larvene deres spiser rotknollene i jorda, så plantene binder mindre nitrogen fra lufta. De er farligst i mai, ved oppspiring og de første bladene, i en varm vår. Risikoen øker når belgvekster følger etter belgvekster, og de bekjempes med insektmiddel." />
         <text name="fh_tipThreat_rootworm" text="Vestlig maisrotbille er en bille som forekommer sjelden, men er et av verdens farligste skadedyr i mais. Larvene spiser på røttene, så plantene faller og bøyer seg i en form som ligner en gåsehals, og de voksne billene skader griffelen på kolbene. Den gjør mest skade i juli og august, under blomstringen, i en varm og tørr sommer. Eggene overvintrer i jorda, så i mais etter mais øker risikoen mange ganger, og vekstskifte er det beste vernet. Skadedyret bekjempes med insektmiddel." />
         <text name="fh_tipThreat_ground_beetle" text="Kornløpebille er en bille som forekommer sjelden, men lokalt kan ødelegge unge kornåkrer. Larvene lever i loddrette ganger i jorda og drar om natten ned blad som de så tygger i stykker, så det blir igjen trådete rester som ligner blår. Den er farligst om høsten, særlig i oktober, når høstkornet spirer, og mindre om våren. Korn etter korn og dyrking uten pløying øker risikoen, og skadedyret bekjempes med insektmiddel." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: lukk tips" />
+        <text name="fh_tip_close" text="Lukk" />
+        <text name="fh_alert_title_new" text="Ny trussel" />
+        <text name="fh_alert_title_severe" text="Alvorlig trussel" />
+        <text name="fh_alert_title_many" text="Trusler på åkrene dine" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Sykdommer og skadedyr" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Varslenes stil" />
+        <text name="fh_setting_alertStyle_desc" text="Hvordan varsler om trusler på åkrene dine vises for deg: i panelet nederst på skjermen, som blir stående til du lukker det med venstre museknapp, som et lite varsel fra spillet øverst til høyre eller ikke i det hele tatt. Det gjelder bare deg og lagres ikke i spillet." />
+        <text name="fh_set_alertPanel" text="Panel" />
+        <text name="fh_set_alertSmall" text="Lite varsel" />
+        <text name="fh_hud_damage" text="Ødelagt avling" />
 
 
 

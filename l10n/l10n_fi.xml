@@ -298,10 +298,10 @@ Modi on realistinen mutta anteeksiantava rennolle pelaamiselle: uhka ei koskaan 
         <text name="fh_help_intro_05" text="Tärkeät luvut" />
         <text name="fh_help_intro_06" text="Oletusarvot. Ylläpitäjä voi muuttaa jokaista niistä asetuksissa (viimeinen sarake)." />
         <text name="fh_help_intro_08" text="Mistä tarkistat peltosi" />
-        <text name="fh_help_intro_09" text="– Peltotietoruutu (kun olet pellolla): uhat asteineen, riski ja sen pääsyy, pellon suojaus.
+        <text name="fh_help_intro_09" text="– Ruutu ”Taudit ja tuholaiset” oikeassa alakulmassa (kun olet pellolla): uhat asteineen, riski ja sen pääsyy, pellon suojaus, tuhoutunut kasvusto.
 – Kartta (ESC &gt; Kartta &gt; Kasvinsuojelu): viisi tasoa – suojaus, taudit, tuholaiset, tautilajit ja tuholaislajit.
 – Minikartta: vaihda tasoa näppäimillä vasen Alt + \.
-– Ilmoitukset: uudesta uhasta, vakavasta asteesta ja naapuripellolta tulleesta uhasta.
+– Ilmoitukset: uudesta uhasta, vakavasta asteesta ja naapuripellolta tulleesta uhasta. Ne näkyvät näytön alareunan paneelissa ja pysyvät, kunnes suljet ne hiiren vasemmalla painikkeella.
 Sairas kasvusto näyttää pelissä tavalliselta, joten uhat näet vain näistä paikoista etkä kasveista. Lyhyet vinkit näytön alareunassa opastavat sinua askel askeleelta (voit poistaa ne käytöstä asetuksissa)." />
         <text name="fh_help_origin" text="Mistä uhat tulevat" />
         <text name="fh_help_origin_01" text="Jokainen pelaajan pelto, jolla kasvaa kasvusto, voi saada kaudessa enintään yhden taudin ja yhden tuholaislajin. NPC-pellot, poppeli ja kerääjäkasvit eivät koskaan saa uhkia; niityt, nurmi, apila ja sinimailanen vain, jos se on asetuksissa sallittu. Beans &amp; Alpacas -DLC:n banaaneilla ja kahvilla on DLC:ssä omat tautinsa, joten modi ei koske niihin.
@@ -359,21 +359,22 @@ Uhka ei ilmaannu satunnaisena päivänä. Joka päivä modi laskee pellon tartun
 – Lyhyemmällä ruiskutuksen suojalla (asetus) koko pellon suojaus päättyy näin pitkän ajan kuluttua viimeisestä ruiskutuksesta." />
         <text name="fh_help_map" text="Kartta ja peltotiedot" />
         <text name="fh_help_map_01" text="Peltotietoruutu" />
-        <text name="fh_help_map_02" text="Kun olet pellolla, peltotietoruutu näyttää:
+        <text name="fh_help_map_02" text="Kun olet pellolla, oikean alakulman ruutu ”Taudit ja tuholaiset” pelin peltotietojen vieressä näyttää:
 – Tauti ja Tuholaiset: aktiivinen uhka ja sen aste (lievä, kohtalainen, vakava),
 – Tautiriski ja Tuholaisriski: matala, normaali, kohonnut tai korkea, ja kohonneesta alkaen myös pääsyy,
 – Tautisuojaus ja Tuholaissuojaus: kuinka suuri osa pellosta on ruiskutettu,
-– vihje siitä, mikä aine torjuu uhkaa." />
+– vihje siitä, mikä aine torjuu uhkaa.
+– Tuhoutunut kasvusto: kuinka paljon kasvustoa vakava aste on tuhonnut tällä kaudella (pinta-ala ja osuus pellosta)." />
         <text name="fh_help_map_03" text="Kartta" />
         <text name="fh_help_map_04" text="Valitse ESC &gt; Kartta -näkymässä sivu ”Kasvinsuojelu”. Sen otsikon alla toinen nuolilla varustettu valitsin vaihtaa viiden tason välillä. Selitteen kohdan napsauttaminen piilottaa sen kartalta. Vain tilasi pellot, joilla kasvaa kasvusto, näytetään. Napsauta maa-aluetta nähdäksesi sen peltojen uhat ja suojauksen. Pellot, joiden kasvi ei voi saada uhkia (esim. niityt, nurmi ja kerääjäkasvit tai asetuksissa käytöstä poistettu kasvi), eivät näy, ja useaan kasviin jaetulla pellolla näkyy vain kauden kasvin osa." />
         <text name="fh_help_map_06" text="Uhkalajien värit" />
         <text name="fh_help_map_08" text="Minikartta" />
-        <text name="fh_help_map_09" text="Vasen Alt + \ vaihtaa minikartan tasoa: suojaus, taudit, tuholaiset ja ei tasoa. Voit muuttaa näppäimiä pelin aikana kohdassa ESC &gt; Asetukset &gt; Ohjaimet, kohta ”Field Health – kasvinsuojelutaso minikartalla” (päävalikko ei näytä modien näppäimiä, koska modit ladataan tallennuksen mukana). Kun ruiskutat fungisidia tai insektisidiä minikartan tason ollessa pois päältä, suojaustaso käynnistyy itsestään ja katoaa muutama sekunti sen jälkeen, kun sammutat ruiskun. Jos painat näppäintä ruiskutuksen aikana, valintasi pysyy." />
+        <text name="fh_help_map_09" text="Vasen Alt + \ vaihtaa minikartan tasoa: suojaus, taudit, tuholaiset ja ei tasoa. Voit muuttaa näppäimiä pelin aikana kohdassa ESC &gt; Asetukset &gt; Ohjaimet, kohta ”Field Health – kasvinsuojelutaso minikartalla” (päävalikko ei näytä modien näppäimiä, koska modit ladataan tallennuksen mukana). Kun istut käynnissä olevassa traktorissa, jossa on fungisidia tai insektisidia sisältävä ruisku, ja minikartan taso on pois päältä, suojaustaso kytkeytyy päälle itsestään ja katoaa muutama sekunti sen jälkeen, kun sammutat moottorin tai nouset traktorista. Jos painat näppäintä sillä välin, valintasi pysyy. Jokainen näppäimen painallus näyttää tason nimen näytöllä." />
         <text name="fh_help_pf" text="Täsmäviljely" />
         <text name="fh_help_pf_01" text="Täsmäviljelyn kanssa Field Health toimii sen laajennuksena ja käyttää sen maaperäkarttoja. Yleisen lannoituksen sijaan lasketaan typpi tavoitteeseen verrattuna, ja yleisen kalkituksen sijaan maan pH." />
         <text name="fh_help_pf_03" text="Paras suoja on sama työ, jonka teet sadon eteen: lannoitus tavoitteeseen, kalkitus optimaaliseen pH:hon ja kerääjäkasvit. Konsolikomento fhPrecisionFarming kirjoittaa lokiin, miten modi lukee Täsmäviljelyn tietoja." />
         <text name="fh_help_settings" text="Asetukset" />
-        <text name="fh_help_settings_01" text="Modin asetukset löydät kohdasta ESC &gt; Asetukset, omalta ”Field Health” -välilehdeltä, joka on jaettu osioihin. Ne tallennetaan tallennuksen mukana. Jokainen pelaaja näkee ne, mutta moninpelissä vain ylläpitäjä voi muuttaa niitä (omistetulla palvelimella kirjaudu ensin sisään ylläpitäjänä). Vie osoitin vaihtoehdon päälle nähdäksesi sen kuvauksen. Osio ”Viljelykasvit” poistaa uhat käytöstä valituilta kartan kasveilta. Osio ”Vinkit” on jokaisella pelaajalla oma, eikä sitä tallenneta pelitallennukseen: se ottaa käyttöön tai poistaa käytöstä lyhyet vinkit näytön alareunassa, säätää niiden tiheyden ja antaa aloittaa ne alusta." />
+        <text name="fh_help_settings_01" text="Modin asetukset löydät kohdasta ESC &gt; Asetukset, omalta ”Field Health” -välilehdeltä, joka on jaettu osioihin. Ne tallennetaan tallennuksen mukana. Jokainen pelaaja näkee ne, mutta moninpelissä vain ylläpitäjä voi muuttaa niitä (omistetulla palvelimella kirjaudu ensin sisään ylläpitäjänä). Vie osoitin vaihtoehdon päälle nähdäksesi sen kuvauksen. Osio ”Viljelykasvit” poistaa uhat käytöstä valituilta kartan kasveilta. Osio ”Vinkit” on jokaisella pelaajalla oma, eikä sitä tallenneta pelitallennukseen: se ottaa käyttöön tai poistaa käytöstä lyhyet vinkit näytön alareunassa, säätää niiden tiheyden ja antaa aloittaa ne alusta. Siellä valitset myös, miten uhista kertovat ilmoitukset näytetään: näytön alareunan paneelissa, pelin pienenä ilmoituksena tai pois päältä. Paneelin vinkit ja ilmoitukset suljet hiiren vasemmalla painikkeella." />
         <text name="fh_help_tips" text="Vinkit" />
         <text name="fh_help_tips_01" text="Suunnitelma terveille pelloille" />
         <text name="fh_help_tips_02" text="1. Lannoita tarpeen mukaan, kalkitse äläkä kylvä samaa kasvia kahtena vuonna peräkkäin. Kylvä pääkasvien väliin kerääjäkasvi.
@@ -489,6 +490,20 @@ Jokaisen pelaajan vinkkihistoria on hänen peliprofiilissaan (modSettings/FS25_F
         <text name="fh_tipThreat_pea_leaf_weevil" text="Hernekärsäkkäät ovat pieniä harmaanruskeita kärsäkkäitä, jotka kalvavat puolipyöreitä loveja herneen, härkäpavun ja soijan lehtien reunoihin. Niiden toukat syövät maassa juurinystyröitä, jolloin kasvit sitovat vähemmän typpeä ilmasta. Ne ovat vaarallisimmillaan toukokuussa, taimettumisen ja ensimmäisten lehtien aikaan, lämpimänä keväänä. Riski kasvaa, kun palkokasvit seuraavat palkokasveja, ja niitä torjutaan insektisidilla." />
         <text name="fh_tipThreat_rootworm" text="Läntinen maissinjuurikuoriainen on kovakuoriainen, joka esiintyy harvoin mutta on yksi maailman vaarallisimmista maissin tuholaisista. Toukat syövät juuria, jolloin kasvit kaatuvat ja taipuvat hanhenkaulaa muistuttavaan muotoon, ja aikuiset kuoriaiset vioittavat tähkien luotteja. Se tekee eniten vahinkoa heinä- ja elokuussa, kukinnan aikana, lämpimänä ja kuivana kesänä. Munat talvehtivat maassa, joten maissi maissin jälkeen moninkertaistaa riskin ja viljelykierto on paras suoja. Tuholaista torjutaan insektisidilla." />
         <text name="fh_tipThreat_ground_beetle" text="Viljamaakiitäjäinen on kovakuoriainen, joka esiintyy harvoin mutta voi paikallisesti tuhota nuoria viljakasvustoja. Toukat elävät maassa pystysuorissa käytävissä ja vetävät öisin niihin lehtiä, joita ne sitten pureskelevat, jolloin jäljelle jää rohtimia muistuttavia kuituisia jäänteitä. Se on vaarallisimmillaan syksyllä, erityisesti lokakuussa, kun syysviljat taimettuvat, ja vähemmän keväällä. Vilja viljan jälkeen ja viljely ilman kyntöä lisäävät riskiä, ja tuholaista torjutaan insektisidilla." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: sulje vinkki" />
+        <text name="fh_tip_close" text="Sulje" />
+        <text name="fh_alert_title_new" text="Uusi uhka" />
+        <text name="fh_alert_title_severe" text="Vakava uhka" />
+        <text name="fh_alert_title_many" text="Uhat pelloillasi" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Taudit ja tuholaiset" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Ilmoitusten tyyli" />
+        <text name="fh_setting_alertStyle_desc" text="Miten pelloillasi olevista uhista kertovat ilmoitukset näytetään sinulle: näytön alareunan paneelissa, joka pysyy, kunnes suljet sen hiiren vasemmalla painikkeella, pelin pienenä ilmoituksena oikeassa yläkulmassa tai ei ollenkaan. Koskee vain sinua eikä tallennu pelitallennukseen." />
+        <text name="fh_set_alertPanel" text="Paneeli" />
+        <text name="fh_set_alertSmall" text="Pieni ilmoitus" />
+        <text name="fh_hud_damage" text="Tuhoutunut kasvusto" />
 
 
 

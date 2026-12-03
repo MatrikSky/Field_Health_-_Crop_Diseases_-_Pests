@@ -298,10 +298,10 @@ De mod is realistisch maar vergevingsgezind voor ontspannen spelen: een bedreigi
         <text name="fh_help_intro_05" text="Belangrijke getallen" />
         <text name="fh_help_intro_06" text="Standaardwaarden. De beheerder kan elk ervan in de instellingen veranderen (laatste kolom)." />
         <text name="fh_help_intro_08" text="Waar je je velden controleert" />
-        <text name="fh_help_intro_09" text="– Veldinfovenster (als je op een veld bent): bedreigingen met hun stadium, het risico en de belangrijkste oorzaak, de bescherming van het veld.
+        <text name="fh_help_intro_09" text="– Het venster “Ziekten en plagen” rechtsonder (als je op een veld bent): bedreigingen met hun ernst, het risico en de hoofdoorzaak, de bescherming van het veld, vernietigd gewas.
 – Kaart (ESC &gt; Kaart &gt; Gewasbescherming): vijf lagen – bescherming, ziekten, plagen, soorten ziekten en soorten plagen.
 – Minikaart: wissel de laag met linker Alt + \.
-– Meldingen: over een nieuwe bedreiging, over het ernstige stadium en over een bedreiging die van een naburig veld kwam.
+– Meldingen: over een nieuwe bedreiging, over het ernstige stadium en over een bedreiging die van een naburig veld kwam. Ze verschijnen in het paneel onderaan het scherm en blijven staan tot je ze sluit met de linkermuisknop.
 Een ziek gewas ziet er in de game gewoon uit, dus bedreigingen zie je alleen op deze plekken, niet aan de planten. Korte tips onder in beeld helpen je stap voor stap op weg (je kunt ze uitzetten in de instellingen)." />
         <text name="fh_help_origin" text="Waar bedreigingen vandaan komen" />
         <text name="fh_help_origin_01" text="Elk veld van een speler met een groeiend gewas kan per seizoen hooguit één ziekte en één soort plaag krijgen. Velden van NPC's, populier en groenbemesters krijgen nooit bedreigingen; weiden, gras, klaver en luzerne alleen als dat in de instellingen is ingeschakeld. Bananen en koffie uit de DLC Beans &amp; Alpacas hebben in de DLC hun eigen ziekten, dus de mod laat ze met rust.
@@ -359,21 +359,22 @@ Een bedreiging verschijnt niet op een willekeurige dag. Elke dag berekent de mod
 – Met een kortere bescherming door spuiten (instelling) eindigt de bescherming van het hele veld zo lang na de laatste bespuiting." />
         <text name="fh_help_map" text="Kaart en veldinfo" />
         <text name="fh_help_map_01" text="Veldinfovenster" />
-        <text name="fh_help_map_02" text="Als je op een veld bent, toont het veldinfovenster:
+        <text name="fh_help_map_02" text="Als je op een veld bent, toont het venster “Ziekten en plagen” rechtsonder, naast de veldinfo van het spel:
 – Ziekte en Plagen: de actieve bedreiging en haar stadium (licht, matig, ernstig),
 – Ziekterisico en Plaagrisico: laag, normaal, verhoogd of hoog, en vanaf verhoogd ook de belangrijkste oorzaak,
 – Bescherming tegen ziekten en Bescherming tegen plagen: hoeveel van het veld bespoten is,
-– een tip welk middel de bedreiging bestrijdt." />
+– een tip welk middel de bedreiging bestrijdt.
+– Vernietigd gewas: hoeveel gewas het ernstige stadium dit seizoen heeft vernietigd (oppervlakte en deel van het veld)." />
         <text name="fh_help_map_03" text="Kaart" />
         <text name="fh_help_map_04" text="Kies in ESC &gt; Kaart de pagina “Gewasbescherming”. Onder de titel wisselt een tweede keuzeschakelaar met pijlen tussen vijf lagen. Klik op een item van de legenda om het op de kaart te verbergen. Alleen velden van je boerderij met een groeiend gewas worden getoond. Klik op een perceel om de bedreigingen en de bescherming van de velden te zien. Velden met een gewas dat geen bedreigingen kan krijgen (bijv. weiland, gras en groenbemesters, of een gewas dat in de instellingen is uitgezet) worden niet getoond, en op een veld met meerdere gewassen zie je alleen het deel met het gewas van het seizoen." />
         <text name="fh_help_map_06" text="Kleuren van de soorten bedreigingen" />
         <text name="fh_help_map_08" text="Minikaart" />
-        <text name="fh_help_map_09" text="Linker Alt + \ wisselt de laag van de minikaart: bescherming, ziekten, plagen en geen laag. Je kunt de toetsen tijdens het spel veranderen in ESC &gt; Instellingen &gt; Besturing, item “Field Health – laag gewasbescherming op de minikaart” (het hoofdmenu toont geen toetsen van mods, omdat mods met de savegame worden geladen). Spuit je fungicide of insecticide terwijl de laag van de minikaart uit staat, dan gaat de beschermingslaag vanzelf aan en verdwijnt die een paar seconden nadat je de veldspuit uitzet. Druk je tijdens het spuiten op de toets, dan blijft jouw keuze staan." />
+        <text name="fh_help_map_09" text="Linker Alt + \ wisselt de laag van de minikaart: bescherming, ziekten, plagen en geen laag. Je kunt de toetsen tijdens het spel veranderen in ESC &gt; Instellingen &gt; Besturing, item “Field Health – laag gewasbescherming op de minikaart” (het hoofdmenu toont geen toetsen van mods, omdat mods met de savegame worden geladen). Als je in een draaiende trekker zit met een spuit met fungicide of insecticide en de minikaartlaag uit staat, gaat de beschermingslaag vanzelf aan en verdwijnt hij een paar seconden nadat je de motor uitzet of uitstapt. Druk je in de tussentijd op de toets, dan blijft jouw keuze staan. Elke druk op de toets toont de naam van de laag op het scherm." />
         <text name="fh_help_pf" text="Precisielandbouw" />
         <text name="fh_help_pf_01" text="Met Precisielandbouw werkt Field Health als uitbreiding ervan en gebruikt het de bodemkaarten. In plaats van bemesting in het algemeen telt de stikstof vergeleken met de streefwaarde, en in plaats van bekalking in het algemeen de pH van de bodem." />
         <text name="fh_help_pf_03" text="De beste bescherming is hetzelfde werk dat je voor de opbrengst doet: bemesten tot de streefwaarde, bekalken tot de optimale pH en groenbemesters. Het consolecommando fhPrecisionFarming schrijft in het logboek hoe de mod de gegevens van Precisielandbouw leest." />
         <text name="fh_help_settings" text="Instellingen" />
-        <text name="fh_help_settings_01" text="Je vindt de instellingen van de mod in ESC &gt; Instellingen, op een eigen tabblad “Field Health”, verdeeld in secties. Ze worden met de savegame opgeslagen. Elke speler ziet ze, maar in multiplayer kan alleen de beheerder ze veranderen (op een dedicated server log je eerst in als beheerder). Ga met de muis over een optie om de beschrijving te zien. Het onderdeel “Gewassen” zet bedreigingen voor bepaalde gewassen van de kaart uit. Het onderdeel “Tips” is per speler en wordt niet in de opgeslagen game bewaard: het zet de korte tips onder in beeld aan of uit, stelt in hoe vaak ze komen en laat je ze opnieuw starten." />
+        <text name="fh_help_settings_01" text="Je vindt de instellingen van de mod in ESC &gt; Instellingen, op een eigen tabblad “Field Health”, verdeeld in secties. Ze worden met de savegame opgeslagen. Elke speler ziet ze, maar in multiplayer kan alleen de beheerder ze veranderen (op een dedicated server log je eerst in als beheerder). Ga met de muis over een optie om de beschrijving te zien. Het onderdeel “Gewassen” zet bedreigingen voor bepaalde gewassen van de kaart uit. Het onderdeel “Tips” is per speler en wordt niet in de opgeslagen game bewaard: het zet de korte tips onder in beeld aan of uit, stelt in hoe vaak ze komen en laat je ze opnieuw starten. Daar kies je ook hoe meldingen over bedreigingen worden getoond: in het paneel onderaan het scherm, als kleine melding van het spel, of uit. Tips en meldingen in het paneel sluit je met de linkermuisknop." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="Een plan voor gezonde velden" />
         <text name="fh_help_tips_02" text="1. Bemest naar behoefte, bekalk en zaai niet twee jaar achter elkaar hetzelfde gewas. Zaai een groenbemester tussen de hoofdgewassen.
@@ -489,6 +490,20 @@ De tipgeschiedenis van elke speler staat in zijn spelprofiel (modSettings/FS25_F
         <text name="fh_tipThreat_pea_leaf_weevil" text="Bladrandkevers zijn kleine grijsbruine snuitkevers die halfronde happen uit de bladranden van erwten, bonen en soja vreten. Hun larven vreten in de bodem aan de wortelknolletjes, zodat de planten minder stikstof uit de lucht binden. Ze zijn het gevaarlijkst in mei, tijdens de opkomst en de eerste bladeren, in een warm voorjaar. Het risico stijgt als peulvruchten na peulvruchten staan, en ze worden bestreden met insecticide." />
         <text name="fh_tipThreat_rootworm" text="De westelijke maïswortelkever is een kever die zelden voorkomt, maar een van de gevaarlijkste maïsplagen ter wereld is. De larven vreten aan de wortels, zodat de planten omvallen en krom groeien in de vorm van een ganzenhals, en de volwassen kevers beschadigen de stijlen van de kolven. Hij richt de meeste schade aan in juli en augustus, tijdens de bloei, in een warme, droge zomer. De eitjes overwinteren in de bodem, dus in maïsmonocultuur neemt het risico vele malen toe en is vruchtwisseling de beste bescherming. De plaag wordt bestreden met insecticide." />
         <text name="fh_tipThreat_ground_beetle" text="De graanloopkever is een kever die zelden voorkomt, maar plaatselijk jonge graangewassen kan vernietigen. De larven leven in verticale gangen in de bodem en trekken ’s nachts bladeren naar binnen die ze vervolgens fijnkauwen, zodat er rafelige resten als vlas overblijven. Hij is het gevaarlijkst in het najaar, vooral in oktober, tijdens de opkomst van wintergraan, en minder in het voorjaar. Graan na graan en telen zonder ploegen verhogen het risico, en de plaag wordt bestreden met insecticide." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: tip sluiten" />
+        <text name="fh_tip_close" text="Sluiten" />
+        <text name="fh_alert_title_new" text="Nieuwe bedreiging" />
+        <text name="fh_alert_title_severe" text="Ernstige bedreiging" />
+        <text name="fh_alert_title_many" text="Bedreigingen op je velden" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Ziekten en plagen" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Stijl van meldingen" />
+        <text name="fh_setting_alertStyle_desc" text="Hoe meldingen over bedreigingen op je velden aan jou worden getoond: in het paneel onderaan het scherm, dat blijft staan tot je het sluit met de linkermuisknop, als kleine melding van het spel rechtsboven, of helemaal niet. Dit geldt alleen voor jou en wordt niet in de savegame opgeslagen." />
+        <text name="fh_set_alertPanel" text="Paneel" />
+        <text name="fh_set_alertSmall" text="Kleine melding" />
+        <text name="fh_hud_damage" text="Vernietigd gewas" />
 
 
 

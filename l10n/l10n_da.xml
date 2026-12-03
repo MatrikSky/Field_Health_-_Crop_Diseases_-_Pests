@@ -298,10 +298,10 @@ Modden er realistisk, men tilgivende over for afslappet spil: en trussel dækker
         <text name="fh_help_intro_05" text="Vigtige tal" />
         <text name="fh_help_intro_06" text="Standardværdier. Administratoren kan ændre hver af dem i indstillingerne (sidste kolonne)." />
         <text name="fh_help_intro_08" text="Hvor du tjekker dine marker" />
-        <text name="fh_help_intro_09" text="– Markinfoboksen (mens du er på en mark): trusler med deres stadie, risikoen og dens hovedårsag, markens beskyttelse.
+        <text name="fh_help_intro_09" text="– Boksen “Sygdomme og skadedyr” nederst til højre (mens du er på en mark): trusler og deres stadie, risikoen og dens hovedårsag, markens beskyttelse, ødelagt afgrøde.
 – Kort (ESC &gt; Kort &gt; Plantebeskyttelse): fem lag – beskyttelse, sygdomme, skadedyr, sygdomstyper og skadedyrstyper.
 – Minikort: skift lag med venstre Alt + \.
-– Meddelelser: om en ny trussel, om det alvorlige stadie og om en trussel, der kom fra en nabomark.
+– Meddelelser: om en ny trussel, om det alvorlige stadie og om en trussel, der kom fra en nabomark. De vises i panelet nederst på skærmen og bliver stående, til du lukker dem med venstre museknap.
 En syg afgrøde ser normal ud i spillet, så trusler ser du kun disse steder og ikke på planterne. Korte tips nederst på skærmen guider dig trin for trin (du kan slå dem fra i indstillingerne)." />
         <text name="fh_help_origin" text="Hvor truslerne kommer fra" />
         <text name="fh_help_origin_01" text="Hver spillermark med en voksende afgrøde kan højst få én sygdom og én slags skadedyr pr. sæson. NPC-marker, poppel og efterafgrøder får aldrig trusler; enge, græs, kløver og lucerne kun, når det er slået til i indstillingerne. Bananer og kaffe fra DLC'en Beans &amp; Alpacas har deres egne sygdomme i DLC'en, så modden lader dem være.
@@ -359,21 +359,22 @@ En trussel viser sig ikke på en tilfældig dag. Hver dag beregner modden smitte
 – Med en kortere sprøjtebeskyttelse (indstilling) slutter hele markens beskyttelse så længe efter den seneste sprøjtning." />
         <text name="fh_help_map" text="Kort og markinfo" />
         <text name="fh_help_map_01" text="Markinfoboksen" />
-        <text name="fh_help_map_02" text="Mens du er på en mark, viser markinfoboksen:
+        <text name="fh_help_map_02" text="Mens du er på en mark, viser boksen “Sygdomme og skadedyr” nederst til højre, ved siden af spillets markinfo:
 – Sygdom og Skadedyr: den aktive trussel og dens stadie (let, middel, alvorlig),
 – Sygdomsrisiko og Skadedyrsrisiko: lav, normal, forhøjet eller høj, og fra forhøjet også hovedårsagen,
 – Sygdomsbeskyttelse og Skadedyrsbeskyttelse: hvor meget af marken der er sprøjtet,
-– et tip om, hvilket middel der bekæmper truslen." />
+– et tip om, hvilket middel der bekæmper truslen.
+– Ødelagt afgrøde: hvor meget afgrøde det alvorlige stadie har ødelagt i denne sæson (areal og andel af marken)." />
         <text name="fh_help_map_03" text="Kort" />
         <text name="fh_help_map_04" text="Vælg siden “Plantebeskyttelse” under ESC &gt; Kort. Under dens titel skifter en anden vælger med pile mellem fem lag. Et klik på et punkt i signaturforklaringen skjuler det på kortet. Kun marker på din gård med en voksende afgrøde vises. Klik på et jordstykke for at se truslerne og beskyttelsen på dets marker. Marker med en afgrøde, der ikke kan få trusler (f.eks. enge, græs og efterafgrøder eller en afgrøde, der er slået fra i indstillingerne), vises ikke, og på en mark delt mellem flere afgrøder ses kun delen med sæsonens afgrøde." />
         <text name="fh_help_map_06" text="Farver på trusselstyperne" />
         <text name="fh_help_map_08" text="Minikort" />
-        <text name="fh_help_map_09" text="Venstre Alt + \ skifter minikortets lag: beskyttelse, sygdomme, skadedyr og intet lag. Du kan ændre tasterne under spillet i ESC &gt; Indstillinger &gt; Styring, punktet “Field Health – lag for plantebeskyttelse på minikortet” (hovedmenuen viser ikke mods' taster, fordi mods indlæses med det gemte spil). Når du sprøjter med svampemiddel eller insektmiddel, og minikortets lag er slået fra, tænder beskyttelseslaget af sig selv og forsvinder et par sekunder efter, at du slukker marksprøjten. Trykker du på tasten under sprøjtningen, bliver dit valg stående." />
+        <text name="fh_help_map_09" text="Venstre Alt + \ skifter minikortets lag: beskyttelse, sygdomme, skadedyr og intet lag. Du kan ændre tasterne under spillet i ESC &gt; Indstillinger &gt; Styring, punktet “Field Health – lag for plantebeskyttelse på minikortet” (hovedmenuen viser ikke mods' taster, fordi mods indlæses med det gemte spil). Når du sidder i en traktor med motoren i gang og en sprøjte med svampemiddel eller insektmiddel, og minikortets lag er slået fra, tænder beskyttelseslaget af sig selv og forsvinder nogle sekunder efter, at du slukker motoren eller stiger ud af traktoren. Trykker du på tasten imens, bliver dit valg stående. Hvert tryk på tasten viser lagets navn på skærmen." />
         <text name="fh_help_pf" text="Præcisionslandbrug" />
         <text name="fh_help_pf_01" text="Med Præcisionslandbrug fungerer Field Health som en udvidelse af det og bruger dets jordkort. I stedet for gødskning generelt tæller kvælstoffet sammenlignet med målet, og i stedet for kalkning generelt jordens pH." />
         <text name="fh_help_pf_03" text="Den bedste beskyttelse er det samme arbejde, du gør for udbyttet: gødskning til målet, kalkning til optimal pH og efterafgrøder. Konsolkommandoen fhPrecisionFarming skriver i loggen, hvordan modden aflæser data fra Præcisionslandbrug." />
         <text name="fh_help_settings" text="Indstillinger" />
-        <text name="fh_help_settings_01" text="Du finder moddens indstillinger under ESC &gt; Indstillinger på en egen fane, “Field Health”, delt op i afsnit. De gemmes med det gemte spil. Alle spillere kan se dem, men i multiplayer kan kun administratoren ændre dem (på en dedikeret server skal du først logge ind som administrator). Hold markøren over en mulighed for at se dens beskrivelse. Afsnittet “Afgrøder” slår trusler fra for udvalgte afgrøder på kortet. Afsnittet “Tips” er særskilt for hver spiller og gemmes ikke i det gemte spil: det slår de korte tips nederst på skærmen til eller fra, indstiller, hvor ofte de kommer, og lader dig starte dem forfra." />
+        <text name="fh_help_settings_01" text="Du finder moddens indstillinger under ESC &gt; Indstillinger på en egen fane, “Field Health”, delt op i afsnit. De gemmes med det gemte spil. Alle spillere kan se dem, men i multiplayer kan kun administratoren ændre dem (på en dedikeret server skal du først logge ind som administrator). Hold markøren over en mulighed for at se dens beskrivelse. Afsnittet “Afgrøder” slår trusler fra for udvalgte afgrøder på kortet. Afsnittet “Tips” er særskilt for hver spiller og gemmes ikke i det gemte spil: det slår de korte tips nederst på skærmen til eller fra, indstiller, hvor ofte de kommer, og lader dig starte dem forfra. Der vælger du også, hvordan meddelelser om trusler vises: i panelet nederst på skærmen, som en lille meddelelse fra spillet eller slået fra. Tips og meddelelser i panelet lukker du med venstre museknap." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="En plan for sunde marker" />
         <text name="fh_help_tips_02" text="1. Gød efter behov, kalk, og så ikke den samme afgrøde to år i træk. Så en efterafgrøde mellem hovedafgrøderne.
@@ -489,6 +490,20 @@ Hver spillers tip-historik ligger i spillerens spilprofil (modSettings/FS25_Fiel
         <text name="fh_tipThreat_pea_leaf_weevil" text="Ærtesnudebiller er små gråbrune snudebiller, som gnaver halvrunde hak i bladkanterne hos ærter, bønner og soja. Deres larver æder i jorden af rodknoldene, så planterne binder mindre kvælstof fra luften. De er farligst i maj, ved fremspiring og de første blade, i et varmt forår. Risikoen stiger, når bælgplanter følger efter bælgplanter, og de bekæmpes med insektmiddel." />
         <text name="fh_tipThreat_rootworm" text="Vestlig majsrodbille er en bille, som optræder sjældent, men er et af de farligste skadedyr i majs i verden. Larverne æder af rødderne, så planterne vælter og bøjer sig i en form som en gåsehals, og de voksne biller skader støvfanget på kolberne. Den gør mest skade i juli og august, under blomstringen, i en varm og tør sommer. Æggene overvintrer i jorden, så i majs efter majs stiger risikoen mange gange, og sædskifte er den bedste beskyttelse. Skadedyret bekæmpes med insektmiddel." />
         <text name="fh_tipThreat_ground_beetle" text="Kornløbebillen er en bille, som optræder sjældent, men lokalt kan ødelægge unge kornafgrøder. Larverne lever i lodrette gange i jorden og trækker om natten blade ned, som de bagefter tygger, så der bliver trevlede rester tilbage, der ligner blår. Den er farligst om efteråret, især i oktober, når vintersæden spirer frem, og mindre om foråret. Korn efter korn og dyrkning uden pløjning øger risikoen, og skadedyret bekæmpes med insektmiddel." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: luk tip" />
+        <text name="fh_tip_close" text="Luk" />
+        <text name="fh_alert_title_new" text="Ny trussel" />
+        <text name="fh_alert_title_severe" text="Alvorlig trussel" />
+        <text name="fh_alert_title_many" text="Trusler på dine marker" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Sygdomme og skadedyr" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Meddelelsernes stil" />
+        <text name="fh_setting_alertStyle_desc" text="Hvordan meddelelser om trusler på dine marker vises for dig: i panelet nederst på skærmen, som bliver stående, til du lukker det med venstre museknap, som en lille meddelelse fra spillet øverst til højre eller slet ikke. Det gælder kun dig og gemmes ikke i spillet." />
+        <text name="fh_set_alertPanel" text="Panel" />
+        <text name="fh_set_alertSmall" text="Lille meddelelse" />
+        <text name="fh_hud_damage" text="Ødelagt afgrøde" />
 
 
 

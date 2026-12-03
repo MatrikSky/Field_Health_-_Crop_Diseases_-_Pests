@@ -298,10 +298,10 @@ Mod je realistický, ale shovívavý k pohodovému hraní: napadení nikdy nezab
         <text name="fh_help_intro_05" text="Nejdůležitější čísla" />
         <text name="fh_help_intro_06" text="Výchozí hodnoty. Správce může každou z nich změnit v nastavení (poslední sloupec)." />
         <text name="fh_help_intro_08" text="Kde sledovat stav polí" />
-        <text name="fh_help_intro_09" text="– Panel informací o poli (když jsi na poli): napadení a jejich síla, riziko a jeho hlavní příčina, ochrana pole.
+        <text name="fh_help_intro_09" text="– Panel „Choroby a škůdci“ vpravo dole (když jsi na poli): napadení a jeho stupeň, riziko a jeho hlavní příčina, ochrana pole, zničený porost.
 – Mapa (ESC &gt; Mapa &gt; Ochrana rostlin): pět vrstev – ochrana, choroby, škůdci, druhy chorob a druhy škůdců.
 – Minimapa: vrstvu přepneš klávesami levý Alt + \.
-– Upozornění: na nové napadení, na silný stupeň a na napadení, které se přeneslo ze sousedního pole.
+– Upozornění: na nové napadení, na silný stupeň a na napadení, které se přeneslo ze sousedního pole. Objevují se v panelu dole na obrazovce a zůstanou, dokud je nezavřeš levým tlačítkem myši.
 Nemocná plodina vypadá ve hře normálně, takže napadení uvidíš jen na těchto místech, ne na rostlinách. Krátké tipy dole na obrazovce tě provedou krok za krokem (vypneš je v nastavení)." />
         <text name="fh_help_origin" text="Odkud se berou hrozby" />
         <text name="fh_help_origin_01" text="Každé pole hráče s rostoucí plodinou může za sezónu dostat nejvýš jednu chorobu a jeden druh škůdců. Pole NPC, topoly a meziplodiny nejsou napadeny nikdy; louky, tráva, jetel a vojtěška jen tehdy, když je to zapnuté v nastavení. Banány a káva z DLC Beans &amp; Alpacas mají v DLC vlastní choroby, proto je mod nechává být.
@@ -359,21 +359,22 @@ Napadení se neobjeví v náhodný den. Mod každý den spočítá infekční tl
 – Při kratší ochraně (nastavení) skončí ochrana celého pole tuto dobu po posledním postřiku." />
         <text name="fh_help_map" text="Mapa a informace o poli" />
         <text name="fh_help_map_01" text="Panel informací o poli" />
-        <text name="fh_help_map_02" text="Když jsi na poli, panel informací o poli ukazuje:
+        <text name="fh_help_map_02" text="Když jsi na poli, panel „Choroby a škůdci“ vpravo dole, vedle informací o poli ze hry, ukazuje:
 – Choroba a Škůdci: aktivní napadení a jeho sílu (slabé, střední, silné),
 – Riziko chorob a Riziko škůdců: nízké, běžné, zvýšené nebo vysoké, od zvýšeného i hlavní příčinu,
 – Ochrana – choroby a Ochrana – škůdci: jak velká část pole je postříkaná,
-– nápovědu, který přípravek proti napadení pomáhá." />
+– nápovědu, který přípravek proti napadení pomáhá.
+– Zničený porost: kolik porostu zničil silný stupeň v této sezóně (plocha a podíl pole)." />
         <text name="fh_help_map_03" text="Mapa" />
         <text name="fh_help_map_04" text="V ESC &gt; Mapa vyber stránku „Ochrana rostlin“. Pod jejím názvem druhý přepínač se šipkami přepíná mezi pěti vrstvami. Kliknutím na položku legendy ji na mapě skryješ. Zobrazují se jen pole tvé farmy s rostoucí plodinou. Klikni na pozemek, abys viděl napadení a ochranu jeho polí. Pole s plodinou, která nemůže dostat napadení (např. louky, tráva a meziplodiny nebo plodina vypnutá v nastavení), se nezobrazují a na poli rozděleném na více plodin je vidět jen část s plodinou sezóny." />
         <text name="fh_help_map_06" text="Barvy druhů napadení" />
         <text name="fh_help_map_08" text="Minimapa" />
-        <text name="fh_help_map_09" text="Levý Alt + \ přepíná vrstvu minimapy: ochrana, choroby, škůdci a žádná vrstva. Klávesy můžeš změnit během hry v ESC &gt; Nastavení &gt; Ovládání, položka „Field Health – vrstva ochrany rostlin na minimapě“ (hlavní menu klávesy modů neukazuje, protože se mody načítají až s uloženou hrou). Když stříkáš fungicid nebo insekticid a vrstva minimapy je vypnutá, vrstva ochrany se zapne sama a zmizí pár sekund po vypnutí postřikovače. Když během postřiku stiskneš klávesu, zůstane tvoje volba." />
+        <text name="fh_help_map_09" text="Levý Alt + \ přepíná vrstvu minimapy: ochrana, choroby, škůdci a žádná vrstva. Klávesy můžeš změnit během hry v ESC &gt; Nastavení &gt; Ovládání, položka „Field Health – vrstva ochrany rostlin na minimapě“ (hlavní menu klávesy modů neukazuje, protože se mody načítají až s uloženou hrou). Když sedíš v nastartovaném traktoru s postřikovačem s fungicidem nebo insekticidem a vrstva na minimapě je vypnutá, vrstva ochrany se zapne sama a zmizí několik sekund po vypnutí motoru nebo vystoupení z traktoru. Když mezitím stiskneš klávesu, zůstane tvoje volba. Každé stisknutí klávesy ukáže na obrazovce název vrstvy." />
         <text name="fh_help_pf" text="Přesné farmaření" />
         <text name="fh_help_pf_01" text="S Přesným farmařením funguje Field Health jako jeho rozšíření a používá jeho půdní mapy. Místo hnojení obecně se počítá dusík v porovnání s cílovou hodnotou a místo vápnění obecně pH půdy." />
         <text name="fh_help_pf_03" text="Nejlepší ochrana je stejná práce, kterou děláš pro výnos: hnojit na cílovou hodnotu, vápnit na optimální pH a sít meziplodiny. Příkaz konzole fhPrecisionFarming zapíše do logu, jak mod čte data Přesného farmaření." />
         <text name="fh_help_settings" text="Nastavení" />
-        <text name="fh_help_settings_01" text="Nastavení modu najdeš v ESC &gt; Nastavení, na vlastní záložce „Field Health“, rozdělené do sekcí. Ukládají se s uloženou hrou. Vidí je každý hráč, ale ve hře více hráčů je může měnit jen administrátor (na dedikovaném serveru se nejdřív přihlas jako administrátor). Najeď myší na volbu, abys viděl její popis. Sekce „Plodiny“ vypíná napadení vybraných plodin mapy. Sekce „Tipy“ má každý hráč vlastní a neukládá se do uložené hry: zapíná a vypíná krátké tipy dole na obrazovce, nastavuje jejich četnost a umožní je spustit znovu." />
+        <text name="fh_help_settings_01" text="Nastavení modu najdeš v ESC &gt; Nastavení, na vlastní záložce „Field Health“, rozdělené do sekcí. Ukládají se s uloženou hrou. Vidí je každý hráč, ale ve hře více hráčů je může měnit jen administrátor (na dedikovaném serveru se nejdřív přihlas jako administrátor). Najeď myší na volbu, abys viděl její popis. Sekce „Plodiny“ vypíná napadení vybraných plodin mapy. Sekce „Tipy“ má každý hráč vlastní a neukládá se do uložené hry: zapíná a vypíná krátké tipy dole na obrazovce, nastavuje jejich četnost a umožní je spustit znovu. Tam si také vybereš vzhled upozornění na hrozby: v panelu dole na obrazovce, jako malé oznámení hry, nebo vypnuto. Tipy a upozornění v panelu zavřeš levým tlačítkem myši." />
         <text name="fh_help_tips" text="Tipy" />
         <text name="fh_help_tips_01" text="Plán pro zdravá pole" />
         <text name="fh_help_tips_02" text="1. Hnoj podle potřeby, vápni a nesej stejnou plodinu dva roky po sobě. Mezi hlavní plodiny zařaď meziplodinu.
@@ -489,6 +490,20 @@ Historie tipů každého hráče je v jeho herním profilu (modSettings/FS25_Fie
         <text name="fh_tipThreat_pea_leaf_weevil" text="Listopasi jsou malí šedohnědí nosatci, kteří vykusují půlkruhové zářezy na okrajích listů hrachu, fazolu a sóji. Jejich larvy žerou v půdě hlízky na kořenech, takže rostliny hůř poutají dusík ze vzduchu. Nejnebezpečnější jsou v květnu, při vzcházení a v prvních listech, za teplého jara. Riziko roste, když se luskoviny pěstují po luskovinách, a hubí se insekticidem." />
         <text name="fh_tipThreat_rootworm" text="Bázlivec kukuřičný je brouk, který se objevuje vzácně, ale patří k nejnebezpečnějším škůdcům kukuřice na světě. Larvy žerou kořeny, takže rostliny poléhají a ohýbají se do tvaru husího krku, a dospělí brouci poškozují blizny palic. Nejvíc škod napáchá v červenci a srpnu, při kvetení, v teplém a suchém létě. Vajíčka přezimují v půdě, proto v monokultuře kukuřice riziko mnohonásobně roste a nejlepší ochranou je střídání plodin. Škůdce se hubí insekticidem." />
         <text name="fh_tipThreat_ground_beetle" text="Střevlík obilní je brouk, který se objevuje vzácně, ale místy dokáže zničit mladé porosty obilnin. Larvy žijí ve svislých norách v půdě a v noci do nich zatahují listy, které pak rozžvýkají, takže zůstávají roztřepené zbytky připomínající koudel. Nejnebezpečnější je na podzim, hlavně v říjnu, při vzcházení ozimů, a na jaře méně. Riziko zvyšují obilniny po obilninách a pěstování bez orby a škůdce se hubí insekticidem." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: zavřít tip" />
+        <text name="fh_tip_close" text="Zavřít" />
+        <text name="fh_alert_title_new" text="Nová hrozba" />
+        <text name="fh_alert_title_severe" text="Silná hrozba" />
+        <text name="fh_alert_title_many" text="Hrozby na tvých polích" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Choroby a škůdci" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Vzhled upozornění" />
+        <text name="fh_setting_alertStyle_desc" text="Jak se ti mají zobrazovat upozornění na hrozby na tvých polích: v panelu dole na obrazovce, který zůstane, dokud ho nezavřeš levým tlačítkem myši, jako malé oznámení hry vpravo nahoře, nebo vůbec. Týká se jen tebe a neukládá se do uložené hry." />
+        <text name="fh_set_alertPanel" text="Panel" />
+        <text name="fh_set_alertSmall" text="Malé oznámení" />
+        <text name="fh_hud_damage" text="Zničený porost" />
 
 
 

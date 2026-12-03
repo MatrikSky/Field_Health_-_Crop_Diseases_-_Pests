@@ -55,8 +55,8 @@ Twoje pola wreszcie żyją! Field Health dodaje do Farming Simulator 25 choroby 
 - 🧩 **Naturalne ogniska:** nieregularne łaty, które rosną, wysyłają z wiatrem małe nowe ogniska i mogą przeskoczyć na stykające się pole.
 - 💧 **Jeden oprysk leczy:** fungicyd albo insektycyd usuwa zagrożenie i chroni pole do zbioru. Pomocnik AI pryska tylko tam, gdzie trzeba, a uprawa gotowa do zbioru jest chroniona bez oprysku.
 - 🧴 **Prawdziwe środki:** butelki 1 l oraz bańki 5 l i 20 l z realistycznymi etykietami dwóch marek, Opryskex i MST.
-- 🗺️ **Przejrzysty podgląd:** strona mapy z pięcioma warstwami, warstwa na minimapie, która sama włącza się podczas oprysku, linie w panelu informacji o polu i powiadomienia.
-- 💡 **Podpowiedzi:** krótkie podpowiedzi na dole ekranu tłumaczą to, co w modzie nowe, opisują każdą chorobę i każdego szkodnika, gdy pierwszy raz pojawi się na Twoich polach, i pomagają w odpowiedniej chwili (gotowy opryskiwacz, oprysk, stadium silne). Każdy gracz może je wyłączyć albo zacząć od nowa.
+- 🗺️ **Przejrzysty podgląd:** strona mapy z pięcioma warstwami, warstwa na minimapie, która sama włącza się przy gotowym opryskiwaczu, własna sekcja w informacjach o polu i powiadomienia.
+- 💡 **Podpowiedzi:** krótkie podpowiedzi na dole ekranu tłumaczą to, co w modzie nowe, opisują każdą chorobę i każdego szkodnika, gdy pierwszy raz pojawi się na Twoich polach, i pomagają w odpowiedniej chwili (gotowy opryskiwacz, oprysk, stadium silne). Podpowiedź zostaje na ekranie, dopóki nie zamkniesz jej lewym przyciskiem myszy. Każdy gracz może je wyłączyć albo zacząć od nowa.
 - ⚙️ **34 ustawienia:** wyłączenie całego moda, chorób albo szkodników, spokojny start, szanse, tempo, rozrost, szkody, ochrona, dawki i ceny, wszystko w zakładce Field Health w menu gry. Admin może też wyłączyć zagrożenia wybranych upraw mapy.
 - 🌍 **20 języków:** język gry wybiera się automatycznie.
 - 🔌 **Dogaduje się z innymi:** Precision Farming, cebula z DLC Highlands Fishing, DLC Beans & Alpacas, mapy z modów, gra wieloosobowa i bezpieczne zapisy.
@@ -511,11 +511,12 @@ Kupisz je w sklepie w butelkach 1 l oraz w bańkach 5 l i 20 l. Postaw pojemnik 
 
 ### Panel informacji o polu
 
-Gdy jesteś na polu, panel informacji o polu pokazuje:
+Gdy jesteś na polu, mod pokazuje w prawym dolnym rogu własną sekcję **Choroby i szkodniki**, obok informacji o polu z gry i sekcji innych modów:
 
 - **Choroba** i **Szkodniki**: aktywne zagrożenie i jego stadium (słabe, średnie, silne),
 - **Ryzyko chorób** i **Ryzyko szkodników**: niskie, normalne, podwyższone albo wysokie, a od podwyższonego także główną przyczynę,
 - **Ochrona: choroby** i **Ochrona: szkodniki**: jaka część pola jest opryskana,
+- **Zniszczona uprawa**: ile uprawy zniszczyło w tym sezonie stadium silne (powierzchnia i część pola),
 - podpowiedź, który środek zwalcza zagrożenie.
 
 ### Mapa
@@ -557,11 +558,11 @@ W **ESC > Mapa** wybierz stronę **Ochrona roślin**. Tuż pod jej tytułem jest
 
 <kbd>Lewy Alt</kbd> + <kbd>&#92;</kbd> przełącza warstwę na minimapie: ochrona, choroby, szkodniki i bez warstwy. Klawisze zmienisz w trakcie gry w **ESC > Ustawienia > Sterowanie**, szukaj warstwy Field Health na minimapie. Menu główne nie pokazuje klawiszy modów, bo mody wczytują się dopiero z zapisem.
 
-Gdy pryskasz fungicydem albo insektycydem, a warstwa na minimapie jest wyłączona, warstwa ochrony włącza się sama i znika kilka sekund po wyłączeniu opryskiwacza. Jeśli w trakcie oprysku naciśniesz klawisz, zostaje Twój wybór.
+Gdy siedzisz w uruchomionym ciągniku z opryskiwaczem z fungicydem albo insektycydem, a warstwa na minimapie jest wyłączona, warstwa ochrony włącza się sama i znika kilka sekund po zgaszeniu silnika albo wyjściu z ciągnika. Jeśli w tym czasie naciśniesz klawisz, zostaje Twój wybór. Każde naciśnięcie klawisza pokazuje na ekranie nazwę warstwy.
 
 ### Powiadomienia
 
-Dostajesz powiadomienie o nowym zagrożeniu, o stadium silnym i o zagrożeniu, które przeszło z sąsiedniego pola. Trafiają do graczy gospodarstwa, do którego należy pole, każdy w swoim języku, i możesz je wyłączyć w ustawieniach.
+Dostajesz powiadomienie o nowym zagrożeniu, o stadium silnym i o zagrożeniu, które przeszło z sąsiedniego pola. Pojawia się w panelu na dole ekranu, tak jak podpowiedzi, i zostaje, dopóki nie zamkniesz go lewym przyciskiem myszy. Kilka powiadomień widać naraz. Trafiają do graczy gospodarstwa, do którego należy pole, każdy w swoim języku. Każdy gracz wybiera w sekcji *Podpowiedzi* ustawień, jak chce je dostawać: w panelu, jako mały komunikat gry albo wcale. Admin może też wyłączyć je wszystkim.
 
 <p align="right"><a href="#-spis-treści">⬆️ Wróć do spisu treści</a></p>
 
@@ -886,6 +887,6 @@ I dziękuję wszystkim, którzy grają w mod, zgłaszają błędy i dzielą się
 
 **Miłej gry i zdrowych pól!** 🌱
 
-<sub>Field Health 1.5.0.0 • autor: MatrikSky</sub>
+<sub>Field Health 1.6.0.0 • autor: MatrikSky</sub>
 
 </div>

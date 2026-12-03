@@ -298,10 +298,10 @@ Mod jest realistyczny, ale wyrozumiały dla swobodnej gry: zagrożenie nigdy nie
         <text name="fh_help_intro_05" text="Najważniejsze liczby" />
         <text name="fh_help_intro_06" text="Wartości domyślne. Każdą z nich administrator może zmienić w ustawieniach (ostatnia kolumna)." />
         <text name="fh_help_intro_08" text="Gdzie sprawdzić stan pól" />
-        <text name="fh_help_intro_09" text="– Panel informacji o polu (gdy jesteś na polu): zagrożenia z ich nasileniem, ryzyko i jego główna przyczyna, ochrona pola.
+        <text name="fh_help_intro_09" text="– Sekcja „Choroby i szkodniki” w prawym dolnym rogu (gdy jesteś na polu): zagrożenia z ich nasileniem, ryzyko i jego główna przyczyna, ochrona pola, zniszczona uprawa.
 – Mapa (ESC &gt; Mapa &gt; Ochrona roślin): pięć warstw – ochrona, choroby, szkodniki oraz rodzaje chorób i szkodników.
 – Minimapa: warstwę przełączasz klawiszami Lewy Alt + \.
-– Powiadomienia: o nowym zagrożeniu, o stadium silnym i o zagrożeniu, które przeszło z sąsiedniego pola.
+– Powiadomienia: o nowym zagrożeniu, o stadium silnym i o zagrożeniu, które przeszło z sąsiedniego pola. Pojawiają się w panelu na dole ekranu i zostają, dopóki nie zamkniesz ich lewym przyciskiem myszy.
 Chora uprawa wygląda w grze zwyczajnie, dlatego zagrożenia zobaczysz tylko w tych miejscach, a nie na roślinach. Krótkie podpowiedzi na dole ekranu poprowadzą Cię przez to krok po kroku (wyłączysz je w ustawieniach)." />
         <text name="fh_help_origin" text="Skąd się biorą zagrożenia" />
         <text name="fh_help_origin_01" text="Każde pole gracza z rosnącą uprawą może w jednym sezonie dostać najwyżej jedną chorobę i jeden rodzaj szkodników. Pola NPC, topola i poplony nie chorują, a łąki, trawy, koniczyna i lucerna – tylko po włączeniu tego w ustawieniach. Banany i kawa z DLC Beans &amp; Alpacas mają w DLC własne choroby, więc mod ich nie rusza.
@@ -359,21 +359,22 @@ Zagrożenie nie pojawia się w przypadkowym dniu. Każdego dnia mod liczy dla po
 – Przy krótszym czasie działania oprysku (ustawienie) ochrona całego pola wygasa po tym czasie od ostatniego oprysku." />
         <text name="fh_help_map" text="Mapa i informacje o polu" />
         <text name="fh_help_map_01" text="Panel informacji o polu" />
-        <text name="fh_help_map_02" text="Gdy jesteś na polu, panel informacji o polu pokazuje:
+        <text name="fh_help_map_02" text="Gdy jesteś na polu, sekcja „Choroby i szkodniki” w prawym dolnym rogu, obok informacji o polu z gry, pokazuje:
 – Choroba i Szkodniki: aktywne zagrożenie i jego nasilenie (słabe, średnie, silne),
 – Ryzyko chorób i Ryzyko szkodników: niskie, normalne, podwyższone lub wysokie, a od podwyższonego także główną przyczynę,
 – Ochrona – choroby i Ochrona – szkodniki: jaka część pola jest opryskana,
-– podpowiedź, czym zwalczyć zagrożenie." />
+– podpowiedź, czym zwalczyć zagrożenie.
+– Zniszczona uprawa: ile uprawy zniszczyło w tym sezonie stadium silne (powierzchnia i część pola)." />
         <text name="fh_help_map_03" text="Mapa" />
         <text name="fh_help_map_04" text="W menu ESC &gt; Mapa wybierz stronę „Ochrona roślin”. Pod jej tytułem drugi wybór ze strzałkami przełącza pięć warstw. Kliknięcie pozycji legendy ukrywa ją na mapie. Widać tylko pola Twojego gospodarstwa z rosnącą uprawą. Po kliknięciu farmlandu zobaczysz zagrożenia i ochronę jego pól. Pola z uprawą, która nie może chorować (np. łąki, trawy i poplony albo uprawa wyłączona w ustawieniach), nie są pokazywane, a na polu podzielonym na kilka upraw widać tylko część z uprawą sezonu." />
         <text name="fh_help_map_06" text="Kolory rodzajów zagrożeń" />
         <text name="fh_help_map_08" text="Minimapa" />
-        <text name="fh_help_map_09" text="Klawisze Lewy Alt + \ przełączają warstwę na minimapie: ochrona, choroby, szkodniki i brak warstwy. Skrót zmienisz w trakcie gry w menu ESC &gt; Ustawienia &gt; Sterowanie, w pozycji „Field Health – warstwa ochrony roślin na minimapie” (w menu głównym skrótów modów nie widać, bo mody wczytują się dopiero z zapisem gry). Gdy pryskasz fungicydem lub insektycydem, a warstwa na minimapie jest wyłączona, warstwa ochrony włącza się sama i znika kilka sekund po wyłączeniu opryskiwacza. Jeśli w trakcie oprysku naciśniesz klawisz, zostaje Twój wybór." />
+        <text name="fh_help_map_09" text="Klawisze Lewy Alt + \ przełączają warstwę na minimapie: ochrona, choroby, szkodniki i brak warstwy. Skrót zmienisz w trakcie gry w menu ESC &gt; Ustawienia &gt; Sterowanie, w pozycji „Field Health – warstwa ochrony roślin na minimapie” (w menu głównym skrótów modów nie widać, bo mody wczytują się dopiero z zapisem gry). Gdy siedzisz w uruchomionym ciągniku z opryskiwaczem z fungicydem lub insektycydem, a warstwa na minimapie jest wyłączona, warstwa ochrony włącza się sama i znika kilka sekund po zgaszeniu silnika albo wyjściu z ciągnika. Jeśli w tym czasie naciśniesz klawisz, zostaje Twój wybór. Każde naciśnięcie klawisza pokazuje na ekranie nazwę warstwy." />
         <text name="fh_help_pf" text="Precision Farming" />
         <text name="fh_help_pf_01" text="Jeśli masz Precision Farming, Field Health działa jak jego rozszerzenie i korzysta z jego map gleby. Zamiast ogólnego nawożenia liczy się wtedy azot w porównaniu z zaleceniem, a zamiast ogólnego wapnowania – pH gleby." />
         <text name="fh_help_pf_03" text="Najlepsza ochrona to ta sama praca, którą wykonujesz dla plonu: nawożenie zgodne z zaleceniem, wapnowanie do optymalnego pH i poplony. Komenda konsoli fhPrecisionFarming zapisuje w logu, jak mod odczytuje dane Precision Farming." />
         <text name="fh_help_settings" text="Ustawienia" />
-        <text name="fh_help_settings_01" text="Ustawienia moda znajdziesz w menu ESC &gt; Ustawienia, w osobnej zakładce „Field Health”, podzielonej na sekcje. Zapisują się razem z zapisem gry. Widzi je każdy gracz, ale w grze wieloosobowej zmienia je tylko administrator (na serwerze dedykowanym najpierw zaloguj się jako administrator). Po najechaniu na opcję zobaczysz jej opis. Sekcja „Uprawy” wyłącza zagrożenia na wybranych uprawach mapy. Sekcja „Podpowiedzi” jest osobna dla każdego gracza i nie trafia do zapisu gry: włącza krótkie podpowiedzi na dole ekranu, ustawia ich częstość i pozwala zacząć je od nowa." />
+        <text name="fh_help_settings_01" text="Ustawienia moda znajdziesz w menu ESC &gt; Ustawienia, w osobnej zakładce „Field Health”, podzielonej na sekcje. Zapisują się razem z zapisem gry. Widzi je każdy gracz, ale w grze wieloosobowej zmienia je tylko administrator (na serwerze dedykowanym najpierw zaloguj się jako administrator). Po najechaniu na opcję zobaczysz jej opis. Sekcja „Uprawy” wyłącza zagrożenia na wybranych uprawach mapy. Sekcja „Podpowiedzi” jest osobna dla każdego gracza i nie trafia do zapisu gry: włącza krótkie podpowiedzi na dole ekranu, ustawia ich częstość i pozwala zacząć je od nowa. Tam też wybierzesz wygląd powiadomień o zagrożeniach: w panelu na dole ekranu, jako mały komunikat gry albo wyłączone. Podpowiedzi i powiadomienia w panelu zamykasz lewym przyciskiem myszy." />
         <text name="fh_help_tips" text="Porady" />
         <text name="fh_help_tips_01" text="Plan na zdrowe pola" />
         <text name="fh_help_tips_02" text="1. Nawóź zgodnie z potrzebami, wapnuj i nie siej tej samej rośliny dwa lata z rzędu. Między uprawami wysiewaj poplon.
@@ -489,6 +490,20 @@ Historia podpowiedzi każdego gracza jest w jego profilu gry (modSettings/FS25_F
         <text name="fh_tipThreat_pea_leaf_weevil" text="Oprzędziki to małe, szarobrązowe ryjkowce, które wygryzają półkoliste zatoki na brzegach liści grochu, fasoli i soi. Ich larwy żerują w glebie na brodawkach korzeniowych, przez co rośliny słabiej wiążą azot z powietrza. Najgroźniejsze są w maju, w czasie wschodów i pierwszych liści, gdy wiosna jest ciepła. Ryzyko rośnie, gdy strączkowe uprawia się po strączkowych, a szkodnika zwalcza się insektycydem." />
         <text name="fh_tipThreat_rootworm" text="Stonka kukurydziana to chrząszcz, który w Polsce pojawia się rzadko, ale należy do najgroźniejszych szkodników kukurydzy na świecie. Larwy żerują na korzeniach, przez co rośliny wylegają i wyginają się w kształt przypominający gęsią szyję, a chrząszcze uszkadzają znamiona kolb. Najwięcej szkód robi w lipcu i sierpniu, w czasie kwitnienia, w ciepłe i suche lato. Jaja zimują w glebie, więc w monokulturze kukurydzy ryzyko rośnie wielokrotnie i najlepszą ochroną jest płodozmian. Szkodnika zwalcza się insektycydem." />
         <text name="fh_tipThreat_ground_beetle" text="Łokaś garbatek to chrząszcz, który w Polsce występuje rzadko, ale lokalnie potrafi zniszczyć młode zasiewy zbóż. Larwy żyją w pionowych norkach w glebie i nocą wciągają do nich liście, które potem przeżuwają, zostawiając postrzępione resztki przypominające pakuły. Najgroźniejszy jest jesienią, zwłaszcza w październiku, w czasie wschodów zbóż ozimych, a słabiej wiosną. Ryzyko podnoszą zboża po zbożach i uprawa bez orki, a szkodnika zwalcza się insektycydem." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: zamknij podpowiedź" />
+        <text name="fh_tip_close" text="Zamknij" />
+        <text name="fh_alert_title_new" text="Nowe zagrożenie" />
+        <text name="fh_alert_title_severe" text="Silne zagrożenie" />
+        <text name="fh_alert_title_many" text="Zagrożenia na polach" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Choroby i szkodniki" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Wygląd powiadomień" />
+        <text name="fh_setting_alertStyle_desc" text="Jak pokazywać Ci powiadomienia o zagrożeniach na polach: w panelu na dole ekranu, który zostaje do zamknięcia lewym przyciskiem myszy, jako mały komunikat gry w prawym górnym rogu albo wcale. Dotyczy tylko Ciebie i nie trafia do zapisu gry." />
+        <text name="fh_set_alertPanel" text="W panelu" />
+        <text name="fh_set_alertSmall" text="Mały komunikat" />
+        <text name="fh_hud_damage" text="Zniszczona uprawa" />
 
 
 

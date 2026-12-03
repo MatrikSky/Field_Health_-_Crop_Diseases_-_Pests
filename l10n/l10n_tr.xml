@@ -298,10 +298,10 @@ Mod gerçekçidir ama rahat oyun için hoşgörülüdür: bir tehdit asla bütü
         <text name="fh_help_intro_05" text="Temel sayılar" />
         <text name="fh_help_intro_06" text="Varsayılan değerler. Yönetici her birini ayarlardan değiştirebilir (son sütun)." />
         <text name="fh_help_intro_08" text="Tarlalarını nerede kontrol edersin" />
-        <text name="fh_help_intro_09" text="– Tarla bilgisi paneli (bir tarladayken): aşamalarıyla tehditler, risk ve başlıca nedeni, tarlanın koruması.
+        <text name="fh_help_intro_09" text="– Sağ alttaki “Hastalıklar ve zararlılar” kutusu (bir tarladayken): aşamalarıyla tehditler, risk ve ana nedeni, tarlanın koruması, yok olan ürün.
 – Harita (ESC &gt; Harita &gt; Bitki koruma): beş katman – koruma, hastalıklar, zararlılar, hastalık türleri ve zararlı türleri.
 – Mini harita: katmanı Sol Alt + \ ile değiştir.
-– Bildirimler: yeni bir tehdit, şiddetli aşama ve komşu tarladan gelen bir tehdit hakkında.
+– Bildirimler: yeni bir tehdit, şiddetli aşama ve komşu tarladan gelen bir tehdit hakkında. Ekranın altındaki panelde çıkarlar ve farenin sol tuşuyla kapatana kadar kalırlar.
 Hasta ürün oyunda normal görünür, bu yüzden tehditleri bitkilerde değil, yalnızca bu yerlerde görürsün. Ekranın altındaki kısa ipuçları sana adım adım yol gösterir (ayarlardan kapatabilirsin)." />
         <text name="fh_help_origin" text="Tehditler nereden gelir" />
         <text name="fh_help_origin_01" text="Büyüyen ürünü olan her oyuncu tarlası bir sezonda en fazla bir hastalık ve bir tür zararlı alabilir. NPC tarlaları, kavak ve ara ürünler asla tehdit almaz; çayırlar, çim, yonca ve kaba yonca yalnızca ayarlarda açıldığında. Beans &amp; Alpacas DLC'sindeki muz ve kahvenin DLC'de kendi hastalıkları vardır, bu yüzden mod onlara dokunmaz.
@@ -359,21 +359,22 @@ Bir tehdit rastgele bir günde çıkmaz. Mod her gün tarladaki enfeksiyon bask�
 – Daha kısa bir ilaçlama korumasında (ayar) bütün tarlanın koruması son ilaçlamadan o kadar sonra biter." />
         <text name="fh_help_map" text="Harita ve tarla bilgisi" />
         <text name="fh_help_map_01" text="Tarla bilgisi paneli" />
-        <text name="fh_help_map_02" text="Bir tarladayken tarla bilgisi paneli şunları gösterir:
+        <text name="fh_help_map_02" text="Bir tarladayken sağ alttaki “Hastalıklar ve zararlılar” kutusu, oyunun tarla bilgisinin yanında şunları gösterir:
 – Hastalık ve Zararlılar: etkin tehdit ve aşaması (hafif, orta, şiddetli),
 – Hastalık riski ve Zararlı riski: düşük, normal, artmış veya yüksek; artmıştan itibaren başlıca neden de,
 – Hastalık koruması ve Zararlı koruması: tarlanın ne kadarının ilaçlandığı,
-– tehditle hangi ürünün savaştığına dair bir ipucu." />
+– tehditle hangi ürünün savaştığına dair bir ipucu.
+– Yok olan ürün: şiddetli aşamanın bu sezon ne kadar ürünü yok ettiği (alan ve tarlanın payı)." />
         <text name="fh_help_map_03" text="Harita" />
         <text name="fh_help_map_04" text="ESC &gt; Harita'da “Bitki koruma” sayfasını seç. Başlığının altındaki oklu ikinci bir seçici beş katman arasında geçiş yapar. Bir lejant öğesine tıklamak onu haritada gizler. Yalnızca çiftliğinin büyüyen ürünü olan tarlaları gösterilir. Bir araziye tıklayınca tarlalarının tehditlerini ve korumasını görürsün. Tehdit alamayan bir ürünün olduğu tarlalar (ör. çayırlar, çim ve ara ürünler ya da ayarlarda kapatılan bir ürün) gösterilmez. Birkaç ürüne bölünmüş bir tarlada ise yalnızca sezonun ürününün olduğu kısım görünür." />
         <text name="fh_help_map_06" text="Tehdit türlerinin renkleri" />
         <text name="fh_help_map_08" text="Mini harita" />
-        <text name="fh_help_map_09" text="Sol Alt + \ mini haritanın katmanını değiştirir: koruma, hastalıklar, zararlılar ve katmansız. Tuşları oyun sırasında ESC &gt; Ayarlar &gt; Kontroller'de, “Field Health – mini haritada bitki koruma katmanı” girdisinde değiştirebilirsin (ana menü mod tuşlarını göstermez, çünkü modlar kayıtla birlikte yüklenir). Mini harita katmanı kapalıyken fungisit veya insektisit ile ilaçlarsan koruma katmanı kendiliğinden açılır ve pülverizatörü kapattıktan birkaç saniye sonra kaybolur. İlaçlama sırasında tuşa basarsan senin seçimin kalır." />
+        <text name="fh_help_map_09" text="Sol Alt + \ mini haritanın katmanını değiştirir: koruma, hastalıklar, zararlılar ve katmansız. Tuşları oyun sırasında ESC &gt; Ayarlar &gt; Kontroller'de, “Field Health – mini haritada bitki koruma katmanı” girdisinde değiştirebilirsin (ana menü mod tuşlarını göstermez, çünkü modlar kayıtla birlikte yüklenir). Fungisit ya da insektisit yüklü bir pülverizatörle çalışan bir traktörde otururken mini harita katmanı kapalıysa koruma katmanı kendiliğinden açılır ve motoru durdurduktan ya da traktörden indikten birkaç saniye sonra kaybolur. Bu sırada tuşa basarsan senin seçimin kalır. Tuşa her basış katmanın adını ekranda gösterir." />
         <text name="fh_help_pf" text="Hassas Tarım" />
         <text name="fh_help_pf_01" text="Hassas Tarım ile birlikte Field Health onun bir uzantısı gibi çalışır ve toprak haritalarını kullanır. Genel olarak gübreleme yerine hedefe göre nitrojen, genel olarak kireçleme yerine toprağın pH değeri sayılır." />
         <text name="fh_help_pf_03" text="En iyi koruma, verim için yaptığın işin aynısıdır: hedefe kadar gübreleme, en uygun pH'a kadar kireçleme ve ara ürünler. fhPrecisionFarming konsol komutu, modun Hassas Tarım verilerini nasıl okuduğunu günlüğe yazar." />
         <text name="fh_help_settings" text="Ayarlar" />
-        <text name="fh_help_settings_01" text="Modun ayarlarını ESC &gt; Ayarlar'da, bölümlere ayrılmış kendi “Field Health” sekmesinde bulursun. Kayıtla birlikte saklanırlar. Her oyuncu onları görür, ama çok oyunculu oyunda yalnızca yönetici değiştirebilir (özel sunucuda önce yönetici olarak giriş yap). Açıklamasını görmek için bir seçeneğin üzerine gel. “Ürünler” bölümü haritadaki bazı ürünlerin tehditlerini kapatır. “İpuçları” bölümü her oyuncuya ayrıdır ve kayda yazılmaz: ekranın altındaki kısa ipuçlarını açıp kapatır, ne sıklıkla çıkacaklarını ayarlar ve onları baştan başlatmanı sağlar." />
+        <text name="fh_help_settings_01" text="Modun ayarlarını ESC &gt; Ayarlar'da, bölümlere ayrılmış kendi “Field Health” sekmesinde bulursun. Kayıtla birlikte saklanırlar. Her oyuncu onları görür, ama çok oyunculu oyunda yalnızca yönetici değiştirebilir (özel sunucuda önce yönetici olarak giriş yap). Açıklamasını görmek için bir seçeneğin üzerine gel. “Ürünler” bölümü haritadaki bazı ürünlerin tehditlerini kapatır. “İpuçları” bölümü her oyuncuya ayrıdır ve kayda yazılmaz: ekranın altındaki kısa ipuçlarını açıp kapatır, ne sıklıkla çıkacaklarını ayarlar ve onları baştan başlatmanı sağlar. Orada tehdit bildirimlerinin nasıl gösterileceğini de seçersin: ekranın altındaki panelde, oyunun küçük bildirimi olarak ya da kapalı. Paneldeki ipuçlarını ve bildirimleri farenin sol tuşuyla kapatırsın." />
         <text name="fh_help_tips" text="İpuçları" />
         <text name="fh_help_tips_01" text="Sağlıklı tarlalar için bir plan" />
         <text name="fh_help_tips_02" text="1. İhtiyaca göre gübrele, kireçle ve aynı ürünü iki yıl üst üste ekme. Ana ürünler arasına ara ürün ek.
@@ -489,6 +490,20 @@ Her oyuncunun ipucu geçmişi kayıt dosyasında değil, kendi oyun profilinde t
         <text name="fh_tipThreat_pea_leaf_weevil" text="Bezelye yaprak hortumluları, bezelye, fasulye ve soya yapraklarının kenarlarında yarım daire biçimli oyuklar açan küçük, grimsi kahverengi hortumlu böceklerdir. Larvaları toprakta kök nodülleriyle beslenir, bu yüzden bitkiler havadan daha az azot bağlar. En tehlikeli oldukları ay, çıkış ve ilk yapraklar dönemindeki mayıstır, sıcak bir ilkbaharda. Baklagilden sonra baklagil ekildiğinde risk artar, mücadeleleri insektisitle yapılır." />
         <text name="fh_tipThreat_rootworm" text="Batı mısır kök kurdu nadiren görülen ama dünyanın en tehlikeli mısır zararlıları arasında yer alan bir böcektir. Larvalar köklerle beslenir, bu yüzden bitkiler yatar ve kaz boynuna benzer biçimde eğilir, erginler de koçan püsküllerine zarar verir. En çok zararı, çiçeklenme sırasında, sıcak ve kuru bir yazda temmuz ve ağustosta verir. Yumurtalar toprakta kışlar, bu yüzden mısır monokültüründe risk katlanarak artar ve en iyi koruma ekim nöbetidir. Zararlıyla insektisitle mücadele edilir." />
         <text name="fh_tipThreat_ground_beetle" text="Hububat toprak böceği nadiren görülen ama yer yer genç tahıl ekimlerini yok edebilen bir böcektir. Larvalar topraktaki dikey yuvalarda yaşar ve geceleri yaprakları içeri çekip çiğner, geride üstübü andıran didik didik artıklar bırakır. En tehlikeli olduğu dönem sonbahardır, özellikle kışlık tahılların çıktığı ekim ayı, ilkbaharda ise daha azdır. Tahıldan sonra tahıl ve sürümsüz tarım riski artırır, zararlıyla insektisitle mücadele edilir." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: ipucunu kapat" />
+        <text name="fh_tip_close" text="Kapat" />
+        <text name="fh_alert_title_new" text="Yeni tehdit" />
+        <text name="fh_alert_title_severe" text="Şiddetli tehdit" />
+        <text name="fh_alert_title_many" text="Tarlalarındaki tehditler" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Hastalıklar ve zararlılar" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Bildirim biçimi" />
+        <text name="fh_setting_alertStyle_desc" text="Tarlalarındaki tehditlerle ilgili bildirimlerin sana nasıl gösterileceği: ekranın altındaki panelde, farenin sol tuşuyla kapatana kadar kalır, sağ üstte oyunun küçük bildirimi olarak ya da hiç. Yalnızca seni ilgilendirir ve oyun kaydına yazılmaz." />
+        <text name="fh_set_alertPanel" text="Panel" />
+        <text name="fh_set_alertSmall" text="Küçük bildirim" />
+        <text name="fh_hud_damage" text="Yok olan ürün" />
 
 
 

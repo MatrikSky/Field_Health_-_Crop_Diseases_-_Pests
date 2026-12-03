@@ -103,11 +103,25 @@ end
 -- Field info box of the HUD
 ---------------------------------------------------------------------------
 
-PlayerHUDUpdater.fieldAddFarmland = Utils.appendedFunction(PlayerHUDUpdater.fieldAddFarmland, function(updater, data, box)
-    if FHSettings.isOn("enabled") and FHSettings.isOn("fieldInfo") then
-        FHUtil.protect("field info", FHFieldInfo.addThreatLines, FHFieldInfo, box)
+-- A box of its own, like Precision Farming and other mods; the lines go into
+-- the field info box of the game only if the game ever lacks the hook.
+FHFieldInfo.hasOwnBox = PlayerHUDUpdater.showFieldInfo ~= nil and InfoDisplayKeyValueBox ~= nil
+if FHFieldInfo.hasOwnBox then
+    PlayerHUDUpdater.showFieldInfo = Utils.appendedFunction(PlayerHUDUpdater.showFieldInfo, function(updater, x, z)
+        FHUtil.protect("field info", FHFieldInfo.showBox, FHFieldInfo, updater, x, z)
+    end)
+    if PlayerHUDUpdater.delete ~= nil then
+        PlayerHUDUpdater.delete = Utils.prependedFunction(PlayerHUDUpdater.delete, function(updater)
+            FHUtil.protect("field info", FHFieldInfo.deleteBox, FHFieldInfo, updater)
+        end)
     end
-end)
+else
+    PlayerHUDUpdater.fieldAddFarmland = Utils.appendedFunction(PlayerHUDUpdater.fieldAddFarmland, function(updater, data, box)
+        if FHSettings.isOn("enabled") and FHSettings.isOn("fieldInfo") then
+            FHUtil.protect("field info", FHFieldInfo.addThreatLines, FHFieldInfo, box)
+        end
+    end)
+end
 
 PlayerHUDUpdater.fieldAddField = Utils.appendedFunction(PlayerHUDUpdater.fieldAddField, function(updater, fieldState, box)
     if FHSettings.isOn("enabled") and FHSettings.isOn("fieldInfo") then

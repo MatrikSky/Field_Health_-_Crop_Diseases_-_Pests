@@ -2,6 +2,15 @@
 -- patch is removed from the fruit density map and yields nothing at harvest.
 FHCropDamage = {}
 
+-- Area of changed pixels of the fruit density map in square metres.
+function FHCropDamage.toSquareMetres(pixels)
+    local mission = g_currentMission
+    if pixels == nil or pixels <= 0 or mission == nil or mission.getFruitPixelsToSqm == nil then
+        return 0
+    end
+    return pixels * mission:getFruitPixelsToSqm()
+end
+
 -- Destroys growing or ripe crop around (x, z); returns changed density pixels.
 function FHCropDamage.destroyAt(field, x, z, radius)
     if g_server == nil or field == nil or g_fruitTypeManager == nil or g_terrainNode == nil then

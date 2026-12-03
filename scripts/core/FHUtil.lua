@@ -197,12 +197,18 @@ end
 ---------------------------------------------------------------------------
 
 local outlines = {}
+local bases = {}
+-- cells of the field map added to a field beyond the outline of the map
+-- (FHFieldMap:findExtension): cell key -> field
+local extensionOwner = {}
 local index = nil
 local indexedFields = 0
 local INDEX_CELL = 64 -- metres per bucket of the field index
 
 function FHUtil.resetFieldCache()
     outlines = {}
+    bases = {}
+    extensionOwner = {}
     index = nil
 end
 
@@ -228,22 +234,102 @@ local function buildOutline(field)
     return {polygon = polygon, minX = minX, maxX = maxX, minZ = minZ, maxZ = maxZ}
 end
 
--- {polygon, minX, maxX, minZ, maxZ} of a field, or nil without an outline.
+-- The outline of the map alone: {polygon, minX, maxX, minZ, maxZ}.
+function FHUtil.getBaseOutline(field)
+    if field == nil then
+        return nil
+    end
+    local base = bases[field]
+    if base == nil then
+        base = buildOutline(field)
+        bases[field] = base
+    end
+    return base or nil
+end
+
+-- {polygon, minX, maxX, minZ, maxZ[, extra]} of a field, or nil without an
+-- outline; extra = cells of the field map the field covers beyond it.
 function FHUtil.getOutline(field)
     if field == nil then
         return nil
     end
-    local outline = outlines[field]
-    if outline == nil then
-        outline = buildOutline(field)
-        outlines[field] = outline
+    return outlines[field] or FHUtil.getBaseOutline(field)
+end
+
+local function cellKey(x, z)
+    if FHFieldMap == nil or FHFieldMap.size == nil then
+        return nil
     end
-    return outline or nil
+    local cx, cz = FHFieldMap:toCell(x, z)
+    return cz * FHFieldMap.size + cx
+end
+
+function FHUtil.isInside(o, x, z)
+    if o == nil or x < o.minX or x > o.maxX or z < o.minZ or z > o.maxZ then
+        return false
+    end
+    if o.polygon:getIsPosInside(x, z) then
+        return true
+    end
+    return o.extra ~= nil and o.extra[cellKey(x, z) or -1] == true
 end
 
 function FHUtil.contains(field, x, z)
-    local o = FHUtil.getOutline(field)
-    return o ~= nil and x >= o.minX and x <= o.maxX and z >= o.minZ and z <= o.maxZ and o.polygon:getIsPosInside(x, z)
+    return FHUtil.isInside(FHUtil.getOutline(field), x, z)
+end
+
+-- Field whose extension holds the cell, nil when none.
+function FHUtil.getExtensionOwner(key)
+    return extensionOwner[key]
+end
+
+-- Sets the cells a field covers beyond its outline (nil = none). Returns true
+-- when the area of the field changed.
+function FHUtil.setExtension(field, cells, count)
+    local base = FHUtil.getBaseOutline(field)
+    if base == nil then
+        return false
+    end
+    local current = outlines[field]
+    local old = current ~= nil and current.extra or nil
+    count = cells ~= nil and (count or 0) or 0
+    if count == 0 and old == nil then
+        return false
+    end
+    if old ~= nil and count == current.extraCount then
+        local same = true
+        for key in pairs(cells) do
+            if not old[key] then
+                same = false
+                break
+            end
+        end
+        if same then
+            return false
+        end
+    end
+
+    for key in pairs(old or {}) do
+        if extensionOwner[key] == field then
+            extensionOwner[key] = nil
+        end
+    end
+    if count == 0 then
+        outlines[field] = nil
+    else
+        local size, half = FHFieldMap.size, FHFieldMap:getCellSize() * 0.5
+        local outline = {polygon = base.polygon, minX = base.minX, maxX = base.maxX, minZ = base.minZ, maxZ = base.maxZ,
+            extra = cells, extraCount = count}
+        for key in pairs(cells) do
+            extensionOwner[key] = field
+            local wx, wz = FHFieldMap:toWorld(key % size, math.floor(key / size))
+            outline.minX, outline.maxX = math.min(outline.minX, wx - half), math.max(outline.maxX, wx + half)
+            outline.minZ, outline.maxZ = math.min(outline.minZ, wz - half), math.max(outline.maxZ, wz + half)
+        end
+        outlines[field] = outline
+    end
+    index = nil
+    return true
 end
 
 local function bucketKey(bx, bz)
@@ -267,7 +353,8 @@ local function buildIndex(fields)
     end
 end
 
-function FHUtil.getFieldAt(x, z)
+-- With outlineOnly the cells fields cover beyond their outline do not count.
+function FHUtil.getFieldAt(x, z, outlineOnly)
     if x == nil or z == nil or g_fieldManager == nil then
         return nil
     end
@@ -276,12 +363,17 @@ function FHUtil.getFieldAt(x, z)
     if index == nil or #fields ~= indexedFields then
         buildIndex(fields)
     end
-    for _, field in ipairs(index[bucketKey(math.floor(x / INDEX_CELL), math.floor(z / INDEX_CELL))] or {}) do
-        if FHUtil.contains(field, x, z) then
+    local bucket = index[bucketKey(math.floor(x / INDEX_CELL), math.floor(z / INDEX_CELL))] or {}
+    for _, field in ipairs(bucket) do
+        local o = FHUtil.getBaseOutline(field)
+        if o ~= nil and x >= o.minX and x <= o.maxX and z >= o.minZ and z <= o.maxZ and o.polygon:getIsPosInside(x, z) then
             return field
         end
     end
-    return nil
+    if outlineOnly or next(extensionOwner) == nil then
+        return nil
+    end
+    return extensionOwner[cellKey(x, z) or -1]
 end
 
 function FHUtil.getFieldId(field)
@@ -323,7 +415,7 @@ function FHUtil.getSamplePoints(field, n)
         for j = 1, n do
             local x = o.minX + (o.maxX - o.minX) * (i - 0.5) / n
             local z = o.minZ + (o.maxZ - o.minZ) * (j - 0.5) / n
-            if o.polygon:getIsPosInside(x, z) then
+            if FHUtil.isInside(o, x, z) then
                 points[#points + 1] = {x = x, z = z}
             end
         end

@@ -1,14 +1,15 @@
 -- Field Health: layer on the HUD minimap. The key (default Left Alt + \)
--- switches between off, protection, diseases and pests. While the player
--- sprays one of the liquids and the minimap layer is off, the protection layer
--- turns on by itself and off again after spraying; pressing the key during
--- spraying leaves the choice to the player.
+-- switches between off, protection, diseases and pests and names the layer in
+-- a notification. While the player sits in a running tractor with a sprayer of
+-- one of the liquids (or sprays) and the minimap layer is off, the protection
+-- layer turns on by itself and off again afterwards; pressing the key then
+-- leaves the choice to the player.
 FHMiniMap = {}
 
 FHMiniMap.ACTION = "FH_MINIMAP_LAYER"
 FHMiniMap.REFRESH_INTERVAL = 1000
 FHMiniMap.SPRAY_CHECK_INTERVAL = 500
--- the automatic layer stays this long after the sprayer is turned off (ms)
+-- the automatic layer stays this long after the player left the sprayer (ms)
 FHMiniMap.AUTO_HOLD = 8000
 
 FHMiniMap.overlay = FHMapLayers.newOverlay("fieldHealthMiniMap")
@@ -52,9 +53,29 @@ function FHMiniMap:switchLayer()
         self.autoShown = false
     end
     self:setLayer((self.layerIndex + 1) % (FHMapLayers.MINIMAP_COUNT + 1))
+    self:notifyLayer()
 end
 
--- Protection layer while the local player sprays one of the liquids.
+-- The key does nothing visible while no field of the farm is in view, so the
+-- chosen layer is named on the screen.
+function FHMiniMap:notifyLayer()
+    local mission = g_currentMission
+    if mission == nil or mission.addIngameNotification == nil or FSBaseMission == nil then
+        return
+    end
+    local layer = self:getLayer()
+    local name = layer ~= nil and layer:getTitle() or FHUtil.text("fh_set_off")
+    local kind = FSBaseMission.INGAME_NOTIFICATION_INFO or FSBaseMission.INGAME_NOTIFICATION_OK or FSBaseMission.INGAME_NOTIFICATION_CRITICAL
+    mission:addIngameNotification(kind, "Field Health: " .. name)
+end
+
+local function isMotorRunning(vehicle)
+    local rootVehicle = vehicle ~= nil and vehicle.getRootVehicle ~= nil and vehicle:getRootVehicle() or vehicle
+    return rootVehicle ~= nil and (rootVehicle.getIsMotorStarted == nil or rootVehicle:getIsMotorStarted())
+end
+
+-- Protection layer while the local player sprays one of the liquids or sits
+-- in a running tractor with such a sprayer, ready to go.
 function FHMiniMap:updateAutoLayer(dt)
     self.sprayTimer = self.sprayTimer - dt
     if self.sprayTimer > 0 then
@@ -62,8 +83,9 @@ function FHMiniMap:updateAutoLayer(dt)
     end
     local elapsed = FHMiniMap.SPRAY_CHECK_INTERVAL - self.sprayTimer
     self.sprayTimer = FHMiniMap.SPRAY_CHECK_INTERVAL
-    local _, spraying = FHProducts:getLocalSprayer()
-    if spraying and FHSettings.isOn("enabled") then
+    local sprayer, spraying, vehicle = FHProducts:getLocalSprayer()
+    local active = spraying or (sprayer ~= nil and isMotorRunning(vehicle))
+    if active and FHSettings.isOn("enabled") then
         self.sprayHold = FHMiniMap.AUTO_HOLD
         if not self.manual and not self.autoShown and self.layerIndex == 0 then
             self.autoShown = true

@@ -1,5 +1,8 @@
--- Field Health: lines in the field info box of the HUD. Every line holds one
--- short piece of information, because the box cuts long lines off.
+-- Field Health: a box of its own among the info boxes of the HUD (like
+-- Precision Farming and other mods), with threats, risks and protection of the
+-- field the player stands on. Every line holds one short piece of
+-- information, because the box cuts long lines off. The field info box of the
+-- game only gets the area and expected harvest of the crop's part.
 FHFieldInfo = {}
 
 FHFieldInfo.SEVERITY = {"fh_severity_low", "fh_severity_medium", "fh_severity_high"}
@@ -18,11 +21,16 @@ FHFieldInfo.LABELS = {
     pest = {threat = "fh_hud_pest", risk = "fh_hud_pestRisk", protection = "fh_hud_pestProtection", hint = "fh_hint_insecticide"}
 }
 
-local function entryAtPlayer()
+local function entryAtPlayer(x, z)
     if FHSimulation.fields == nil then
         return nil, nil
     end
-    local field = FHUtil.getFieldAtPlayer()
+    local field = nil
+    if x ~= nil and z ~= nil then
+        field = FHUtil.getFieldAt(x, z)
+    else
+        field = FHUtil.getFieldAtPlayer()
+    end
     return FHSimulation:getEntry(FHUtil.getFieldId(field)), field
 end
 
@@ -45,9 +53,9 @@ function FHFieldInfo.threatText(entry, category)
     return string.format("%s (%s)", FHThreats.shortName(threat), FHUtil.text(FHFieldInfo.SEVERITY[state]))
 end
 
--- Threats, risks and protection (below the farmland lines).
-function FHFieldInfo:addThreatLines(box)
-    local entry = entryAtPlayer()
+-- Threats, risks and protection.
+function FHFieldInfo:addThreatLines(box, x, z)
+    local entry, field = entryAtPlayer(x, z)
     if entry == nil or not entry.cropActive then
         return
     end
@@ -74,6 +82,7 @@ function FHFieldInfo:addThreatLines(box)
     if not anyThreat then
         box:addLine(FHUtil.text("fh_hud_threats"), FHUtil.text("fh_hud_none"))
     end
+    self:addDamageLine(box, entry, field)
 
     if FHSettings.isOn("fieldInfoRisk") then
         for _, category in ipairs(categories) do
@@ -158,7 +167,86 @@ local function expectedHarvest(fieldState, field)
     return litres, litres * tonsPerLitre / ((units ~= nil and units > 0) and units or 1)
 end
 
--- Field area, expected harvest and what to spray (below the field lines).
+-- Crop the severe stage destroyed this season: area and share of the crop.
+-- Below a square metre nothing is shown.
+function FHFieldInfo:addDamageLine(box, entry, field)
+    local area = entry.damagedArea or 0
+    if area < 1 or field == nil then
+        return
+    end
+    local cellSize = FHFieldMap:getCellSize()
+    local cropArea = FHFieldMap:countFieldCells(field) * cellSize * cellSize
+    local desc = FHUtil.getFruitDesc(entry.cropFruitName)
+    if desc ~= nil then
+        cropArea = cropArea * FHFieldInfo.getCropShare(field, desc.index)
+    end
+    local text = g_i18n:formatArea(area / 10000, 2)
+    if cropArea > 0 then
+        text = string.format("%s (%s)", text, FHUtil.percent(math.min(1, area / cropArea)))
+    end
+    box:addLine(FHUtil.text("fh_hud_damage"), text)
+end
+
+-- What to spray against the threats of the field.
+function FHFieldInfo:addHintLines(box, x, z)
+    local entry = entryAtPlayer(x, z)
+    if entry == nil or not entry.cropActive then
+        return
+    end
+    for _, category in ipairs(FHThreats.CATEGORIES) do
+        if FHSettings.isCategoryOn(category) and FHSimulation:getActiveThreat(entry, category) ~= nil then
+            box:addLine(FHUtil.text(FHFieldInfo.LABELS[category].hint), nil, true)
+        end
+    end
+end
+
+-- The box of the mod while the player stands on a field (PlayerHUDUpdater.
+-- showFieldInfo). Each mod keeps its own box, so boxes of other mods stay as
+-- they are; nothing is shown when there is nothing to tell.
+function FHFieldInfo:showBox(updater, x, z)
+    local mission = g_currentMission
+    local display = mission ~= nil and mission.hud ~= nil and mission.hud.infoDisplay or nil
+    if updater == nil or display == nil or display.createBox == nil or InfoDisplayKeyValueBox == nil
+        or not FHSettings.isOn("enabled") or not FHSettings.isOn("fieldInfo") then
+        return
+    end
+    local lines = {}
+    local collector = {addLine = function(_, title, text, accentuate)
+        lines[#lines + 1] = {title, text, accentuate}
+    end}
+    self:addThreatLines(collector, x, z)
+    self:addHintLines(collector, x, z)
+    if #lines == 0 then
+        return
+    end
+    if updater.fieldHealthBox == nil then
+        updater.fieldHealthBox = display:createBox(InfoDisplayKeyValueBox)
+    end
+    local box = updater.fieldHealthBox
+    if box == nil then
+        return
+    end
+    box:clear()
+    box:setTitle(FHUtil.text("fh_hud_title"))
+    for _, line in ipairs(lines) do
+        box:addLine(line[1], line[2], line[3])
+    end
+    box:showNextFrame()
+end
+
+function FHFieldInfo:deleteBox(updater)
+    local mission = g_currentMission
+    local box = updater ~= nil and updater.fieldHealthBox or nil
+    if box ~= nil and mission ~= nil and mission.hud ~= nil and mission.hud.infoDisplay ~= nil then
+        mission.hud.infoDisplay:destroyBox(box)
+    end
+    if updater ~= nil then
+        updater.fieldHealthBox = nil
+    end
+end
+
+-- Field area and expected harvest of the crop's part (in the field info box
+-- of the game); without a box of its own the hints come here too.
 function FHFieldInfo:addCropLines(fieldState, box)
     local entry, field = entryAtPlayer()
     if field == nil then
@@ -172,11 +260,7 @@ function FHFieldInfo:addCropLines(fieldState, box)
         box:addLine(FHUtil.text("fh_potential_yield"), string.format("%1.2f t/%s", tonsPerUnit, g_i18n:getAreaUnit()))
     end
 
-    if entry ~= nil then
-        for _, category in ipairs(FHThreats.CATEGORIES) do
-            if FHSimulation:getActiveThreat(entry, category) ~= nil then
-                box:addLine(FHUtil.text(FHFieldInfo.LABELS[category].hint), nil, true)
-            end
-        end
+    if entry ~= nil and not FHFieldInfo.hasOwnBox then
+        self:addHintLines(box)
     end
 end

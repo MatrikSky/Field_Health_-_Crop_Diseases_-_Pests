@@ -180,8 +180,23 @@ function FHDisplayMap:update(dt)
     self:runJob()
 end
 
+-- The area of a field changed (FHFieldMap:findExtension): the old area is
+-- cleared and the field drawn again at the next scan.
+function FHDisplayMap:onFieldAreaChanged(field, oldOutline)
+    local fieldId = FHUtil.getFieldId(field)
+    if self.valueMapId == nil or fieldId == nil or self.visible[fieldId] == nil then
+        return
+    end
+    self:queueOutline(oldOutline, false)
+    self.visible[fieldId] = nil
+    self.scanTimer = 0
+end
+
 function FHDisplayMap:queueField(field, shown, filter, fullProtection)
-    local outline = FHUtil.getOutline(field)
+    self:queueOutline(FHUtil.getOutline(field), shown, filter, fullProtection)
+end
+
+function FHDisplayMap:queueOutline(outline, shown, filter, fullProtection)
     if outline ~= nil then
         local x0, z0 = FHFieldMap:toCell(outline.minX, outline.minZ)
         local x1, z1 = FHFieldMap:toCell(outline.maxX, outline.maxZ)
@@ -199,7 +214,7 @@ function FHDisplayMap:runJob()
     for z = job.row, last do
         for x = job.x0, job.x1 do
             local wx, wz = FHFieldMap:toWorld(x, z)
-            if job.outline.polygon:getIsPosInside(wx, wz) then
+            if FHUtil.isInside(job.outline, wx, wz) then
                 self:draw(x, z, job.shown and (job.filter == nil or job.filter(wx, wz)), job.fullProtection)
             end
         end

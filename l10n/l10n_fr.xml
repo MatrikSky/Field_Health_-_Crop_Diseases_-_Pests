@@ -298,10 +298,10 @@ Le mod est réaliste, mais indulgent pour une partie détendue : une menace ne c
         <text name="fh_help_intro_05" text="Chiffres clés" />
         <text name="fh_help_intro_06" text="Valeurs par défaut. L'administrateur peut modifier chacune d'elles dans les paramètres (dernière colonne)." />
         <text name="fh_help_intro_08" text="Où suivre l'état de vos champs" />
-        <text name="fh_help_intro_09" text="– Panneau d'infos du champ (quand vous êtes sur un champ) : les menaces et leur gravité, le risque et sa cause principale, la protection du champ.
+        <text name="fh_help_intro_09" text="– L'encadré « Maladies et ravageurs » en bas à droite (quand vous êtes sur un champ) : menaces et leur gravité, risque et sa cause principale, protection du champ, culture détruite.
 – Carte (ESC &gt; Carte &gt; Protection des cultures) : cinq couches – protection, maladies, ravageurs, types de maladies et types de ravageurs.
 – Mini-carte : changez de couche avec Alt gauche + \.
-– Notifications : nouvelle menace, passage au stade grave et menace venue d'un champ voisin.
+– Notifications : nouvelle menace, passage au stade grave et menace venue d'un champ voisin. Elles apparaissent dans le panneau en bas de l'écran et restent jusqu'à ce que vous les fermiez avec le bouton gauche de la souris.
 Une culture malade a l'air normale dans le jeu : vous ne voyez donc les menaces qu'à ces endroits, pas sur les plantes. De courtes astuces en bas de l'écran vous guident pas à pas (vous pouvez les désactiver dans les paramètres)." />
         <text name="fh_help_origin" text="D'où viennent les menaces" />
         <text name="fh_help_origin_01" text="Chaque champ d'un joueur avec une culture en croissance peut avoir au plus une maladie et un type de ravageur par saison. Les champs des PNJ, les peupliers et les cultures intermédiaires ne sont jamais touchés ; les prairies, l'herbe, le trèfle et la luzerne seulement si c'est activé dans les paramètres. Les bananes et le café du DLC Beans &amp; Alpacas ont leurs propres maladies dans le DLC, le mod ne les touche donc pas.
@@ -359,21 +359,22 @@ Une menace n'apparaît pas un jour au hasard. Chaque jour, le mod calcule la pre
 – Avec une durée de protection plus courte (paramètre), la protection de tout le champ prend fin ce délai après le dernier traitement." />
         <text name="fh_help_map" text="Carte et infos du champ" />
         <text name="fh_help_map_01" text="Panneau d'infos du champ" />
-        <text name="fh_help_map_02" text="Quand vous êtes sur un champ, le panneau d'infos du champ affiche :
+        <text name="fh_help_map_02" text="Quand vous êtes sur un champ, l'encadré « Maladies et ravageurs » en bas à droite, à côté des infos du champ du jeu, affiche :
 – Maladie et Ravageurs : la menace active et sa gravité (faible, moyen, grave),
 – Risque maladies et Risque ravageurs : faible, normal, accru ou élevé, et à partir d'accru aussi la cause principale,
 – Protection maladies et Protection ravageurs : la part du champ traitée,
-– une indication du produit qui combat la menace." />
+– une indication du produit qui combat la menace.
+– Culture détruite : quelle part de la culture le stade grave a détruite cette saison (surface et part du champ)." />
         <text name="fh_help_map_03" text="Carte" />
         <text name="fh_help_map_04" text="Dans ESC &gt; Carte, choisissez la page « Protection des cultures ». Sous son titre, un second sélecteur à flèches permet de passer d'une couche à l'autre (cinq au total). Un clic sur une entrée de la légende la masque sur la carte. Seuls les champs de votre exploitation avec une culture en croissance sont affichés. Cliquez sur une parcelle pour voir les menaces et la protection de ses champs. Les champs dont la culture ne peut pas avoir de menaces (par ex. prairies, herbe et cultures intermédiaires, ou une culture désactivée dans les paramètres) ne sont pas affichés, et sur un champ partagé entre plusieurs cultures, seule la partie avec la culture de la saison apparaît." />
         <text name="fh_help_map_06" text="Couleurs des types de menaces" />
         <text name="fh_help_map_08" text="Mini-carte" />
-        <text name="fh_help_map_09" text="Alt gauche + \ change la couche de la mini-carte : protection, maladies, ravageurs et aucune couche. Vous pouvez modifier les touches pendant la partie dans ESC &gt; Paramètres &gt; Commandes, entrée « Field Health – couche protection des cultures sur la mini-carte » (le menu principal n'affiche pas les touches des mods, car les mods sont chargés avec la sauvegarde). Quand vous traitez au fongicide ou à l'insecticide alors que la couche de la mini-carte est désactivée, la couche protection s'active toute seule et disparaît quelques secondes après l'arrêt du pulvérisateur. Si vous appuyez sur la touche pendant le traitement, votre choix est conservé." />
+        <text name="fh_help_map_09" text="Alt gauche + \ change la couche de la mini-carte : protection, maladies, ravageurs et aucune couche. Vous pouvez modifier les touches pendant la partie dans ESC &gt; Paramètres &gt; Commandes, entrée « Field Health – couche protection des cultures sur la mini-carte » (le menu principal n'affiche pas les touches des mods, car les mods sont chargés avec la sauvegarde). Quand vous êtes dans un tracteur en marche avec un pulvérisateur de fongicide ou d'insecticide et que le calque de la minicarte est désactivé, le calque de protection s'active tout seul et disparaît quelques secondes après l'arrêt du moteur ou votre sortie du tracteur. Si vous appuyez sur la touche entre-temps, votre choix est conservé. Chaque appui sur la touche affiche le nom du calque à l'écran." />
         <text name="fh_help_pf" text="Precision Farming" />
         <text name="fh_help_pf_01" text="Avec Precision Farming, Field Health fonctionne comme une extension de celui-ci et utilise ses cartes de sol. Au lieu de la fertilisation en général, c'est l'azote comparé à l'objectif qui compte, et au lieu du chaulage en général, le pH du sol." />
         <text name="fh_help_pf_03" text="La meilleure protection, c'est le même travail que pour le rendement : fertiliser jusqu'à l'objectif, chauler jusqu'au pH optimal et implanter des cultures intermédiaires. La commande de console fhPrecisionFarming écrit dans le log comment le mod lit les données de Precision Farming." />
         <text name="fh_help_settings" text="Paramètres" />
-        <text name="fh_help_settings_01" text="Les paramètres du mod se trouvent dans ESC &gt; Paramètres, dans un onglet à part « Field Health », divisé en sections. Ils sont enregistrés avec la sauvegarde. Tous les joueurs les voient, mais en multijoueur seul l'administrateur peut les modifier (sur un serveur dédié, connectez-vous d'abord en tant qu'administrateur). Survolez une option pour afficher sa description. La section « Cultures » désactive les menaces de certaines cultures de la carte. La section « Astuces » est propre à chaque joueur et n'est pas enregistrée dans la sauvegarde : elle active ou désactive les courtes astuces en bas de l'écran, règle leur fréquence et permet de les recommencer." />
+        <text name="fh_help_settings_01" text="Les paramètres du mod se trouvent dans ESC &gt; Paramètres, dans un onglet à part « Field Health », divisé en sections. Ils sont enregistrés avec la sauvegarde. Tous les joueurs les voient, mais en multijoueur seul l'administrateur peut les modifier (sur un serveur dédié, connectez-vous d'abord en tant qu'administrateur). Survolez une option pour afficher sa description. La section « Cultures » désactive les menaces de certaines cultures de la carte. La section « Astuces » est propre à chaque joueur et n'est pas enregistrée dans la sauvegarde : elle active ou désactive les courtes astuces en bas de l'écran, règle leur fréquence et permet de les recommencer. Vous y choisissez aussi l'affichage des alertes sur les menaces : dans le panneau en bas de l'écran, en petite notification du jeu, ou désactivées. Vous fermez les astuces et les alertes du panneau avec le bouton gauche de la souris." />
         <text name="fh_help_tips" text="Conseils" />
         <text name="fh_help_tips_01" text="Un plan pour des champs sains" />
         <text name="fh_help_tips_02" text="1. Fertilisez selon les besoins, chaulez et ne semez pas la même culture deux années de suite. Implantez une culture intermédiaire entre les cultures principales.
@@ -489,6 +490,20 @@ L'historique des astuces de chaque joueur est conservé dans son profil de jeu (
         <text name="fh_tipThreat_pea_leaf_weevil" text="Les sitones du pois sont de petits charançons brun grisâtre qui découpent des encoches en demi-cercle au bord des feuilles du pois, du haricot et du soja. Leurs larves se nourrissent dans le sol des nodosités des racines, si bien que les plantes fixent moins d'azote de l'air. Ils sont les plus dangereux en mai, à la levée et aux premières feuilles, par un printemps chaud. Le risque augmente quand les légumineuses se succèdent, et on les combat à l'insecticide." />
         <text name="fh_tipThreat_rootworm" text="La chrysomèle des racines du maïs est un coléoptère qui apparaît rarement mais compte parmi les ravageurs du maïs les plus dangereux au monde. Les larves se nourrissent des racines, si bien que les plantes versent et se courbent en forme de col de cygne, et les adultes abîment les soies des épis. Elle fait le plus de dégâts en juillet et août, à la floraison, par un été chaud et sec. Les œufs hivernent dans le sol, donc en monoculture de maïs le risque est multiplié et la rotation des cultures est la meilleure protection. On combat ce ravageur à l'insecticide." />
         <text name="fh_tipThreat_ground_beetle" text="Le zabre des céréales est un coléoptère qui apparaît rarement mais peut détruire localement les jeunes semis de céréales. Les larves vivent dans des galeries verticales du sol et y tirent les feuilles la nuit pour les mâcher, laissant des restes effilochés qui ressemblent à de l'étoupe. Il est le plus dangereux en automne, surtout en octobre, à la levée des céréales d'hiver, et moins au printemps. Céréale sur céréale et la culture sans labour augmentent le risque, et on combat ce ravageur à l'insecticide." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health : fermer le conseil" />
+        <text name="fh_tip_close" text="Fermer" />
+        <text name="fh_alert_title_new" text="Nouvelle menace" />
+        <text name="fh_alert_title_severe" text="Menace grave" />
+        <text name="fh_alert_title_many" text="Menaces sur vos champs" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Maladies et ravageurs" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Style des alertes" />
+        <text name="fh_setting_alertStyle_desc" text="Comment les alertes sur les menaces de vos champs vous sont affichées : dans le panneau en bas de l'écran, qui reste jusqu'à ce que vous le fermiez avec le bouton gauche de la souris, en petite notification du jeu en haut à droite, ou pas du tout. Ce réglage ne concerne que vous et n'est pas enregistré dans la sauvegarde." />
+        <text name="fh_set_alertPanel" text="Panneau" />
+        <text name="fh_set_alertSmall" text="Petite notification" />
+        <text name="fh_hud_damage" text="Culture détruite" />
 
 
 

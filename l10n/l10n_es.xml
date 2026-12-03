@@ -298,10 +298,10 @@ El mod es realista, pero indulgente con el juego tranquilo: una amenaza nunca cu
         <text name="fh_help_intro_05" text="Cifras clave" />
         <text name="fh_help_intro_06" text="Valores por defecto. El administrador puede cambiar cada uno de ellos en los ajustes (última columna)." />
         <text name="fh_help_intro_08" text="Dónde consultar el estado de tus campos" />
-        <text name="fh_help_intro_09" text="– Recuadro de información del campo (cuando estás en un campo): las amenazas con su gravedad, el riesgo y su causa principal, y la protección del campo.
+        <text name="fh_help_intro_09" text="– El recuadro «Enfermedades y plagas» abajo a la derecha (cuando estás en un campo): amenazas con su gravedad, riesgo y su causa principal, protección del campo, cultivo destruido.
 – Mapa (ESC &gt; Mapa &gt; Protección de cultivos): cinco capas – protección, enfermedades, plagas, tipos de enfermedad y tipos de plaga.
 – Minimapa: cambia de capa con Alt izquierdo + \.
-– Avisos: de una amenaza nueva, de la fase grave y de una amenaza llegada desde un campo vecino.
+– Avisos: de una amenaza nueva, de la fase grave y de una amenaza llegada desde un campo vecino. Aparecen en el panel de la parte inferior de la pantalla y se quedan hasta que los cierras con el botón izquierdo del ratón.
 Un cultivo enfermo se ve normal en el juego, así que las amenazas solo las ves en estos lugares, no en las plantas. Unos consejos breves en la parte inferior de la pantalla te guían paso a paso (puedes desactivarlos en los ajustes)." />
         <text name="fh_help_origin" text="De dónde vienen las amenazas" />
         <text name="fh_help_origin_01" text="Cada campo de un jugador con un cultivo en crecimiento puede tener como mucho una enfermedad y un tipo de plaga por temporada. Los campos de los NPC, los álamos y los cultivos intermedios nunca tienen amenazas; los prados, la hierba, el trébol y la alfalfa, solo si se activa en los ajustes. Los plátanos y el café del DLC Beans &amp; Alpacas tienen sus propias enfermedades en el DLC, así que el mod no los toca.
@@ -359,21 +359,22 @@ Una amenaza no aparece un día al azar. Cada día, el mod calcula la presión de
 – Con una protección más corta (ajuste), la protección de todo el campo termina ese tiempo después de la última pulverización." />
         <text name="fh_help_map" text="Mapa e información del campo" />
         <text name="fh_help_map_01" text="Recuadro de información del campo" />
-        <text name="fh_help_map_02" text="Cuando estás en un campo, el recuadro de información del campo muestra:
+        <text name="fh_help_map_02" text="Cuando estás en un campo, el recuadro «Enfermedades y plagas» abajo a la derecha, junto a la información del campo del juego, muestra:
 – Enfermedad y Plagas: la amenaza activa y su gravedad (leve, moderado, grave),
 – Riesgo de enfermedad y Riesgo de plagas: bajo, normal, elevado o alto, y a partir de elevado también la causa principal,
 – Protección – enfermedades y Protección – plagas: qué parte del campo está pulverizada,
-– una indicación del producto que combate la amenaza." />
+– una indicación del producto que combate la amenaza.
+– Cultivo destruido: cuánto cultivo ha destruido la fase grave esta temporada (superficie y parte del campo)." />
         <text name="fh_help_map_03" text="Mapa" />
         <text name="fh_help_map_04" text="En ESC &gt; Mapa, elige la página «Protección de cultivos». Bajo su título, un segundo selector con flechas cambia entre cinco capas. Al hacer clic en una entrada de la leyenda, esta se oculta en el mapa. Solo se muestran los campos de tu granja con un cultivo en crecimiento. Haz clic en una parcela para ver las amenazas y la protección de sus campos. Los campos con un cultivo que no puede tener amenazas (por ejemplo prados, hierba y cultivos intermedios, o un cultivo desactivado en los ajustes) no se muestran, y en un campo dividido en varios cultivos solo se ve la parte con el cultivo de la temporada." />
         <text name="fh_help_map_06" text="Colores de los tipos de amenaza" />
         <text name="fh_help_map_08" text="Minimapa" />
-        <text name="fh_help_map_09" text="Alt izquierdo + \ cambia la capa del minimapa: protección, enfermedades, plagas y ninguna capa. Puedes cambiar las teclas durante la partida en ESC &gt; Ajustes &gt; Controles, en la entrada «Field Health – capa de protección de cultivos en el minimapa» (el menú principal no muestra las teclas de los mods, porque los mods se cargan con la partida). Si pulverizas fungicida o insecticida con la capa del minimapa desactivada, la capa de protección se activa sola y se apaga unos segundos después de apagar el pulverizador. Si pulsas la tecla mientras pulverizas, se queda lo que elijas." />
+        <text name="fh_help_map_09" text="Alt izquierdo + \ cambia la capa del minimapa: protección, enfermedades, plagas y ninguna capa. Puedes cambiar las teclas durante la partida en ESC &gt; Ajustes &gt; Controles, en la entrada «Field Health – capa de protección de cultivos en el minimapa» (el menú principal no muestra las teclas de los mods, porque los mods se cargan con la partida). Cuando estás en un tractor en marcha con un pulverizador de fungicida o insecticida y la capa del minimapa está desactivada, la capa de protección se activa sola y desaparece unos segundos después de apagar el motor o bajar del tractor. Si pulsas la tecla mientras tanto, se mantiene tu elección. Cada pulsación de la tecla muestra el nombre de la capa en pantalla." />
         <text name="fh_help_pf" text="Precision Farming" />
         <text name="fh_help_pf_01" text="Con Precision Farming, Field Health funciona como una extensión suya y usa sus mapas de suelo. En lugar del abonado en general cuenta el nitrógeno comparado con el objetivo, y en lugar del encalado en general, el pH del suelo." />
         <text name="fh_help_pf_03" text="La mejor protección es el mismo trabajo que haces por el rendimiento: abonar hasta el objetivo, encalar hasta el pH óptimo y sembrar cultivos intermedios. El comando de consola fhPrecisionFarming escribe en el log cómo lee el mod los datos de Precision Farming." />
         <text name="fh_help_settings" text="Ajustes" />
-        <text name="fh_help_settings_01" text="Los ajustes del mod están en ESC &gt; Ajustes, en una pestaña propia llamada «Field Health», dividida en secciones. Se guardan con la partida. Todos los jugadores los ven, pero en multijugador solo el administrador puede cambiarlos (en un servidor dedicado, inicia sesión primero como administrador). Pasa el cursor por una opción para ver su descripción. La sección «Cultivos» desactiva las amenazas de algunos cultivos del mapa. La sección «Consejos» es propia de cada jugador y no se guarda en la partida: activa o desactiva los consejos breves de la parte inferior de la pantalla, ajusta cada cuánto salen y permite volver a empezarlos." />
+        <text name="fh_help_settings_01" text="Los ajustes del mod están en ESC &gt; Ajustes, en una pestaña propia llamada «Field Health», dividida en secciones. Se guardan con la partida. Todos los jugadores los ven, pero en multijugador solo el administrador puede cambiarlos (en un servidor dedicado, inicia sesión primero como administrador). Pasa el cursor por una opción para ver su descripción. La sección «Cultivos» desactiva las amenazas de algunos cultivos del mapa. La sección «Consejos» es propia de cada jugador y no se guarda en la partida: activa o desactiva los consejos breves de la parte inferior de la pantalla, ajusta cada cuánto salen y permite volver a empezarlos. Ahí también eliges cómo se muestran los avisos de amenazas: en el panel de la parte inferior de la pantalla, como una pequeña notificación del juego o desactivados. Los consejos y avisos del panel se cierran con el botón izquierdo del ratón." />
         <text name="fh_help_tips" text="Consejos" />
         <text name="fh_help_tips_01" text="Un plan para tener campos sanos" />
         <text name="fh_help_tips_02" text="1. Abona según las necesidades, encala y no siembres el mismo cultivo dos años seguidos. Siembra un cultivo intermedio entre los cultivos principales.
@@ -489,6 +490,20 @@ El historial de consejos de cada jugador se guarda en su perfil del juego (modSe
         <text name="fh_tipThreat_pea_leaf_weevil" text="La sitona del guisante es un pequeño curculiónido pardo grisáceo que muerde muescas semicirculares en el borde de las hojas del guisante, la judía y la soja. Sus larvas se alimentan en el suelo de los nódulos de las raíces, así que las plantas fijan menos nitrógeno del aire. Es más peligrosa en mayo, en la nascencia y las primeras hojas, en una primavera cálida. El riesgo aumenta cuando se siembra leguminosa tras leguminosa, y se combate con insecticida." />
         <text name="fh_tipThreat_rootworm" text="La diabrótica del maíz es un escarabajo que aparece pocas veces, pero es una de las plagas del maíz más peligrosas del mundo. Las larvas se alimentan de las raíces, así que las plantas se tumban y se curvan en forma de cuello de cisne, y los adultos dañan las sedas de las mazorcas. Hace más daño en julio y agosto, en la floración, en un verano cálido y seco. Los huevos pasan el invierno en el suelo, así que en monocultivo de maíz el riesgo se multiplica y la rotación de cultivos es la mejor protección. La plaga se combate con insecticida." />
         <text name="fh_tipThreat_ground_beetle" text="El zabro de los cereales es un escarabajo que aparece pocas veces, pero puede destruir localmente las siembras jóvenes de cereal. Las larvas viven en galerías verticales en el suelo y por la noche arrastran hojas dentro para masticarlas, dejando restos deshilachados que parecen estopa. Es más peligroso en otoño, sobre todo en octubre, durante la nascencia de los cereales de invierno, y menos en primavera. Cereal tras cereal y el cultivo sin arar aumentan el riesgo, y la plaga se combate con insecticida." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: cerrar consejo" />
+        <text name="fh_tip_close" text="Cerrar" />
+        <text name="fh_alert_title_new" text="Nueva amenaza" />
+        <text name="fh_alert_title_severe" text="Amenaza grave" />
+        <text name="fh_alert_title_many" text="Amenazas en tus campos" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Enfermedades y plagas" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Estilo de los avisos" />
+        <text name="fh_setting_alertStyle_desc" text="Cómo se te muestran los avisos de amenazas en tus campos: en el panel de la parte inferior de la pantalla, que se queda hasta que lo cierras con el botón izquierdo del ratón, como una pequeña notificación del juego arriba a la derecha o de ninguna manera. Solo te afecta a ti y no se guarda en la partida." />
+        <text name="fh_set_alertPanel" text="Panel" />
+        <text name="fh_set_alertSmall" text="Notificación pequeña" />
+        <text name="fh_hud_damage" text="Cultivo destruido" />
 
 
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="104">
     <author>MatrikSky</author>
-    <version>1.5.0.0</version>
+    <version>1.6.0.0</version>
     <title>
         <en>Field Health: Crop Diseases &amp; Pests</en>
         <pl>Zdrowie pól: choroby i szkodniki upraw</pl>
@@ -605,11 +605,16 @@ Idea on saanut innoituksensa BMP:n modista ”Crop Diseases”. Pullon malli per
 
     <actions>
         <action name="FH_MINIMAP_LAYER" category="ONFOOT VEHICLE" axisType="HALF"/>
+        <action name="FH_TIP_CLOSE" category="ONFOOT VEHICLE" axisType="HALF"/>
     </actions>
 
     <inputBinding>
         <actionBinding action="FH_MINIMAP_LAYER">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lalt KEY_backslash"/>
+        </actionBinding>
+        <actionBinding action="FH_TIP_CLOSE">
+            <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_LEFT"/>
+            <binding device="0_XINPUT_GAMEPAD" input="BUTTON_1"/>
         </actionBinding>
     </inputBinding>
 </modDesc>

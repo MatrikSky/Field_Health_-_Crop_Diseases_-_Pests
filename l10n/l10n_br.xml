@@ -298,10 +298,10 @@ O mod é realista, mas tranquilo para quem joga de forma casual: uma ameaça nun
         <text name="fh_help_intro_05" text="Números principais" />
         <text name="fh_help_intro_06" text="Valores padrão. O administrador pode mudar cada um deles nas configurações (última coluna)." />
         <text name="fh_help_intro_08" text="Onde conferir seus campos" />
-        <text name="fh_help_intro_09" text="– Painel de informações do campo (quando você está em um campo): as ameaças e sua gravidade, o risco com a causa principal e a proteção do campo.
+        <text name="fh_help_intro_09" text="– O painel “Doenças e pragas” no canto inferior direito (quando você está em um campo): ameaças e sua gravidade, risco e sua causa principal, proteção do campo, lavoura destruída.
 – Mapa (ESC &gt; Mapa &gt; Proteção de cultivos): cinco camadas – proteção, doenças, pragas, tipos de doença e tipos de praga.
 – Minimapa: troque a camada com Alt esquerdo + \.
-– Avisos: de uma nova ameaça, do estágio grave e de uma ameaça que veio de um campo vizinho.
+– Avisos: de uma nova ameaça, do estágio grave e de uma ameaça que veio de um campo vizinho. Aparecem no painel na parte de baixo da tela e ficam até você fechá-los com o botão esquerdo do rato.
 Uma lavoura doente parece normal no jogo, então você só vê as ameaças nesses lugares, não nas plantas. Dicas curtas na parte de baixo da tela guiam você passo a passo (dá para desligá-las nas configurações)." />
         <text name="fh_help_origin" text="De onde vêm as ameaças" />
         <text name="fh_help_origin_01" text="Cada campo de jogador com uma cultura em crescimento pode ter no máximo uma doença e um tipo de praga por safra. Campos de NPCs, choupos e plantas de cobertura nunca têm ameaças; pastagens, capim, trevo e alfafa só se isso estiver ativado nas configurações. As bananas e o café do DLC Beans &amp; Alpacas têm doenças próprias no DLC, então o mod não mexe neles.
@@ -359,21 +359,22 @@ Uma ameaça não aparece em um dia aleatório. Todos os dias o mod calcula a pre
 – Com uma proteção mais curta (configuração), a proteção do campo inteiro acaba esse tempo depois da última pulverização." />
         <text name="fh_help_map" text="Mapa e informações do campo" />
         <text name="fh_help_map_01" text="Painel de informações do campo" />
-        <text name="fh_help_map_02" text="Quando você está em um campo, o painel de informações do campo mostra:
+        <text name="fh_help_map_02" text="Quando você está em um campo, o painel “Doenças e pragas” no canto inferior direito, ao lado das informações do campo do jogo, mostra:
 – Doença e Pragas: a ameaça ativa e sua gravidade (leve, moderado, grave),
 – Risco de doença e Risco de pragas: baixo, normal, elevado ou alto, e a partir de elevado também a causa principal,
 – Proteção – doenças e Proteção – pragas: quanto do campo está pulverizado,
-– uma dica de qual produto combate a ameaça." />
+– uma dica de qual produto combate a ameaça.
+– Lavoura destruída: quanto da lavoura o estágio grave destruiu nesta safra (área e parte do campo)." />
         <text name="fh_help_map_03" text="Mapa" />
         <text name="fh_help_map_04" text="Em ESC &gt; Mapa, escolha a página “Proteção de cultivos”. Abaixo do título, um segundo seletor com setas alterna entre cinco camadas. Clicar em um item da legenda esconde esse item no mapa. Só aparecem os campos da sua fazenda com uma cultura em crescimento. Clique em um terreno para ver as ameaças e a proteção dos campos dele. Os campos com uma cultura que não pode pegar ameaças (por ex. pastagens, capim e plantas de cobertura, ou uma cultura desligada nas configurações) não aparecem, e em um campo dividido em várias culturas só aparece a parte com a cultura da safra." />
         <text name="fh_help_map_06" text="Cores dos tipos de ameaça" />
         <text name="fh_help_map_08" text="Minimapa" />
-        <text name="fh_help_map_09" text="Alt esquerdo + \ troca a camada do minimapa: proteção, doenças, pragas e nenhuma camada. Você pode mudar as teclas durante o jogo em ESC &gt; Configurações &gt; Controles, no item “Field Health – camada de proteção de cultivos no minimapa” (o menu principal não mostra as teclas dos mods, porque os mods são carregados junto com o jogo salvo). Se você pulverizar fungicida ou inseticida com a camada do minimapa desligada, a camada de proteção liga sozinha e desliga alguns segundos depois que você desliga o pulverizador. Se você apertar a tecla durante a pulverização, fica a sua escolha." />
+        <text name="fh_help_map_09" text="Alt esquerdo + \ troca a camada do minimapa: proteção, doenças, pragas e nenhuma camada. Você pode mudar as teclas durante o jogo em ESC &gt; Configurações &gt; Controles, no item “Field Health – camada de proteção de cultivos no minimapa” (o menu principal não mostra as teclas dos mods, porque os mods são carregados junto com o jogo salvo). Quando você está em um trator ligado com um pulverizador de fungicida ou inseticida e a camada do minimapa está desligada, a camada de proteção liga sozinha e some alguns segundos depois de você desligar o motor ou sair do trator. Se você apertar a tecla nesse meio tempo, sua escolha fica. Cada toque na tecla mostra o nome da camada na tela." />
         <text name="fh_help_pf" text="Cultivo de Precisão" />
         <text name="fh_help_pf_01" text="Com o Cultivo de Precisão, o Field Health funciona como uma extensão dele e usa seus mapas de solo. No lugar da adubação em geral conta o nitrogênio comparado com o valor-alvo, e no lugar da calagem em geral, o pH do solo." />
         <text name="fh_help_pf_03" text="A melhor proteção é o mesmo trabalho que você faz pela produtividade: adubar até o valor-alvo, fazer a calagem até o pH ideal e plantar plantas de cobertura. O comando de console fhPrecisionFarming escreve no log como o mod lê os dados do Cultivo de Precisão." />
         <text name="fh_help_settings" text="Configurações" />
-        <text name="fh_help_settings_01" text="As configurações do mod ficam em ESC &gt; Configurações, em uma aba própria chamada “Field Health”, dividida em seções. Elas são salvas junto com o jogo. Todos os jogadores as veem, mas no multijogador só o administrador pode mudá-las (em um servidor dedicado, entre primeiro como administrador). Passe o mouse sobre uma opção para ver a descrição. A seção “Culturas” desliga as ameaças de algumas culturas do mapa. A seção “Dicas” é de cada jogador e não fica no jogo salvo: liga ou desliga as dicas curtas na parte de baixo da tela, define a frequência e permite recomeçar as dicas." />
+        <text name="fh_help_settings_01" text="As configurações do mod ficam em ESC &gt; Configurações, em uma aba própria chamada “Field Health”, dividida em seções. Elas são salvas junto com o jogo. Todos os jogadores as veem, mas no multijogador só o administrador pode mudá-las (em um servidor dedicado, entre primeiro como administrador). Passe o mouse sobre uma opção para ver a descrição. A seção “Culturas” desliga as ameaças de algumas culturas do mapa. A seção “Dicas” é de cada jogador e não fica no jogo salvo: liga ou desliga as dicas curtas na parte de baixo da tela, define a frequência e permite recomeçar as dicas. Ali você também escolhe como os avisos de ameaças aparecem: no painel na parte de baixo da tela, como uma pequena notificação do jogo, ou desligados. As dicas e os avisos do painel fecham com o botão esquerdo do rato." />
         <text name="fh_help_tips" text="Dicas" />
         <text name="fh_help_tips_01" text="Um plano para campos sadios" />
         <text name="fh_help_tips_02" text="1. Adube conforme a necessidade, faça a calagem e não plante a mesma cultura dois anos seguidos. Entre as culturas principais, plante uma planta de cobertura.
@@ -489,6 +490,20 @@ O histórico de dicas de cada jogador fica no perfil do jogo dele (modSettings/F
         <text name="fh_tipThreat_pea_leaf_weevil" text="A sitona-da-ervilha é um pequeno curculionídeo marrom acinzentado que rói recortes em meia lua na borda das folhas da ervilha, do feijão e da soja. As larvas se alimentam no solo dos nódulos das raízes, então as plantas fixam menos nitrogênio do ar. É mais perigosa em maio, na emergência e nas primeiras folhas, em uma primavera quente. O risco aumenta quando se planta leguminosa atrás de leguminosa, e ela é controlada com inseticida." />
         <text name="fh_tipThreat_rootworm" text="A larva-alfinete do milho é um besouro que aparece raramente, mas está entre as pragas do milho mais perigosas do mundo. As larvas se alimentam das raízes, então as plantas tombam e se curvam em forma de pescoço de ganso, e os adultos danificam os estigmas das espigas. Faz mais estragos em julho e agosto, na floração, em um verão quente e seco. Os ovos passam o inverno no solo, por isso em monocultura de milho o risco se multiplica e a rotação de culturas é a melhor proteção. A praga é controlada com inseticida." />
         <text name="fh_tipThreat_ground_beetle" text="O carabídeo-dos-cereais é um besouro que aparece raramente, mas pode destruir localmente as lavouras novas de cereais. As larvas vivem em galerias verticais no solo e à noite puxam folhas para dentro para mastigar, deixando restos desfiados que parecem estopa. É mais perigoso no outono, principalmente em outubro, durante a emergência dos cereais de inverno, e menos na primavera. Cereal atrás de cereal e o cultivo sem aração aumentam o risco, e a praga é controlada com inseticida." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: fechar dica" />
+        <text name="fh_tip_close" text="Fechar" />
+        <text name="fh_alert_title_new" text="Nova ameaça" />
+        <text name="fh_alert_title_severe" text="Ameaça grave" />
+        <text name="fh_alert_title_many" text="Ameaças nos seus campos" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Doenças e pragas" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Estilo dos avisos" />
+        <text name="fh_setting_alertStyle_desc" text="Como os avisos de ameaças nos seus campos são mostrados para você: no painel na parte de baixo da tela, que fica até você fechá-lo com o botão esquerdo do mouse, como uma pequena notificação do jogo no canto superior direito, ou de jeito nenhum. Vale só para você e não fica salvo no jogo." />
+        <text name="fh_set_alertPanel" text="Painel" />
+        <text name="fh_set_alertSmall" text="Notificação pequena" />
+        <text name="fh_hud_damage" text="Lavoura destruída" />
 
 
 

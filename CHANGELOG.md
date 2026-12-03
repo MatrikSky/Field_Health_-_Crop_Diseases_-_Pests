@@ -16,6 +16,29 @@ Versions have four numbers, **A.B.C.D**:
 Raising a number sets the numbers after it to 0: 1.2.3.4 → 1.3.0.0. When a version brings several kinds of changes, the highest one counts.
 **Every version loads the savegames of all earlier versions**, so nothing you own or set in the game is lost by an update.
 
+## [1.6.0.0] - 2026-12-03
+
+### Added
+
+- **Tips stay until you close them:** a tip now stays at the bottom of the screen until you close it with the **left mouse button** (on a gamepad: the first button). The panel shows the button.
+- **Alert style for every player:** a new row in the *Tips* section of the settings lets each player choose how alerts about threats on their fields are shown: in the panel at the bottom of the screen (default), as the small notification of the game at the top right, or not at all. It is kept in the player's profile, not in the savegame. The admin's *Threat notifications* setting still switches alerts off for everyone.
+- **Destroyed crop in the field info:** the *Diseases and pests* box shows how much crop the severe stage destroyed this season, as an area and a share of the field. It starts again at zero with every new crop. Older savegames start at zero too.
+
+### Changed
+
+- **A section of its own in the field info:** the threats, risks and protection of the field you stand on are now in their own *Diseases and pests* box at the bottom right, like Precision Farming and other mods have, instead of inside the game's field info box. Each mod keeps its own box, so the boxes of other mods (for example soil moisture) stay as they are. The area and expected harvest of the crop's part stay in the game's field info box.
+- **Alerts about threats in the tips panel:** a new threat, a threat that came from a neighbouring field and the severe stage now appear in the same panel at the bottom of the screen instead of the small notification at the top right, and stay until you close them. Several alerts are shown together. They come before tips, also when tips are switched off, and a tip that was open comes back after them. Alerts can still be switched off in the settings (*Threat notifications*).
+- The protection layer on the minimap now turns on as soon as you sit in a running tractor with a sprayer of fungicide or insecticide, not only once you start spraying. It goes off again a few seconds after you stop the motor or leave the tractor. Pressing the minimap key in the meantime keeps your own choice.
+- Switching the minimap layer shows its name on the screen (Protection, Diseases, Pests or off).
+- **Tips come at the right moment:** apart from the welcome, general tips now come only when they fit: tips about products, checking fields, farming, weather, AI helpers and settings when you sit in a running tractor with a sprayer of fungicide or insecticide, and tips about how spraying works while you spray. Tips about a threat on your fields and about the severe stage still come anywhere.
+- **Works together with Advanced Damage System:** its notifications appear in the same place at the bottom of the screen. While one of them is open, the Field Health panel waits and comes back after it, and the click that closes it does not close the Field Health panel too.
+- **Weeds count only when there are many of them:** a few small weeds no longer raise the risk of threats. Weeds count once they have grown and cover a good part of the crop (about a quarter of the field), and a pest that lives on weeds, or a threat brought mainly by weeds, now starts where the weeds grow.
+- The in-game help describes the new *Diseases and pests* box, the alerts in the panel that close with the left mouse button, the minimap layer that turns on with a ready sprayer and the alert style.
+
+### Fixed
+
+- Fields made bigger in the game, for example with a forest mulcher and a plough, now count as a whole. The game keeps the outline a field has in the map, so the new part had no threats, no protection and didn't show on the map, while Precision Farming already saw it. Field Health now adds crop next to a player's field on the same farmland to that field. A thin strip of crop along the edge is left out, so spraying the field as before still covers it.
+
 ## [1.5.0.0] - 2026-11-24
 
 ### Added
@@ -146,6 +169,7 @@ The first public release.
 - A map page "Crop protection" with five layers, a minimap layer (Left Alt + \\), field info lines, farmland info and notifications.
 - 25 settings in the game menu, Precision Farming support, onions of the Highlands Fishing DLC, full in-game help, English and Polish, multiplayer.
 
+[1.6.0.0]: https://github.com/MatrikSky/Field_Health_-_Crop_Diseases_-_Pests/releases/tag/v1.6.0.0
 [1.5.0.0]: https://github.com/MatrikSky/Field_Health_-_Crop_Diseases_-_Pests/releases/tag/v1.5.0.0
 [1.4.1.0]: https://github.com/MatrikSky/Field_Health_-_Crop_Diseases_-_Pests/releases/tag/v1.4.1.0
 [1.4.0.0]: https://github.com/MatrikSky/Field_Health_-_Crop_Diseases_-_Pests/releases/tag/v1.4.0.0

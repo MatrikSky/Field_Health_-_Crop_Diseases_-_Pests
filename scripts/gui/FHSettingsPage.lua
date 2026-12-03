@@ -379,7 +379,7 @@ function FHSettingsPage:fillDynamic(layout)
         end
     end
     addHeader(templates.header, layout, "fh_settings_section_tips", self.dynamic)
-    for _, name in ipairs({"tips", "tipsFrequency", "tipsReset"}) do
+    for _, name in ipairs({"tips", "tipsFrequency", "alertStyle", "tipsReset"}) do
         local option = addRow(templates.row, layout, FHUtil.text("fh_setting_" .. name), FHUtil.text("fh_setting_" .. name .. "_desc"),
             "fieldHealth_" .. name, self.dynamic)
         if option ~= nil then
@@ -399,6 +399,9 @@ function FHSettingsPage:bindDynamic()
     end
     if tips.tipsFrequency ~= nil then
         onChange(tips.tipsFrequency, function(state) FHTips:setFrequency(state) end)
+    end
+    if tips.alertStyle ~= nil then
+        onChange(tips.alertStyle, function(state) FHTips:setAlertStyle(state) end)
     end
     if tips.tipsReset ~= nil then
         onChange(tips.tipsReset, function()
@@ -486,6 +489,10 @@ function FHSettingsPage:refresh()
     if tips.tipsFrequency ~= nil then
         tips.tipsFrequency:setTexts(FHTips:getFrequencyLabels())
         tips.tipsFrequency:setState(FHTips.frequency or FHTips.DEFAULT_FREQUENCY)
+    end
+    if tips.alertStyle ~= nil then
+        tips.alertStyle:setTexts(FHTips:getAlertStyleLabels())
+        tips.alertStyle:setState(FHTips.alertStyle or FHTips.DEFAULT_ALERT_STYLE)
     end
     if tips.tipsReset ~= nil then
         -- two equal texts: either arrow is a click on the button

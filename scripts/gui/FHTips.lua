@@ -1,12 +1,21 @@
 -- Field Health: tips in a panel at the bottom of the screen. General tips
--- come one after another in a fixed order, at random intervals. Event tips
+-- come one after another in a fixed order, at random intervals, each only in
+-- its situation (in a running vehicle with a sprayer of our liquid, or while
+-- spraying it); the welcome comes anywhere. Event tips
 -- come when something happens: a sprayer with a liquid is ready, the player
 -- sprays, a threat reaches the severe stage. A threat tip describes a disease
 -- or pest the first time it appears on one of the player's fields. Every tip
 -- is shown once per player: the history is kept in the player's profile, for
 -- all savegames, until the player resets it in the settings. Nothing of this
--- goes into the savegame.
+-- goes into the savegame. A tip stays on the screen until the player closes it
+-- with the left mouse button. Alerts about threats on the
+-- farm's fields use the same panel and come before tips, also when tips are
+-- switched off.
 FHTips = {}
+
+FHTips.ACTION = "FH_TIP_CLOSE"
+-- alerts shown together in the panel at most (the newest)
+FHTips.MAX_ALERTS = 6
 
 FHTips.FILE = "modSettings/FS25_FieldHealth/tips.xml"
 FHTips.FILE_VERSION = 1
@@ -16,6 +25,14 @@ FHTips.GENERAL = {"welcome", "monitoring", "products", "whenToSpray", "protectio
 -- Event tips in the order they are shown when several wait; threat tips
 -- (id THREAT_PREFIX .. threat name) come before all of them.
 FHTips.EVENTS = {"severe", "sprayerReady", "spraying"}
+-- Situation a general tip belongs to (missing = anywhere): "ready" in a
+-- running vehicle with a sprayer of our liquid, "spraying" while spraying it.
+FHTips.CONTEXTS = {
+    monitoring = "ready", products = "ready", whenToSpray = "ready", farming = "ready",
+    weather = "ready", aiHelper = "ready", settings = "ready", protection = "spraying"
+}
+-- the situation lasts this long before a general tip of it comes (ms)
+FHTips.CONTEXT_DELAY = 10000
 FHTips.THREAT_PREFIX = "threat_"
 
 -- Minutes of play between two general tips (randomised below).
@@ -25,6 +42,14 @@ FHTips.FREQUENCIES = {
     {text = "fh_set_often", minutes = 5}
 }
 FHTips.DEFAULT_FREQUENCY = 2
+-- How the player wants alerts about threats: in the panel, as the small
+-- notification of the game, or not at all (setting of the player).
+FHTips.ALERT_STYLES = {
+    {name = "panel", text = "fh_set_alertPanel"},
+    {name = "small", text = "fh_set_alertSmall"},
+    {name = "off", text = "fh_set_off"}
+}
+FHTips.DEFAULT_ALERT_STYLE = 1
 FHTips.FIRST_DELAY = {45000, 90000}
 FHTips.SPREAD = {0.6, 1.4}
 -- no tip right after another one (ms)
@@ -35,35 +60,45 @@ FHTips.EVENT_WAIT = 120000
 FHTips.THREAT_WAIT = 900000
 FHTips.CHECK_INTERVAL = 500
 
-FHTips.DURATION_MIN = 10000
-FHTips.DURATION_MAX = 32000
-FHTips.DURATION_PER_CHAR = 65
 FHTips.FADE_IN = 250
-FHTips.FADE_OUT = 500
 
 FHTips.PANEL = {
     width = 0.38, bottom = 0.1, padding = 0.009, gap = 0.006,
     titleSize = 0.0165, textSize = 0.0145, lineSpacing = 1.25,
     background = {0, 0, 0, 0.72}, divider = {1, 1, 1, 0.18},
-    title = {0.45, 0.78, 0.26, 1}, label = {1, 1, 1, 0.55}, text = {1, 1, 1, 1}
+    title = {0.45, 0.78, 0.26, 1}, alertTitle = {0.96, 0.42, 0.18, 1}, severeTitle = {0.92, 0.2, 0.16, 1},
+    label = {1, 1, 1, 0.55}, text = {1, 1, 1, 1}, footerSize = 0.0125
 }
+
+-- shown alerts so far (tests and the network test read them)
+FHTips.alertCount = 0
+FHTips.lastAlert = nil
 
 function FHTips:load()
     self.enabled = true
     self.frequency = FHTips.DEFAULT_FREQUENCY
+    self.alertStyle = FHTips.DEFAULT_ALERT_STYLE
     self.seen = {}
     self.queue = {}
+    self.alerts = {}
     self.current = nil
+    self.paused = nil
     self.downtime = 0
+    self.mouseDown, self.padDown = true, true
     self.checkTimer = 0
+    self.context, self.contextTime = nil, 0
     self.nextGeneral = FHTips.randomDelay(FHTips.FIRST_DELAY)
     self.lines = nil
     self:readFile()
 end
 
 function FHTips:unload()
-    self.current = nil
-    self.queue = {}
+    self.current, self.paused = nil, nil
+    self.queue, self.alerts = {}, {}
+    if self.glyph ~= nil and self.glyph.delete ~= nil then
+        pcall(self.glyph.delete, self.glyph)
+    end
+    self.glyph = nil
 end
 
 function FHTips.randomDelay(range)
@@ -101,6 +136,10 @@ function FHTips:readFile()
     if frequency ~= nil and FHTips.FREQUENCIES[frequency] ~= nil then
         self.frequency = frequency
     end
+    local alertStyle = getXMLInt(xmlFile, "fieldHealthTips#alertStyle")
+    if alertStyle ~= nil and FHTips.ALERT_STYLES[alertStyle] ~= nil then
+        self.alertStyle = alertStyle
+    end
     for id in string.gmatch(getXMLString(xmlFile, "fieldHealthTips#seen") or "", "%S+") do
         self.seen[id] = true
     end
@@ -128,6 +167,7 @@ function FHTips:writeFile()
     setXMLInt(xmlFile, "fieldHealthTips#version", FHTips.FILE_VERSION)
     setXMLBool(xmlFile, "fieldHealthTips#enabled", self.enabled)
     setXMLInt(xmlFile, "fieldHealthTips#frequency", self.frequency)
+    setXMLInt(xmlFile, "fieldHealthTips#alertStyle", self.alertStyle or FHTips.DEFAULT_ALERT_STYLE)
     setXMLString(xmlFile, "fieldHealthTips#seen", table.concat(seen, " "))
     saveXMLFile(xmlFile)
     delete(xmlFile)
@@ -140,7 +180,10 @@ end
 function FHTips:setEnabled(enabled)
     self.enabled = enabled == true
     if not self.enabled then
-        self.current, self.queue = nil, {}
+        self.queue, self.paused = {}, nil
+        if self.current ~= nil and not self.current.alert then
+            self.current = nil
+        end
     end
     self:writeFile()
 end
@@ -151,6 +194,30 @@ function FHTips:setFrequency(index)
         self.nextGeneral = math.min(self.nextGeneral, self:getInterval())
         self:writeFile()
     end
+end
+
+function FHTips:setAlertStyle(index)
+    if FHTips.ALERT_STYLES[index] ~= nil then
+        self.alertStyle = index
+        if FHTips.ALERT_STYLES[index].name ~= "panel" and self.current ~= nil and self.current.alert then
+            self:close()
+        end
+        self:writeFile()
+    end
+end
+
+-- "panel", "small" or "off"
+function FHTips:getAlertStyle()
+    local style = FHTips.ALERT_STYLES[self.alertStyle or FHTips.DEFAULT_ALERT_STYLE] or FHTips.ALERT_STYLES[FHTips.DEFAULT_ALERT_STYLE]
+    return style.name
+end
+
+function FHTips:getAlertStyleLabels()
+    local labels = {}
+    for i, style in ipairs(FHTips.ALERT_STYLES) do
+        labels[i] = FHUtil.text(style.text)
+    end
+    return labels
 end
 
 function FHTips:getFrequencyLabels()
@@ -165,7 +232,10 @@ end
 function FHTips:reset()
     self.seen = {}
     self.queue = {}
-    self.current = nil
+    self.paused = nil
+    if self.current ~= nil and not self.current.alert then
+        self.current = nil
+    end
     self.downtime = 0
     self.nextGeneral = FHTips.FIRST_DELAY[1]
     self:writeFile()
@@ -176,12 +246,51 @@ end
 ---------------------------------------------------------------------------
 
 function FHTips:getNextGeneral()
+    local settled = (self.contextTime or 0) >= FHTips.CONTEXT_DELAY
     for _, id in ipairs(FHTips.GENERAL) do
-        if not self.seen[id] then
+        local context = FHTips.CONTEXTS[id]
+        if not self.seen[id] and (context == nil or (settled and context == self.context)) then
             return id
         end
     end
     return nil
+end
+
+-- The local player's situation for general tips (FHTips.CONTEXTS).
+function FHTips:getContext()
+    local sprayer, turnedOn, vehicle = FHProducts:getLocalSprayer()
+    if sprayer == nil or vehicle == nil then
+        return nil
+    end
+    if turnedOn then
+        return "spraying"
+    end
+    local rootVehicle = vehicle.getRootVehicle ~= nil and vehicle:getRootVehicle() or vehicle
+    if rootVehicle.getIsMotorStarted == nil or rootVehicle:getIsMotorStarted() then
+        return "ready"
+    end
+    return nil
+end
+
+function FHTips:updateContext()
+    local context = self:getContext()
+    if context ~= self.context then
+        self.context, self.contextTime = context, 0
+    end
+end
+
+-- The notification panel of Advanced Damage System sits where ours does:
+-- ours waits while it is open. Its globals live in the mod's environment.
+function FHTips.isOtherPanelOpen()
+    local environment = _G["FS25_AdvancedDamageSystem"]
+    local ads = _G.ADS_Main
+    if ads == nil and type(environment) == "table" then
+        ads = environment.ADS_Main
+    end
+    local hud = type(ads) == "table" and ads.hud or nil
+    local panel = type(hud) == "table" and hud.notificationPanel or nil
+    return type(panel) == "table" and panel.isVisible == true and panel.text ~= nil
+        and (panel.endTime == nil or g_time == nil or g_time < panel.endTime)
 end
 
 -- The threat a threat tip describes, nil for other tips.
@@ -245,8 +354,9 @@ function FHTips.getText(id, extra)
     return title, text
 end
 
-function FHTips:canShow()
-    if not self.enabled or g_dedicatedServer ~= nil or g_currentMission == nil or not FHSettings.isOn("enabled") then
+-- The panel can be drawn now (alerts and tips).
+function FHTips:canDisplay()
+    if g_dedicatedServer ~= nil or g_currentMission == nil or not FHSettings.isOn("enabled") then
         return false
     end
     local farmId = FHUtil.getLocalFarmId()
@@ -256,16 +366,21 @@ function FHTips:canShow()
     if g_currentMission.paused or (g_gui ~= nil and g_gui:getIsGuiVisible() and not g_gui:getIsOverlayGuiVisible()) then
         return false
     end
+    if FHTips.isOtherPanelOpen() then
+        return false
+    end
     local hud = g_currentMission.hud
     return hud == nil or hud.getIsVisible == nil or hud:getIsVisible()
 end
 
+-- Tips can come now.
+function FHTips:canShow()
+    return self.enabled and self:canDisplay()
+end
+
 function FHTips:show(id, extra)
     local title, text = FHTips.getText(id, extra)
-    self.current = {
-        id = id, title = title, text = text, time = 0,
-        duration = FHUtil.clamp(#text * FHTips.DURATION_PER_CHAR, FHTips.DURATION_MIN, FHTips.DURATION_MAX)
-    }
+    self.current = {id = id, title = title, text = text, time = 0}
     self.lines = nil
     self.seen[id] = true
     self:writeFile()
@@ -298,6 +413,91 @@ function FHTips:onAlert(kind, threatKey)
     end
 end
 
+-- An alert of the simulation (text already in the player's language). It
+-- takes the panel at once; a tip that was open comes back after it.
+function FHTips:addAlert(kind, text)
+    table.insert(self.alerts, {kind = kind, text = text})
+    while #self.alerts > FHTips.MAX_ALERTS do
+        table.remove(self.alerts, 1)
+    end
+    FHTips.alertCount = FHTips.alertCount + 1
+    FHTips.lastAlert = text
+    local current = self.current
+    if current ~= nil and not current.alert then
+        self.paused = current
+    end
+    self:showAlerts()
+end
+
+function FHTips:showAlerts()
+    if #self.alerts == 0 then
+        return
+    end
+    local severe, texts = false, {}
+    for i, alert in ipairs(self.alerts) do
+        severe = severe or alert.kind == "severe"
+        texts[i] = alert.text
+    end
+    local titleKey = #self.alerts > 1 and "fh_alert_title_many" or (severe and "fh_alert_title_severe" or "fh_alert_title_new")
+    self.current = {alert = true, severe = severe, title = FHUtil.text(titleKey), text = table.concat(texts, "\n"), time = 0}
+    self.lines = nil
+end
+
+-- The player closed the panel: alerts are done, a tip that waited behind
+-- them comes back, otherwise the next tip comes after a while.
+function FHTips:close()
+    local current = self.current
+    if current == nil then
+        return
+    end
+    self.lines = nil
+    if current.alert then
+        self.alerts = {}
+        self.current, self.paused = self.paused, nil
+        if self.current ~= nil then
+            self.current.time = 0
+        else
+            self.downtime = math.max(self.downtime, FHTips.DOWNTIME)
+        end
+        return
+    end
+    self.current = nil
+    self.downtime = FHTips.DOWNTIME
+end
+
+---------------------------------------------------------------------------
+-- Input: the panel closes with the left mouse button or the first gamepad
+-- button, read straight from the input like the notifications of Advanced
+-- Damage System. An action event depended on the input context and on other
+-- mods using the same keys; the action FH_TIP_CLOSE only draws the glyph.
+---------------------------------------------------------------------------
+
+FHTips.GAMEPAD_BUTTON = 1
+
+function FHTips.isGamepadDown()
+    if getNumOfGamepads == nil or getInputButton == nil then
+        return false
+    end
+    for gamepadId = 0, getNumOfGamepads() - 1 do
+        if getInputButton(FHTips.GAMEPAD_BUTTON, gamepadId) > 0 then
+            return true
+        end
+    end
+    return false
+end
+
+-- Closes on a new press only: a button held when the panel came up, or the
+-- click that closed a menu, does not close it.
+function FHTips:updateInput()
+    local mouseDown = Input ~= nil and Input.isMouseButtonPressed ~= nil and Input.isMouseButtonPressed(Input.MOUSE_BUTTON_LEFT) or false
+    local padDown = FHTips.isGamepadDown()
+    local pressed = (mouseDown and not self.mouseDown) or (padDown and not self.padDown)
+    self.mouseDown, self.padDown = mouseDown, padDown
+    if pressed and self.current ~= nil and self:canDisplay() and not (g_gui ~= nil and g_gui:getIsGuiVisible()) then
+        self:close()
+    end
+end
+
 -- The local player's sprayer: ready in a running vehicle, or spraying on a field.
 function FHTips:checkSprayer()
     local sprayer, turnedOn, vehicle = FHProducts:getLocalSprayer()
@@ -320,9 +520,10 @@ function FHTips:checkSprayer()
 end
 
 function FHTips:update(dt)
-    if g_dedicatedServer ~= nil or not self.enabled then
+    if g_dedicatedServer ~= nil then
         return
     end
+    self:updateInput()
     for i = #self.queue, 1, -1 do
         local waiting = self.queue[i]
         waiting.wait = waiting.wait - dt
@@ -330,7 +531,14 @@ function FHTips:update(dt)
             table.remove(self.queue, i)
         end
     end
-    if not self:canShow() then
+    if not self:canDisplay() then
+        return
+    end
+    -- open until the player closes it
+    if self.current ~= nil then
+        self.current.time = self.current.time + dt
+    end
+    if not self.enabled then
         return
     end
 
@@ -338,15 +546,10 @@ function FHTips:update(dt)
     if self.checkTimer <= 0 then
         self.checkTimer = FHTips.CHECK_INTERVAL
         FHUtil.protect("tips", self.checkSprayer, self)
+        FHUtil.protect("tips", self.updateContext, self)
     end
-
-    local current = self.current
-    if current ~= nil then
-        current.time = current.time + dt
-        if current.time >= current.duration then
-            self.current = nil
-            self.downtime = FHTips.DOWNTIME
-        end
+    self.contextTime = (self.contextTime or 0) + dt
+    if self.current ~= nil then
         return
     end
     self.downtime = math.max(0, self.downtime - dt)
@@ -376,12 +579,13 @@ function FHTips:update(dt)
             return
         end
     end
+    -- a general tip that is due waits for its situation
     if self.nextGeneral <= 0 then
         local id = self:getNextGeneral()
         if id ~= nil then
             self:show(id)
+            self.nextGeneral = self:getInterval()
         end
-        self.nextGeneral = self:getInterval()
     end
 end
 
@@ -415,24 +619,54 @@ function FHTips.wrap(text, size, width)
     return lines
 end
 
+-- Key and action under the text, drawn with the game's key glyphs; without
+-- them only the action is written.
+function FHTips:drawFooter(y, size, alpha)
+    local label = FHUtil.text("fh_tip_close")
+    if self.glyph == nil and InputGlyphElement ~= nil and g_inputDisplayManager ~= nil then
+        local ok, glyph = pcall(InputGlyphElement.new, g_inputDisplayManager, size, size)
+        self.glyph = ok and glyph or false
+        if self.glyph then
+            self.glyph.isLeftAligned = true
+            if not pcall(self.glyph.setAction, self.glyph, FHTips.ACTION, label, size, true) then
+                self.glyph = false
+            end
+        end
+    end
+    if self.glyph then
+        local glyphWidth = self.glyph:getGlyphWidth()
+        local total = glyphWidth + size * 0.4 + getTextWidth(size, label)
+        self.glyph:setPosition(0.5 - total * 0.5, y)
+        if pcall(self.glyph.draw, self.glyph) then
+            return
+        end
+        self.glyph = false
+    end
+    setTextBold(false)
+    setTextAlignment(RenderText.ALIGN_CENTER)
+    setTextColor(1, 1, 1, 0.7 * alpha)
+    renderText(0.5, y + size * 0.15, size, label)
+end
+
 function FHTips:draw()
     local current = self.current
-    if current == nil or not self:canShow() then
+    if current == nil or not self:canDisplay() then
         return
     end
     local panel = FHTips.PANEL
-    local alpha = math.min(1, current.time / FHTips.FADE_IN, (current.duration - current.time) / FHTips.FADE_OUT)
+    local alpha = math.min(1, current.time / FHTips.FADE_IN)
     if alpha <= 0 then
-        return
+        alpha = 0.01
     end
     local titleSize, bodySize = textSize(panel.titleSize), textSize(panel.textSize)
+    local footerSize = textSize(panel.footerSize)
     local width = panel.width
     local inner = width - 2 * panel.padding
     if self.lines == nil then
         self.lines = FHTips.wrap(current.text, bodySize, inner)
     end
     local lineHeight = bodySize * panel.lineSpacing
-    local height = panel.padding * 2 + titleSize + panel.gap * 2 + #self.lines * lineHeight
+    local height = panel.padding * 2 + titleSize + panel.gap * 4 + #self.lines * lineHeight + footerSize * 1.4
     local left = 0.5 - width / 2
     local bottom = panel.bottom
     local top = bottom + height
@@ -444,7 +678,7 @@ function FHTips:draw()
 
     setTextBold(true)
     setTextAlignment(RenderText.ALIGN_CENTER)
-    setTextColor(colour(panel.title))
+    setTextColor(colour(current.alert and (current.severe and panel.severeTitle or panel.alertTitle) or panel.title))
     local y = top - panel.padding - titleSize
     renderText(0.5, y, titleSize, utf8ToUpper ~= nil and utf8ToUpper(current.title) or current.title)
     y = y - panel.gap
@@ -457,6 +691,8 @@ function FHTips:draw()
         y = y - lineHeight
         renderText(0.5, y + (lineHeight - bodySize) * 0.5, bodySize, line)
     end
+    y = y - panel.gap * 2 - footerSize * 1.2
+    self:drawFooter(y, footerSize, alpha)
 
     setTextAlignment(RenderText.ALIGN_LEFT)
     setTextColor(1, 1, 1, 1)

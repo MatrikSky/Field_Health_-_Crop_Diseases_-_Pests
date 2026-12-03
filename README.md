@@ -55,8 +55,8 @@ Your fields finally come alive! Field Health adds crop diseases and pests to Far
 - 🧩 **Natural outbreaks:** irregular patches that grow, send small new patches downwind and can jump to a touching field.
 - 💧 **One spray cures it:** fungicide or insecticide removes the threat and protects the field until harvest. The AI helper only sprays where it's needed, and a crop ready to harvest is protected without spraying.
 - 🧴 **Real products:** 1 l bottles and 5 l and 20 l canisters with realistic labels from two brands, Opryskex and MST.
-- 🗺️ **A clear overview:** a map page with five layers, a minimap layer that turns on by itself while you spray, field info lines and notifications.
-- 💡 **Tips:** short tips at the bottom of the screen explain what is special about the mod, describe each disease and pest when it first shows up on your fields and help at the right moment (a sprayer ready to go, spraying, the severe stage). Every player can turn them off or start them over.
+- 🗺️ **A clear overview:** a map page with five layers, a minimap layer that turns on by itself when your sprayer is ready, a field info box of its own and notifications.
+- 💡 **Tips:** short tips at the bottom of the screen explain what is special about the mod, describe each disease and pest when it first shows up on your fields and help at the right moment (a sprayer ready to go, spraying, the severe stage). A tip stays until you close it with the left mouse button. Every player can turn them off or start them over.
 - ⚙️ **34 settings:** switch the whole mod, diseases or pests off, a calm start, chances, speed, spread, damage, protection, usage and prices, all in a Field Health tab in the game menu. The admin can also switch off threats for chosen crops of the map.
 - 🌍 **20 languages:** the game language is picked automatically.
 - 🔌 **Plays well with others:** Precision Farming, onions from the Highlands Fishing DLC, the Beans & Alpacas DLC, mod maps, multiplayer and safe savegames.
@@ -511,11 +511,12 @@ You buy them in the shop in 1 l bottles and in 5 l and 20 l canisters. Put the c
 
 ### Field info box
 
-While you're on a field, the field info box shows:
+While you're on a field, the mod shows its own **Diseases and pests** box at the bottom right, next to the game's field info and the boxes of other mods:
 
 - **Disease** and **Pests**: the active threat and how bad it is (low, medium, severe),
 - **Disease risk** and **Pest risk**: low, normal, elevated or high, and from elevated on also the main cause,
 - **Disease protection** and **Pest protection**: how much of the field is sprayed,
+- **Destroyed crop**: how much crop the severe stage destroyed this season (area and share of the field),
 - a hint which product deals with the threat.
 
 ### Map
@@ -557,11 +558,11 @@ In **ESC > Map** pick the page **Crop protection**. Right below its title there'
 
 <kbd>Left Alt</kbd> + <kbd>&#92;</kbd> switches the minimap layer between protection, diseases, pests and no layer. You can change the keys during the game in **ESC > Settings > Controls**, look for the Field Health minimap layer. The main menu doesn't list mod keys, because mods are only loaded with the savegame.
 
-While you spray fungicide or insecticide and the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you turn the sprayer off. Press the key while spraying and your own choice stays.
+When you sit in a running tractor with a sprayer of fungicide or insecticide and the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you stop the motor or leave the tractor. Press the key in the meantime and your own choice stays. Each press of the key shows the name of the layer on the screen.
 
 ### Notifications
 
-You get a notification about a new threat, about the severe stage and about a threat that came over from a neighbouring field. They go to the players of the farm that owns the field, each in their own language, and you can turn them off in the settings.
+You get an alert about a new threat, about the severe stage and about a threat that came over from a neighbouring field. It appears in the panel at the bottom of the screen, like the tips, and stays until you close it with the left mouse button. Several alerts are shown together. They go to the players of the farm that owns the field, each in their own language. Every player chooses in the *Tips* section of the settings how they want them: in the panel, as the small notification of the game, or not at all. The admin can also turn them off for everyone.
 
 <p align="right"><a href="#-contents">⬆️ Back to contents</a></p>
 
@@ -801,7 +802,7 @@ Yes. It works on any map and in 20 languages. The diseases and pests are the com
 <details>
 <summary><b>Does it work on my map and with mod crops?</b></summary>
 
-Yes. All crops of the base game and the onions from the Highlands Fishing DLC have their own threats. Crops from maps and mods that the mod doesn't know can get grey mould and aphids. Bananas and coffee of the Beans & Alpacas DLC keep the diseases of the DLC.
+Yes. All crops of the base game and the onions from the Highlands Fishing DLC have their own threats. Crops from maps and mods that the mod doesn't know can get grey mould and aphids. Bananas and coffee of the Beans & Alpacas DLC keep the diseases of the DLC. A field you made bigger in the game (forest mulcher, plough) counts as a whole once the new part is sown with it.
 
 </details>
 
@@ -884,6 +885,6 @@ And thanks to everyone who plays the mod, reports bugs and shares ideas.
 
 **Have fun and healthy fields!** 🌱
 
-<sub>Field Health 1.5.0.0 • made by MatrikSky</sub>
+<sub>Field Health 1.6.0.0 • made by MatrikSky</sub>
 
 </div>

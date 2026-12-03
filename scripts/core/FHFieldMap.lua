@@ -61,6 +61,7 @@ function FHFieldMap:load(directory)
     self.pending = {}
     -- rows with threat cells per field (see eachThreatCell)
     self.threatRows = {}
+    self.extensionsReady = nil
     return loaded
 end
 
@@ -99,6 +100,7 @@ function FHFieldMap:unload()
     self.mapId = nil
     self.pending = {}
     self.threatRows = nil
+    self.extensionsReady = nil
 end
 
 function FHFieldMap:save(directory)
@@ -225,18 +227,22 @@ end
 -- The cells of a field as runs along the rows (z, first x, last x, ...),
 -- found once with the outline and kept with it, so the outline test is not
 -- repeated for every cell each time a field is looked at.
-function FHFieldMap:getFieldRuns(field)
-    local outline = FHUtil.getOutline(field)
+local function isCurrent(self, runs)
+    return runs ~= nil and runs.size == self.size and runs.terrain == terrainSize()
+end
+
+-- Runs of the outline of the map alone.
+function FHFieldMap:getBaseRuns(field)
+    local outline = FHUtil.getBaseOutline(field)
     if outline == nil or self.mapId == nil then
         return nil
     end
-    local terrain = terrainSize()
     local runs = outline.cellRuns
-    if runs ~= nil and runs.size == self.size and runs.terrain == terrain then
+    if isCurrent(self, runs) then
         return runs
     end
 
-    runs = {size = self.size, terrain = terrain, count = 0}
+    runs = {size = self.size, terrain = terrainSize(), count = 0}
     local x0, z0 = self:toCell(outline.minX, outline.minZ)
     local x1, z1 = self:toCell(outline.maxX, outline.maxZ)
     for z = z0, z1 do
@@ -254,6 +260,64 @@ function FHFieldMap:getFieldRuns(field)
     end
     outline.cellRuns = runs
     return runs
+end
+
+-- Runs of the outline merged with the cells the field covers beyond it.
+local function mergeRuns(base, extra, size)
+    local rows, order = {}, {}
+    local function add(z, first, last)
+        if rows[z] == nil then
+            rows[z] = {}
+            order[#order + 1] = z
+        end
+        table.insert(rows[z], {first, last})
+    end
+    for i = 1, #base, 3 do
+        add(base[i], base[i + 1], base[i + 2])
+    end
+    for key in pairs(extra) do
+        local x = key % size
+        add(math.floor(key / size), x, x)
+    end
+    table.sort(order)
+    local runs = {size = base.size, terrain = base.terrain, count = 0}
+    for _, z in ipairs(order) do
+        local spans = rows[z]
+        table.sort(spans, function(a, b) return a[1] < b[1] end)
+        local first, last = spans[1][1], spans[1][2]
+        for i = 2, #spans + 1 do
+            local span = spans[i]
+            if span ~= nil and span[1] <= last + 1 then
+                last = math.max(last, span[2])
+            else
+                runs[#runs + 1], runs[#runs + 2], runs[#runs + 3] = z, first, last
+                runs.count = runs.count + last - first + 1
+                if span ~= nil then
+                    first, last = span[1], span[2]
+                end
+            end
+        end
+    end
+    return runs
+end
+
+function FHFieldMap:getFieldRuns(field)
+    local outline = FHUtil.getOutline(field)
+    if outline == nil or self.mapId == nil then
+        return nil
+    end
+    if outline.extra == nil then
+        return self:getBaseRuns(field)
+    end
+    if isCurrent(self, outline.cellRuns) then
+        return outline.cellRuns
+    end
+    local base = self:getBaseRuns(field)
+    if base == nil then
+        return nil
+    end
+    outline.cellRuns = mergeRuns(base, outline.extra, self.size)
+    return outline.cellRuns
 end
 
 -- Number of cells of the field.
@@ -569,6 +633,19 @@ end
 
 -- Random point of the field at least `margin` from its bounding box edge;
 -- with a category, the point must not be sprayed against it.
+-- (x, z) if a new patch may start there: on the field, the crop of the
+-- season and not protected against the category.
+function FHFieldMap:usablePoint(field, x, z, category)
+    if not FHUtil.contains(field, x, z) then
+        return nil
+    end
+    local cx, cz = self:toCell(x, z)
+    if (category ~= nil and self:isProtected(cx, cz, category)) or (self.cropFilter ~= nil and not self.cropFilter(x, z)) then
+        return nil
+    end
+    return x, z
+end
+
 function FHFieldMap:randomPoint(field, margin, category)
     local outline = FHUtil.getOutline(field)
     if outline == nil or outline.minX + margin >= outline.maxX - margin or outline.minZ + margin >= outline.maxZ - margin then
@@ -577,7 +654,7 @@ function FHFieldMap:randomPoint(field, margin, category)
     for _ = 1, 24 do
         local x = MathUtil.randomFloat(outline.minX + margin, outline.maxX - margin)
         local z = MathUtil.randomFloat(outline.minZ + margin, outline.maxZ - margin)
-        if outline.polygon:getIsPosInside(x, z) then
+        if FHUtil.isInside(outline, x, z) then
             local cx, cz = self:toCell(x, z)
             if (category == nil or not self:isProtected(cx, cz, category)) and (self.cropFilter == nil or self.cropFilter(x, z)) then
                 return x, z
@@ -646,7 +723,7 @@ function FHFieldMap:paintPatch(field, worldX, worldZ, patch, severity, threatId)
             local cx, cz = self:toWorld(x, z)
             local distance = patchDistance(patch, cx - worldX, cz - worldZ)
             local edge = 1 + FHFieldMap.EDGE_NOISE * (FHUtil.layeredNoise(cx / edgeScale, cz / edgeScale, patch.seed) * 2 - 1)
-            if distance <= edge and outline.polygon:getIsPosInside(cx, cz) then
+            if distance <= edge and FHUtil.isInside(outline, cx, cz) then
                 local gap = distance > 0.3 and FHUtil.noise(cx / gapScale, cz / gapScale, patch.seed + 31) < FHFieldMap.GAP_SHARE * distance / edge
                 if not gap and self:canInfect(x, z, severity, threatId) and self:setThreat(x, z, severity, threatId) then
                     infected = infected + 1
@@ -657,7 +734,7 @@ function FHFieldMap:paintPatch(field, worldX, worldZ, patch, severity, threatId)
     end
 
     -- a patch smaller than a cell still infects the cell under its centre
-    if infected == 0 and outline.polygon:getIsPosInside(worldX, worldZ) then
+    if infected == 0 and FHUtil.isInside(outline, worldX, worldZ) then
         local x, z = self:toCell(worldX, worldZ)
         if self:canInfect(x, z, severity, threatId) and self:setThreat(x, z, severity, threatId) then
             infected = 1
@@ -706,7 +783,7 @@ function FHFieldMap:creep(field, threatId, severity, chance, maxNew)
     for _, key in ipairs(border) do
         local x, z = key % size, math.floor(key / size)
         if math.random() < chance * (0.2 + 1.6 * FHUtil.noise(x / 3, z / 3, seed))
-            and outline.polygon:getIsPosInside(self:toWorld(x, z))
+            and FHUtil.isInside(outline, self:toWorld(x, z))
             and self:canInfect(x, z, severity, threatId) and self:setThreat(x, z, severity, threatId) then
             markThreatRow(self, field, z)
             grown = grown + 1
@@ -716,6 +793,229 @@ function FHFieldMap:creep(field, threatId, severity, chance, maxNew)
         end
     end
     return grown
+end
+
+---------------------------------------------------------------------------
+-- Fields beyond the outline of the map
+---------------------------------------------------------------------------
+
+-- The game keeps the outline a field has in the map. Land cleared next to it
+-- (forest mulcher) and sown with it is only field ground of the same farmland,
+-- so it is found here: cells next to the field with a crop that can get
+-- threats, on the field's farmland and outside every other field. Strips of a
+-- few cells along the edge are left out, so field ground painted a little
+-- beyond the outline does not change the coverage of a spraying.
+FHFieldMap.EXTENSION_INTERVAL = 500 -- ms between the checks of two fields
+FHFieldMap.EXTENSION_OPENING = 2 -- strips up to twice this many cells wide are left out
+FHFieldMap.EXTENSION_MIN_CELLS = 25
+FHFieldMap.EXTENSION_MAX_CELLS = 40000
+
+local STEPS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+
+-- Spans of the outline's cells per row and the cells just outside it, kept
+-- with the base runs.
+local function getBaseShape(self, field)
+    local runs = self:getBaseRuns(field)
+    if runs == nil then
+        return nil
+    end
+    if runs.rows ~= nil then
+        return runs
+    end
+    local rows = {}
+    for i = 1, #runs, 3 do
+        local z = runs[i]
+        rows[z] = rows[z] or {}
+        table.insert(rows[z], runs[i + 1])
+        table.insert(rows[z], runs[i + 2])
+    end
+    local function inside(x, z)
+        local spans = rows[z]
+        if spans ~= nil then
+            for i = 1, #spans, 2 do
+                if x >= spans[i] and x <= spans[i + 1] then
+                    return true
+                end
+            end
+        end
+        return false
+    end
+    local size, border, seen = self.size, {}, {}
+    local function addBorder(x, z)
+        local key = z * size + x
+        if x >= 0 and z >= 0 and x < size and z < size and not seen[key] and not inside(x, z) then
+            seen[key] = true
+            border[#border + 1] = key
+        end
+    end
+    for i = 1, #runs, 3 do
+        local z, first, last = runs[i], runs[i + 1], runs[i + 2]
+        addBorder(first - 1, z)
+        addBorder(last + 1, z)
+        for x = first, last do
+            addBorder(x, z - 1)
+            addBorder(x, z + 1)
+        end
+    end
+    runs.rows, runs.inside, runs.border = rows, inside, border
+    return runs
+end
+
+local function canGetThreatsAt(wx, wz)
+    local fruitIndex = FHRisk.readCropAt(wx, wz)
+    if fruitIndex == nil or fruitIndex == 0 or (FruitType ~= nil and fruitIndex == FruitType.UNKNOWN) or g_fruitTypeManager == nil then
+        return false
+    end
+    local desc = g_fruitTypeManager:getFruitTypeByIndex(fruitIndex)
+    return desc ~= nil and desc.name ~= nil and FHThreats.canGetThreats(desc.name)
+end
+
+-- Cells the field covers beyond its outline ({key = true}, count), nil = none.
+function FHFieldMap:findExtension(field)
+    local farmlandId = field ~= nil and field.farmland ~= nil and field.farmland.id or nil
+    local farmlands = g_farmlandManager
+    if farmlandId == nil or self.mapId == nil or farmlands == nil or farmlands.getFarmlandIdAtWorldPosition == nil then
+        return nil
+    end
+    local shape = getBaseShape(self, field)
+    if shape == nil then
+        return nil
+    end
+
+    local size, inside = self.size, shape.inside
+    local checked = {}
+    local function accepts(key)
+        local known = checked[key]
+        if known ~= nil then
+            return known
+        end
+        local x, z = key % size, math.floor(key / size)
+        local wx, wz = self:toWorld(x, z)
+        local owner = FHUtil.getExtensionOwner(key)
+        local result = not inside(x, z) and (owner == nil or owner == field)
+            and FHUtil.getFieldAt(wx, wz, true) == nil
+            and farmlands:getFarmlandIdAtWorldPosition(wx, wz) == farmlandId
+            and canGetThreatsAt(wx, wz)
+        checked[key] = result
+        return result
+    end
+
+    -- crop connected to the field
+    local found, queue, count = {}, {}, 0
+    for _, key in ipairs(shape.border) do
+        if accepts(key) then
+            found[key] = true
+            queue[#queue + 1] = key
+            count = count + 1
+        end
+    end
+    local head = 1
+    while queue[head] ~= nil do
+        local key = queue[head]
+        head = head + 1
+        local x, z = key % size, math.floor(key / size)
+        for _, step in ipairs(STEPS) do
+            local nx, nz = x + step[1], z + step[2]
+            local nkey = nz * size + nx
+            if nx >= 0 and nz >= 0 and nx < size and nz < size and not found[nkey] and accepts(nkey) then
+                found[nkey] = true
+                queue[#queue + 1] = nkey
+                count = count + 1
+                if count > FHFieldMap.EXTENSION_MAX_CELLS then
+                    return nil
+                end
+            end
+        end
+    end
+    if count < FHFieldMap.EXTENSION_MIN_CELLS then
+        return nil
+    end
+
+    -- opening: thin strips along the edge disappear, real areas keep their shape
+    local function isPart(set, x, z)
+        return set[z * size + x] or inside(x, z)
+    end
+    local kept = found
+    for _ = 1, FHFieldMap.EXTENSION_OPENING do
+        local eroded = {}
+        for key in pairs(kept) do
+            local x, z = key % size, math.floor(key / size)
+            local whole = true
+            for _, step in ipairs(STEPS) do
+                if not isPart(kept, x + step[1], z + step[2]) then
+                    whole = false
+                    break
+                end
+            end
+            if whole then
+                eroded[key] = true
+            end
+        end
+        kept = eroded
+    end
+    for _ = 1, FHFieldMap.EXTENSION_OPENING do
+        local grown = {}
+        for key in pairs(kept) do
+            grown[key] = true
+            local x, z = key % size, math.floor(key / size)
+            for _, step in ipairs(STEPS) do
+                local nkey = (z + step[2]) * size + x + step[1]
+                if found[nkey] then
+                    grown[nkey] = true
+                end
+            end
+        end
+        kept = grown
+    end
+
+    count = 0
+    for _ in pairs(kept) do
+        count = count + 1
+    end
+    if count < FHFieldMap.EXTENSION_MIN_CELLS then
+        return nil
+    end
+    return kept, count
+end
+
+-- Checks the area of one field; only fields of player farms reach beyond
+-- their outline.
+function FHFieldMap:refreshExtension(field)
+    local cells, count = nil, nil
+    if FHUtil.isPlayerField(field) then
+        cells, count = self:findExtension(field)
+    end
+    local old = FHUtil.getOutline(field)
+    if FHUtil.setExtension(field, cells, count) then
+        FHUtil.trace("Field %s covers %d cells beyond its outline", tostring(FHUtil.getFieldId(field)), count or 0)
+        FHDisplayMap:onFieldAreaChanged(field, old)
+        return true
+    end
+    return false
+end
+
+-- All fields right after loading (before old threat cells are swept), then
+-- one field every EXTENSION_INTERVAL.
+function FHFieldMap:updateExtensions(dt)
+    if self.mapId == nil or g_fieldManager == nil or g_farmlandManager == nil or g_farmlandManager.getFarmlandIdAtWorldPosition == nil then
+        return
+    end
+    local fields = g_fieldManager:getFields() or {}
+    if not self.extensionsReady then
+        self.extensionsReady = true
+        for _, field in ipairs(fields) do
+            self:refreshExtension(field)
+        end
+        self.extensionTimer, self.extensionIndex = FHFieldMap.EXTENSION_INTERVAL, 0
+        return
+    end
+    self.extensionTimer = (self.extensionTimer or 0) - dt
+    if self.extensionTimer > 0 or #fields == 0 then
+        return
+    end
+    self.extensionTimer = FHFieldMap.EXTENSION_INTERVAL
+    self.extensionIndex = (self.extensionIndex or 0) % #fields + 1
+    self:refreshExtension(fields[self.extensionIndex])
 end
 
 ---------------------------------------------------------------------------

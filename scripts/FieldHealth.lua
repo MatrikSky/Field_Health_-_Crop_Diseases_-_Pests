@@ -2,7 +2,7 @@
 -- in a fixed order and forwards the frame updates.
 FieldHealth = {}
 
-FieldHealth.VERSION = "1.5.0.0"
+FieldHealth.VERSION = "1.6.0.0"
 -- other mods that do the same job and would spray, colour and save twice
 FieldHealth.OVERLAPPING_MODS = {"FS25_CropDiseases_BMP", "FS25_CropDiseases"}
 
@@ -100,6 +100,7 @@ function FieldHealth:update(dt)
         FHUtil.protect("help", FHHelp.onGameStarted)
         FHUtil.protect("spray effects", FHProducts.checkSprayEffects, FHProducts)
     end
+    FHUtil.protect("field areas", FHFieldMap.updateExtensions, FHFieldMap, dt)
     FHUtil.protect("simulation", FHSimulation.update, FHSimulation, dt)
     FHUtil.protect("network", FHNetwork.update, FHNetwork, dt)
     FHUtil.protect("display map", FHDisplayMap.update, FHDisplayMap, dt)

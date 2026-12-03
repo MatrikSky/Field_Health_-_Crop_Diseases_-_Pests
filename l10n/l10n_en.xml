@@ -298,10 +298,10 @@ The mod is realistic but forgiving for casual play: a threat never covers the wh
         <text name="fh_help_intro_05" text="Key numbers" />
         <text name="fh_help_intro_06" text="Default values. The admin can change each of them in the settings (last column)." />
         <text name="fh_help_intro_08" text="Where to check your fields" />
-        <text name="fh_help_intro_09" text="– Field info box (while you are on a field): threats with their severity, the risk and its main cause, the field's protection.
+        <text name="fh_help_intro_09" text="– The “Diseases and pests” box at the bottom right (while you are on a field): threats with their severity, the risk and its main cause, the field's protection, destroyed crop.
 – Map (ESC &gt; Map &gt; Crop protection): five layers – protection, diseases, pests, disease types and pest types.
 – Minimap: switch the layer with Left Alt + \.
-– Notifications: about a new threat, about the severe stage and about a threat that came from a neighbouring field.
+– Notifications: about a new threat, about the severe stage and about a threat that came from a neighbouring field. They appear in the panel at the bottom of the screen and stay until you close them with the left mouse button.
 A sick crop looks normal in the game, so you see threats only in these places, not on the plants. Short tips at the bottom of the screen guide you through it step by step (you can turn them off in the settings)." />
         <text name="fh_help_origin" text="Where threats come from" />
         <text name="fh_help_origin_01" text="Every player field with a growing crop can get at most one disease and one kind of pest per season. NPC fields, poplar and catch crops never get threats; meadows, grass, clover and alfalfa only when enabled in the settings. Bananas and coffee from the Beans &amp; Alpacas DLC have diseases of their own in the DLC, so the mod leaves them alone.
@@ -359,21 +359,22 @@ A threat does not appear on a random day. Every day the mod works out the infect
 – With a shorter spray protection (setting) the protection of the whole field ends that long after the last spraying." />
         <text name="fh_help_map" text="Map and field info" />
         <text name="fh_help_map_01" text="Field info box" />
-        <text name="fh_help_map_02" text="While you are on a field, the field info box shows:
+        <text name="fh_help_map_02" text="While you are on a field, the “Diseases and pests” box at the bottom right, next to the game's field info, shows:
 – Disease and Pests: the active threat and its severity (low, medium, severe),
 – Disease risk and Pest risk: low, normal, elevated or high, and from elevated on also the main cause,
 – Disease protection and Pest protection: how much of the field is sprayed,
-– a hint which product fights the threat." />
+– a hint which product fights the threat.
+– Destroyed crop: how much crop the severe stage destroyed this season (area and share of the field)." />
         <text name="fh_help_map_03" text="Map" />
         <text name="fh_help_map_04" text="In ESC &gt; Map choose the page “Crop protection”. Below its title a second selector with arrows switches between five layers. Clicking a legend entry hides it on the map. Only fields of your farm with a growing crop are shown. Click a farmland to see the threats and the protection of its fields. Fields with a crop that cannot get threats (e.g. meadows, grass and catch crops, or a crop switched off in the settings) are not shown, and on a field split into several crops only the part with the season's crop is shown." />
         <text name="fh_help_map_06" text="Colours of the threat types" />
         <text name="fh_help_map_08" text="Minimap" />
-        <text name="fh_help_map_09" text="Left Alt + \ switches the minimap layer: protection, diseases, pests and no layer. You can change the keys during the game in ESC &gt; Settings &gt; Controls, entry “Field Health – crop protection layer on the minimap” (the main menu does not list mod keys, because mods are loaded with the savegame). When you spray fungicide or insecticide while the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you turn the sprayer off. If you press the key while spraying, your choice stays." />
+        <text name="fh_help_map_09" text="Left Alt + \ switches the minimap layer: protection, diseases, pests and no layer. You can change the keys during the game in ESC &gt; Settings &gt; Controls, entry “Field Health – crop protection layer on the minimap” (the main menu does not list mod keys, because mods are loaded with the savegame). When you sit in a running tractor with a sprayer of fungicide or insecticide while the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you stop the motor or leave the tractor. If you press the key in the meantime, your choice stays. Each press of the key shows the name of the layer on the screen." />
         <text name="fh_help_pf" text="Precision Farming" />
         <text name="fh_help_pf_01" text="With Precision Farming, Field Health works as its extension and uses its soil maps. Instead of fertilizing in general the nitrogen compared with the target counts, and instead of liming in general the soil pH." />
         <text name="fh_help_pf_03" text="The best protection is the same work you do for the yield: fertilizing to the target, liming to the optimal pH and catch crops. The console command fhPrecisionFarming writes to the log how the mod reads Precision Farming data." />
         <text name="fh_help_settings" text="Settings" />
-        <text name="fh_help_settings_01" text="You find the mod settings in ESC &gt; Settings, in a tab of their own called “Field Health”, divided into sections. They are saved with the savegame. Every player can see them, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Move over an option to see its description. The “Crops” section switches off threats for chosen crops of the map. The “Tips” section is separate for every player and is not stored in the savegame: it turns the short tips at the bottom of the screen on or off, sets how often they come and lets you start them over." />
+        <text name="fh_help_settings_01" text="You find the mod settings in ESC &gt; Settings, in a tab of their own called “Field Health”, divided into sections. They are saved with the savegame. Every player can see them, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Move over an option to see its description. The “Crops” section switches off threats for chosen crops of the map. The “Tips” section is separate for every player and is not stored in the savegame: it turns the short tips at the bottom of the screen on or off, sets how often they come and lets you start them over. There you also choose how alerts about threats are shown: in the panel at the bottom of the screen, as a small game notification, or off. You close tips and alerts in the panel with the left mouse button." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="A plan for healthy fields" />
         <text name="fh_help_tips_02" text="1. Fertilize as needed, lime and do not sow the same crop two years in a row. Sow a catch crop between main crops.
@@ -489,6 +490,20 @@ Each player's tip history is kept in their game profile (modSettings/FS25_FieldH
         <text name="fh_tipThreat_pea_leaf_weevil" text="Pea leaf weevils are small greyish brown weevils that chew semicircular notches into the leaf margins of peas, beans and soybeans. Their larvae feed in the soil on the root nodules, so the plants fix less nitrogen from the air. They are most dangerous in May, at emergence and the first leaves, in a warm spring. The risk rises when pulses follow pulses, and the pest is controlled with insecticide." />
         <text name="fh_tipThreat_rootworm" text="The western corn rootworm is a beetle that appears rarely but is one of the most dangerous maize pests in the world. The larvae feed on the roots, so the plants lodge and bend into a shape resembling a goose neck, and the adult beetles damage the silks of the cobs. It does the most damage in July and August, at flowering, in a warm and dry summer. The eggs overwinter in the soil, so in maize monoculture the risk rises many times over and crop rotation is the best protection. The pest is controlled with insecticide." />
         <text name="fh_tipThreat_ground_beetle" text="The cereal ground beetle is a beetle that appears rarely but can locally destroy young cereal crops. The larvae live in vertical burrows in the soil and pull leaves into them at night, chewing them and leaving frayed remains that look like tow. It is most dangerous in autumn, especially in October, while winter cereals emerge, and less so in spring. Cereals after cereals and growing without plowing raise the risk, and the pest is controlled with insecticide." />
+        <!-- 1.5.1: tip close key, alert panel -->
+        <text name="input_FH_TIP_CLOSE" text="Field Health: close tip" />
+        <text name="fh_tip_close" text="Close" />
+        <text name="fh_alert_title_new" text="New threat" />
+        <text name="fh_alert_title_severe" text="Severe threat" />
+        <text name="fh_alert_title_many" text="Threats on your fields" />
+        <!-- 1.6: title of the HUD box -->
+        <text name="fh_hud_title" text="Diseases and pests" />
+        <!-- 1.6: alert style, destroyed crop -->
+        <text name="fh_setting_alertStyle" text="Alert style" />
+        <text name="fh_setting_alertStyle_desc" text="How alerts about threats on your fields are shown to you: in the panel at the bottom of the screen, which stays until you close it with the left mouse button, as a small game notification at the top right, or not at all. It applies to you only and is not stored in the savegame." />
+        <text name="fh_set_alertPanel" text="Panel" />
+        <text name="fh_set_alertSmall" text="Small notification" />
+        <text name="fh_hud_damage" text="Destroyed crop" />
 
 
 

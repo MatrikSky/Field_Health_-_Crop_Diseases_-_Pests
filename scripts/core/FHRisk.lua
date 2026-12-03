@@ -268,6 +268,12 @@ FHRisk.FACTOR_NEGLECT_SHARE = {stubble = 0.75, roller = 0.75}
 -- of the field) these are not judged: a few spots say nothing about the field.
 FHRisk.FACTOR_UNSURE = {stubble = true, roller = true}
 FHRisk.FACTOR_MIN_SAMPLES = 4
+-- Weeds count only where they have grown (weed states 4 to 6 of the game: not
+-- the small sparse ones, not those killed by herbicide) and only when they
+-- grow on this share of the crop points: a few tufts do not make a weedy field.
+FHRisk.WEED_STATE_MIN = 4
+FHRisk.WEED_STATE_MAX = 6
+FHRisk.WEED_MIN_SHARE = 0.25
 
 local function readFactors(fieldState)
     if fieldState == nil or fieldState.getHarvestScaleFactors == nil then
@@ -287,7 +293,7 @@ function FHRisk.getHarvestFactors(snapshot)
         return snapshot.harvestFactors
     end
 
-    local samples = {}
+    local samples, weedPoints, weedStates = {}, {}, false
     if FieldState ~= nil and FieldState.new ~= nil and snapshot.field ~= nil and snapshot.fruitIndex ~= FruitType.UNKNOWN then
         local ok = pcall(function()
             local state = FieldState.new()
@@ -295,14 +301,21 @@ function FHRisk.getHarvestFactors(snapshot)
                 state:update(point.x, point.z)
                 if state.fruitTypeIndex == snapshot.fruitIndex then
                     table.insert(samples, readFactors(state))
+                    local weedState = tonumber(state.weedState)
+                    weedStates = weedStates or weedState ~= nil
+                    if weedState ~= nil and weedState >= FHRisk.WEED_STATE_MIN and weedState <= FHRisk.WEED_STATE_MAX then
+                        local factor = tonumber(state.weedFactor) or 0
+                        weedPoints[#weedPoints + 1] = {x = point.x, z = point.z, factor = factor > 0 and factor or 0.75}
+                    end
                 end
             end
         end)
         if not ok then
-            samples = {}
+            samples, weedPoints, weedStates = {}, {}, false
         end
     end
     snapshot.harvestSamples = #samples
+    snapshot.weedPoints = weedStates and weedPoints or nil
     local unsure = #samples < FHRisk.FACTOR_MIN_SAMPLES
     if #samples == 0 then
         samples = {readFactors(snapshot.fieldState) or {}}
@@ -328,6 +341,50 @@ end
 
 local function neglectOf(harvestFactor)
     return FHUtil.clamp(1 - (tonumber(harvestFactor) or 1), 0, 1)
+end
+
+-- Weediness of the crop 0..1: the weed factors of the points with grown
+-- weeds over all crop points, 0 while too few points have weeds. Without
+-- weed states (never in the game) the harvest factor is used as before.
+function FHRisk.getWeedLevel(snapshot, harvest)
+    local points = snapshot.weedPoints
+    if points == nil then
+        return neglectOf(harvest.weed)
+    end
+    local total = snapshot.harvestSamples or 0
+    if total < FHRisk.FACTOR_MIN_SAMPLES or #points < total * FHRisk.WEED_MIN_SHARE then
+        return 0
+    end
+    local sum = 0
+    for _, point in ipairs(points) do
+        sum = sum + point.factor
+    end
+    return FHUtil.clamp(sum / total, 0, 1)
+end
+
+-- Places with grown weeds where a threat the weeds brought starts: a weed
+-- host, or a threat whose main cause on the field is weeds. Nil otherwise.
+function FHRisk.getWeedSpots(threat, snapshot, entry)
+    if threat == nil or snapshot == nil or snapshot.weedPoints == nil or #snapshot.weedPoints == 0 then
+        return nil
+    end
+    local work = FHRisk.getFieldWork(snapshot, entry)
+    if (work.weeds or 0) <= 0 then
+        return nil
+    end
+    if not threat.weedHost then
+        local _, causes = FHRisk.getThreatMultiplier(threat, snapshot, entry, work)
+        local weeds = causes.weeds or 1
+        for _, value in pairs(causes) do
+            if value > weeds then
+                return nil
+            end
+        end
+        if weeds <= 1.05 then
+            return nil
+        end
+    end
+    return snapshot.weedPoints
 end
 
 -- Returns {name = 0..1} (0 = done, 1 = neglected) for every field work that
@@ -364,7 +421,7 @@ function FHRisk.getFieldWork(snapshot, entry)
     end
 
     if info.weedsEnabled then
-        work.weeds = neglectOf(harvest.weed)
+        work.weeds = FHRisk.getWeedLevel(snapshot, harvest)
     end
     if info.plowingRequiredEnabled then
         work.plowing = neglectOf(harvest.plow)

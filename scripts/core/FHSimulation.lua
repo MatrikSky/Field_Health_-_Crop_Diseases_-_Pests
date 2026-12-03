@@ -73,6 +73,8 @@ FHSimulation.ENTRY = {
     {name = "catchCropBefore", type = "bool", default = false, save = true, net = true},
     {name = "fertilizerFlags", type = "int", default = 0, save = true, net = true},
     {name = "activeDays", type = "int", default = 0, save = true, net = true},
+    -- crop the severe stage destroyed this season, in square metres (field info)
+    {name = "damagedArea", type = "float", default = 0, save = true, net = true},
     -- the crop is in the protected growth stage (setting stageProtection);
     -- worked out again on every check, so it is not saved
     {name = "stageProtected", type = "bool", default = false, net = true}
@@ -296,6 +298,7 @@ end
 -- whose fresh spraying stays, mapped to its day.
 function FHSimulation:resetSeasonState(field, entry, keep)
     keep = keep or {}
+    entry.damagedArea = 0
     for _, category in ipairs(FHThreats.CATEGORIES) do
         local slot = FHSimulation.SLOT[category]
         self:clearThreat(entry, category)
@@ -528,11 +531,13 @@ function FHSimulation:buildPressure(field, entry, snapshot, category, evaluation
         FHUtil.trace("field %s: %s infection skipped by the farm limit", tostring(fieldId), category)
         return
     end
-    self:startThreat(field, entry, FHRisk.pickCandidate(hazards), farmId)
+    local threat = FHRisk.pickCandidate(hazards)
+    self:startThreat(field, entry, threat, farmId, FHRisk.getWeedSpots(threat, snapshot, entry))
 end
 
-function FHSimulation:startThreat(field, entry, threat, farmId)
-    if threat == nil or self:placeOutbreak(field, threat, 1) <= 0 then
+-- spots: places where the outbreak starts (weeds that brought it), or nil
+function FHSimulation:startThreat(field, entry, threat, farmId, spots)
+    if threat == nil or self:placeOutbreak(field, threat, 1, spots) <= 0 then
         return false
     end
     local slot = FHSimulation.SLOT[threat.category]
@@ -563,14 +568,22 @@ function FHSimulation:rollPatchRadius(field)
 end
 
 -- One or two irregular patches on parts of the field that are not sprayed
--- against the threat. Returns the number of infected cells.
-function FHSimulation:placeOutbreak(field, threat, severity)
+-- against the threat, around one of the spots when given. Returns the number
+-- of infected cells.
+function FHSimulation:placeOutbreak(field, threat, severity, spots)
     local tuning = FHSimulation.TUNING
     local infected = 0
     for _ = 1, math.random(tuning.outbreakPatchesMin, tuning.outbreakPatchesMax) do
-        for _ = 1, 6 do
+        for attempt = 1, 6 do
             local patch = FHFieldMap.newPatch(self:rollPatchRadius(field))
-            local x, z = FHFieldMap:randomPoint(field, patch.radius * 0.5, threat.category)
+            local x, z = nil, nil
+            if spots ~= nil and #spots > 0 and attempt <= 4 then
+                local spot = spots[math.random(#spots)]
+                x, z = FHFieldMap:usablePoint(field, spot.x, spot.z, threat.category)
+            end
+            if x == nil then
+                x, z = FHFieldMap:randomPoint(field, patch.radius * 0.5, threat.category)
+            end
             local placed = x ~= nil and FHFieldMap:paintPatch(field, x, z, patch, severity, threat.id) or 0
             if placed > 0 then
                 infected = infected + placed
@@ -626,7 +639,8 @@ function FHSimulation:advanceThreat(field, entry, category)
     local patches = FHSettings.get("damage")
     if severity >= tuning.damageSeverity and patches > 0 then
         for _, spot in ipairs(FHFieldMap:pickInfected(field, patches, threat.id, tuning.damageSeverity)) do
-            FHCropDamage.destroyAt(field, spot.x, spot.z, MathUtil.randomFloat(tuning.damageRadiusMin, tuning.damageRadiusMax))
+            local pixels = FHCropDamage.destroyAt(field, spot.x, spot.z, MathUtil.randomFloat(tuning.damageRadiusMin, tuning.damageRadiusMax))
+            entry.damagedArea = (entry.damagedArea or 0) + FHCropDamage.toSquareMetres(pixels)
         end
     end
 end
@@ -938,7 +952,15 @@ function FHSimulation:showAlert(message)
     local product = threat.category == "pest" and "fh_fillType_insecticide" or "fh_fillType_fungicide"
     local text = string.format(FHUtil.text(textKey), tostring(message.fieldId), FHUtil.getCropTitle(message.fruitName),
         FHUtil.text(threat.key), FHUtil.text(product))
-    g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_CRITICAL, text)
+    -- in the panel of the tips, which stays until the player closes it (the
+    -- small notification of the game was easy to miss), unless the player
+    -- chose the small notification or no alerts at all
+    local style = (FHTips ~= nil and FHTips.getAlertStyle ~= nil) and FHTips:getAlertStyle() or "small"
+    if style == "panel" and FHTips.addAlert ~= nil and g_dedicatedServer == nil then
+        FHUtil.protect("tips", FHTips.addAlert, FHTips, message.kind, text)
+    elseif style ~= "off" then
+        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_CRITICAL, text)
+    end
     if FHTips ~= nil and FHTips.onAlert ~= nil then
         FHUtil.protect("tips", FHTips.onAlert, FHTips, message.kind, message.threatKey)
     end
