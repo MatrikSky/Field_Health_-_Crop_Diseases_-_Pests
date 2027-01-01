@@ -1,6 +1,6 @@
 -- Field Health: "Crop protection" page of the in-game map (ESC > Map). The
 -- page has its own layer selector (a copy of the page selector with its own
--- page dots) above the legend; the five layers of FHMapLayers are its
+-- page dots) above the legend; the layers of FHMapLayers are its
 -- sub-pages. Other mods (e.g. Precision Farming) also add pages and may
 -- change the legend list, so the legend of the shown layer is set again
 -- whenever the page or the layer is selected.
@@ -17,6 +17,7 @@ FHMapPage.BUTTON_RAISE = 16
 FHMapPage.overlay = FHMapLayers.newOverlay("fieldHealthMap")
 FHMapPage.layerIndex = 1
 FHMapPage.refreshTimer = 0
+FHMapPage.reloadPending = false
 
 local function pixelsY(pixels)
     local _, y = getNormalizedScreenValues(0, pixels)
@@ -127,20 +128,33 @@ end
 -- Layout
 ---------------------------------------------------------------------------
 
--- Places the layer selector and moves the legend down (kept every frame,
+-- Every change makes the game lay out the element with all its children.
+local function place(element, y)
+    if math.abs(element.position[2] - y) > 0.000001 then
+        element:setPosition(nil, y)
+    end
+end
+
+local function resize(element, height)
+    if math.abs(element.size[2] - height) > 0.000001 then
+        element:setSize(nil, height, true)
+    end
+end
+
+-- Places the layer selector and moves the legend down (checked every frame,
 -- because the menu may reset positions).
 function FHMapPage.shiftLayout(frame)
     local parts = ui(frame)
     local base = parts.base
     local legendShift = pixelsY(FHMapPage.LEGEND_SHIFT)
-    parts.selector:setPosition(nil, base.selectorY - pixelsY(FHMapPage.SELECTOR_SHIFT))
-    parts.dots:setPosition(nil, base.dotsY - pixelsY(FHMapPage.DOTS_SHIFT))
-    frame.filterListContainer:setPosition(nil, base.legendY - legendShift)
-    frame.filterListContainer:setSize(nil, base.legendHeight - legendShift, true)
-    frame.filterList:setSize(nil, base.listHeight - legendShift, true)
-    frame.filterListSlider:setSize(nil, base.sliderHeight - legendShift, true)
-    frame.filterListSlider.elements[1]:setSize(nil, base.sliderBarHeight - legendShift, true)
-    frame.buttonDeselectAllContainer:setPosition(nil, base.buttonY + pixelsY(FHMapPage.BUTTON_RAISE))
+    place(parts.selector, base.selectorY - pixelsY(FHMapPage.SELECTOR_SHIFT))
+    place(parts.dots, base.dotsY - pixelsY(FHMapPage.DOTS_SHIFT))
+    place(frame.filterListContainer, base.legendY - legendShift)
+    resize(frame.filterListContainer, base.legendHeight - legendShift)
+    resize(frame.filterList, base.listHeight - legendShift)
+    resize(frame.filterListSlider, base.sliderHeight - legendShift)
+    resize(frame.filterListSlider.elements[1], base.sliderBarHeight - legendShift)
+    place(frame.buttonDeselectAllContainer, base.buttonY + pixelsY(FHMapPage.BUTTON_RAISE))
     parts.shifted = true
 end
 
@@ -183,10 +197,55 @@ function FHMapPage.selectLayer(frame, index)
     if FHMapLayers.LIST[index] ~= nil then
         FHMapPage.layerIndex = index
     end
-    FHMapPage.setLegend(frame)
-    frame.filterList:reloadData()
+    FHMapPage.getLayer():updateFields()
+    FHMapPage.reloadLegend(frame)
     FHMapPage.overlay:show(FHMapPage.getLayer())
     FHMapPage.refreshTimer = 0
+end
+
+function FHMapPage.reloadLegend(frame)
+    FHMapPage.reloadPending = false
+    FHMapPage.setLegend(frame)
+    frame.filterList:reloadData()
+end
+
+-- Moves the map to the middle of a field.
+function FHMapPage.showField(frame, field)
+    local map, outline = frame.ingameMap, FHUtil.getOutline(field)
+    if map == nil or map.panToHotspot == nil or outline == nil then
+        return
+    end
+    local x, z = field.posX or (outline.minX + outline.maxX) * 0.5, field.posZ or (outline.minZ + outline.maxZ) * 0.5
+    map:panToHotspot({getWorldPosition = function() return x, z end})
+end
+
+-- After a row of the legend was clicked.
+function FHMapPage.onLegendClicked(frame)
+    local layer = FHMapPage.getLayer()
+    local isFieldRow, field = layer:takeClickedField()
+    FHMapPage.setLegend(frame)
+    if isFieldRow then
+        -- the list is still busy with the click
+        FHMapPage.reloadPending = true
+    end
+    if field ~= nil then
+        FHMapPage.showField(frame, field)
+    else
+        FHMapPage.overlay:show(layer)
+    end
+end
+
+function FHMapPage.updatePage(frame, dt)
+    FHMapPage.shiftLayout(frame)
+    FHMapPage.refreshTimer = FHMapPage.refreshTimer + dt
+    if FHMapPage.refreshTimer >= FHMapPage.REFRESH_INTERVAL then
+        FHMapPage.refreshTimer = 0
+        FHMapPage.overlay:refresh()
+        FHMapPage.reloadPending = FHMapPage.getLayer():updateFields() or FHMapPage.reloadPending
+    end
+    if FHMapPage.reloadPending then
+        FHMapPage.reloadLegend(frame)
+    end
 end
 
 -- Called when the map frame selects a page.
@@ -261,10 +320,7 @@ end)
 -- after a legend entry was toggled
 InGameMenuMapFrame.generateOverviewOverlay = Utils.appendedFunction(InGameMenuMapFrame.generateOverviewOverlay, function(frame)
     if FHMapPage.isShown(frame) then
-        FHUtil.protect("map page", function()
-            FHMapPage.setLegend(frame)
-            FHMapPage.overlay:show(FHMapPage.getLayer())
-        end)
+        FHUtil.protect("map page", FHMapPage.onLegendClicked, frame)
     end
 end)
 
@@ -284,13 +340,7 @@ InGameMenuMapFrame.onDrawPostIngameMap = Utils.overwrittenFunction(InGameMenuMap
 end)
 
 InGameMenuMapFrame.update = Utils.appendedFunction(InGameMenuMapFrame.update, function(frame, dt)
-    if not FHMapPage.isShown(frame) then
-        return
-    end
-    FHUtil.protect("map page", FHMapPage.shiftLayout, frame)
-    FHMapPage.refreshTimer = FHMapPage.refreshTimer + dt
-    if FHMapPage.refreshTimer >= FHMapPage.REFRESH_INTERVAL then
-        FHMapPage.refreshTimer = 0
-        FHMapPage.overlay:refresh()
+    if FHMapPage.isShown(frame) then
+        FHUtil.protect("map page", FHMapPage.updatePage, frame, dt)
     end
 end)

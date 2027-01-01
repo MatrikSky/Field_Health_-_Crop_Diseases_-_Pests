@@ -1,43 +1,35 @@
 -- Field Health: what the in-game map and the minimap show. Only growing crops
 -- that can get threats on fields of the local farm are drawn (on a field split
--- into crops only the cells of the season crop). One bit vector map holds a value per
+-- into crops only the cells of the season crop, and nothing where the field has
+-- no field ground). One bit vector map holds a value per
 -- layer, a second one the threat id of each cell:
 --   protection (bits 0-1): 1 = not sprayed, 2 = one product, 3 = both products
 --   disease    (bits 2-4): 1 = healthy, 2..4 = severity low, medium, high
 --   pest       (bits 5-7): same as disease
+--   field      (bits 8-9): state of the whole field (FHSimulation.STATUS)
 FHDisplayMap = {}
 
-FHDisplayMap.BITS = 8
+FHDisplayMap.BITS = 10
 FHDisplayMap.LAYERS = {
     protection = {first = 0, bits = 2},
     disease = {first = 2, bits = 3},
     pest = {first = 5, bits = 3},
+    field = {first = 8, bits = 2},
     threatType = {first = 0, bits = FHThreats.ID_BITS, typeMap = true}
 }
 -- Fields are checked this often for sowing, harvest and owner changes (ms).
 FHDisplayMap.SCAN_INTERVAL = 1000
--- Rows of a field drawn per frame when a field appears or disappears.
-FHDisplayMap.ROWS_PER_FRAME = 24
--- Shown fields are checked this often for a second crop on a part (ms).
+-- Shown fields are checked this often for a second crop or a harvested part
+-- (ms), a few per frame because each check reads the terrain.
 FHDisplayMap.MIXED_INTERVAL = 15000
-
-local function writePoint(mapId, x, z, bits, value)
-    if setBitVectorMapPoint ~= nil then
-        setBitVectorMapPoint(mapId, x, z, 0, bits, value)
-    else
-        setBitVectorMapParallelogram(mapId, x, z, 1, 0, 0, 1, 0, bits, value)
-    end
-end
+FHDisplayMap.CHECKS_PER_FRAME = 3
+-- A look at the terrain counts as that many cells for the work of a frame.
+FHDisplayMap.TEST_WORK = 3
 
 function FHDisplayMap:load()
     self.revision = 0
-    self.visible = {}
-    self.mixed = {}
-    self.filters = {}
-    self.fullProtection = {}
-    self.jobs = {}
-    self.scanTimer = 0
-    self.mixedTimer = 0
+    self:forgetFields()
+    self.mixedTimer = FHDisplayMap.MIXED_INTERVAL
     self.valueMapId, self.typeMapId = nil, nil
     -- a dedicated server shows no map
     if g_dedicatedServer ~= nil then
@@ -56,75 +48,150 @@ function FHDisplayMap:unload()
         delete(self.typeMapId)
     end
     self.valueMapId, self.typeMapId = nil, nil
-    self.jobs = {}
+    self:forgetFields()
 end
 
--- Display value of a field cell (see the layer table above).
-function FHDisplayMap.getValue(x, z)
-    local severity, threatId = FHFieldMap:getThreat(x, z)
-    local threat = severity > 0 and FHThreats.getById(threatId) or nil
-    local protection = FHFieldMap:getProtection(x, z)
+function FHDisplayMap:forgetFields()
+    self.visible = {} -- what a field shows: {[field id] = text}, nil = not drawn
+    self.views = {} -- how its cells are drawn: {test, fullProtection, enough, status}
+    self.crops = {} -- grid points with the crop: {crop, count, points, isOld}
+    self.jobs = {}
+    self.scanTimer = 0
+end
 
+-- Display value and threat id of a field cell (see the layer table above),
+-- worked out once for every value a cell of the field map can have.
+local valueOf, threatOf, protectionOf = {}, {}, {}
+
+local function translate(raw)
+    local severity, threatId, protection = FHFieldMap.split(raw)
+    local threat = severity > 0 and FHThreats.getById(threatId) or nil
     local protectionValue = protection == 0 and 1 or (protection == 3 and 3 or 2)
     local disease = (threat ~= nil and threat.category == "disease") and severity + 1 or 1
     local pest = (threat ~= nil and threat.category == "pest") and severity + 1 or 1
-    return protectionValue + disease * 4 + pest * 32, threat ~= nil and threatId or 0
+    valueOf[raw] = protectionValue + disease * 4 + pest * 32
+    threatOf[raw] = threat ~= nil and threatId or 0
+    protectionOf[raw] = protection
 end
 
--- fullProtection: the field's crop is in the protected growth stage and
--- shows as protected against both kinds of threats
-function FHDisplayMap:draw(x, z, shown, fullProtection)
-    local value, threatId = 0, 0
-    if shown then
-        value, threatId = FHDisplayMap.getValue(x, z)
-        if fullProtection then
-            value = value - value % 4 + 3
+-- Draws cells of a row the way their field is shown (view nil = erased);
+-- equal neighbours are written at once.
+function FHDisplayMap:drawCells(view, z, first, last)
+    local start, startValue, startThreat = first, nil, nil
+    local function write(to)
+        FHFieldMap.fillCells(self.valueMapId, z, start, to, FHDisplayMap.BITS, startValue)
+        FHFieldMap.fillCells(self.typeMapId, z, start, to, FHThreats.ID_BITS, startThreat)
+    end
+    if view == nil then
+        startValue, startThreat = 0, 0
+        write(last)
+        return
+    end
+    for x = first, last do
+        local value, threatId = 0, 0
+        if view.test(FHFieldMap:toWorld(x, z)) then
+            local raw = FHFieldMap:readRaw(x, z)
+            if valueOf[raw] == nil then
+                translate(raw)
+            end
+            value, threatId = valueOf[raw], threatOf[raw]
+            if view.fullProtection or protectionOf[raw] == view.enough then
+                value = value - value % 4 + 3
+            end
+            value = value + view.status * 256
+        end
+        if value ~= startValue or threatId ~= startThreat then
+            if startValue ~= nil then
+                write(x - 1)
+            end
+            start, startValue, startThreat = x, value, threatId
         end
     end
-    writePoint(self.valueMapId, x, z, FHDisplayMap.BITS, value)
-    writePoint(self.typeMapId, x, z, FHThreats.ID_BITS, threatId)
+    write(last)
+end
+
+-- Protection bits that are enough for a crop with threats of one category
+-- only (1 pest, 2 disease); nil when it takes both products.
+local function getEnough(entry)
+    local disease, pest = FHSimulation.needsProtection(entry, "disease"), FHSimulation.needsProtection(entry, "pest")
+    if disease == pest then
+        return nil
+    end
+    return disease and 2 or 1
 end
 
 -- Season crop the field shows, nil = not drawn.
 function FHDisplayMap:getShownCrop(field)
     local entry = FHSimulation:getEntry(FHUtil.getFieldId(field))
+    -- a player without a farm has the same number as fields without an owner
     if entry == nil or entry.cropActive ~= true or FHUtil.getOwnerFarmId(field) ~= FHUtil.getLocalFarmId()
-        or not FHThreats.canGetThreats(entry.cropFruitName) then
+        or not FHUtil.isPlayerField(field) or not FHThreats.canGetThreats(entry.cropFruitName) then
         return nil
     end
     return entry.cropFruitName or "?"
 end
 
-function FHDisplayMap:isShown(field)
-    return self:getShownCrop(field) ~= nil
-end
-
--- What a field shows: the crop name, marked when only a part has the crop.
-function FHDisplayMap:getFieldView(field, fieldId, checkMixed)
-    local crop = self:getShownCrop(field)
-    if crop == nil then
-        self.mixed[fieldId] = nil
-        return nil
-    end
-    if checkMixed or self.mixed[fieldId] == nil or string.sub(self.visible[fieldId] or "", 1, #crop + 1) ~= crop .. "|" then
-        self.mixed[fieldId] = FHRisk.isMixedField(field, crop) == true
-    end
-    local entry = FHSimulation:getEntry(fieldId)
-    local ripe = entry ~= nil and entry.stageProtected and "|ripe" or ""
-    return crop .. "|" .. (self.mixed[fieldId] and "part" or "all") .. ripe
+local function isGround(x, z)
+    return FHUtil.isFieldGround(x, z) ~= false
 end
 
 -- A cell of the field map changed.
 function FHDisplayMap:onCellChanged(x, z)
-    if self.valueMapId == nil then
+    if self.valueMapId == nil or next(self.visible) == nil then
         return
     end
-    local field = FHUtil.getFieldAt(FHFieldMap:toWorld(x, z))
-    local fieldId = field ~= nil and FHUtil.getFieldId(field) or nil
-    if fieldId ~= nil and self.visible[fieldId] then
-        local filter = self.filters[fieldId]
-        self:draw(x, z, filter == nil or filter(FHFieldMap:toWorld(x, z)), self.fullProtection[fieldId])
+    local fieldId = FHUtil.getFieldId(FHFieldMap:getFieldAtCell(x, z))
+    if fieldId ~= nil and self.visible[fieldId] ~= nil then
+        self:drawCells(self.views[fieldId], z, x, x)
         self.revision = self.revision + 1
+    end
+end
+
+-- Cells of a row changed (from the server); drawn over the next frames.
+function FHDisplayMap:onRowChanged(z, first, last)
+    if self.valueMapId == nil or next(self.visible) == nil then
+        return
+    end
+    local field = FHFieldMap:getFieldAtCell(first, z)
+    if field ~= FHFieldMap:getFieldAtCell(last, z) then
+        for x = first, last do
+            self:onCellChanged(x, z)
+        end
+        return
+    end
+    local fieldId = FHUtil.getFieldId(field)
+    if fieldId == nil or self.visible[fieldId] == nil then
+        return
+    end
+    local job = self.jobs[#self.jobs]
+    if job == nil or job.fieldId ~= fieldId or not job.isParts then
+        job = {fieldId = fieldId, runs = {}, at = 1, isParts = true}
+        table.insert(self.jobs, job)
+    end
+    local runs = job.runs
+    runs[#runs + 1], runs[#runs + 2], runs[#runs + 3] = z, first, last
+end
+
+-- Many cells of a field changed: it is drawn again over the next frames.
+function FHDisplayMap:onFieldChanged(field)
+    local fieldId = FHUtil.getFieldId(field)
+    if self.valueMapId ~= nil and fieldId ~= nil and self.visible[fieldId] ~= nil then
+        self:queueField(fieldId, FHFieldMap:getFieldRuns(field))
+    end
+end
+
+-- The area of a field changed: the old area (its runs) is erased and the
+-- field drawn again at the next scan.
+function FHDisplayMap:onFieldAreaChanged(field, oldRuns)
+    local fieldId = FHUtil.getFieldId(field)
+    if self.valueMapId == nil or fieldId == nil then
+        return
+    end
+    self.crops[fieldId] = nil
+    if self.visible[fieldId] ~= nil then
+        self:queueField(fieldId, oldRuns, true)
+        self.visible[fieldId], self.views[fieldId] = nil, nil
+        self.scanTimer = 0
     end
 end
 
@@ -133,15 +200,9 @@ function FHDisplayMap:reset()
     if self.valueMapId == nil then
         return
     end
-    local size = FHFieldMap.size
-    setBitVectorMapParallelogram(self.valueMapId, 0, 0, size, 0, 0, size, 0, FHDisplayMap.BITS, 0)
-    setBitVectorMapParallelogram(self.typeMapId, 0, 0, size, 0, 0, size, 0, FHThreats.ID_BITS, 0)
-    self.visible = {}
-    self.mixed = {}
-    self.filters = {}
-    self.fullProtection = {}
-    self.jobs = {}
-    self.scanTimer = 0
+    FHFieldMap.clearMap(self.valueMapId, FHFieldMap.size, FHDisplayMap.BITS)
+    FHFieldMap.clearMap(self.typeMapId, FHFieldMap.size, FHThreats.ID_BITS)
+    self:forgetFields()
     self.revision = self.revision + 1
 end
 
@@ -150,78 +211,102 @@ function FHDisplayMap:update(dt)
         return
     end
 
-    self.scanTimer = self.scanTimer - dt
     self.mixedTimer = self.mixedTimer - dt
-    if self.scanTimer <= 0 then
-        self.scanTimer = FHDisplayMap.SCAN_INTERVAL
-        local checkMixed = self.mixedTimer <= 0
-        if checkMixed then
-            self.mixedTimer = FHDisplayMap.MIXED_INTERVAL
+    if self.mixedTimer <= 0 then
+        self.mixedTimer = FHDisplayMap.MIXED_INTERVAL
+        for _, crop in pairs(self.crops) do
+            crop.isOld = true
         end
-        for _, field in ipairs(g_fieldManager:getFields() or {}) do
-            local fieldId = FHUtil.getFieldId(field)
-            if fieldId ~= nil then
-                local view = self:getFieldView(field, fieldId, checkMixed)
-                if view ~= self.visible[fieldId] then
-                    self.visible[fieldId] = view
-                    local filter = nil
-                    if view ~= nil and self.mixed[fieldId] then
-                        filter = FHSimulation:getCropFilter(FHSimulation:getEntry(fieldId))
-                    end
-                    self.filters[fieldId] = filter
-                    local entry = FHSimulation:getEntry(fieldId)
-                    self.fullProtection[fieldId] = view ~= nil and entry ~= nil and entry.stageProtected or nil
-                    self:queueField(field, view ~= nil, filter, self.fullProtection[fieldId])
+        self.scanTimer = 0
+    end
+    self.scanTimer = self.scanTimer - dt
+    -- the areas of the fields are searched first after loading
+    if self.scanTimer <= 0 and FHFieldAreas:isReady() and self:scan() then
+        self.scanTimer = FHDisplayMap.SCAN_INTERVAL
+    end
+
+    self:runJobs()
+end
+
+-- Compares what every field shows with what it should show. Returns false
+-- while fields are left whose crop still has to be looked at.
+function FHDisplayMap:scan()
+    local checks, complete = FHDisplayMap.CHECKS_PER_FRAME, true
+    for _, field in ipairs(FHUtil.getFields()) do
+        local fieldId = FHUtil.getFieldId(field)
+        if fieldId ~= nil then
+            local name = self:getShownCrop(field)
+            local crop = name ~= nil and self.crops[fieldId] or nil
+            if name ~= nil and (crop == nil or crop.name ~= name or crop.isOld) then
+                if checks > 0 then
+                    checks = checks - 1
+                    local count, points = FHRisk.countCropPoints(field, name)
+                    crop = {name = name, count = count, points = points}
+                    self.crops[fieldId] = crop
+                else
+                    complete = false
                 end
             end
-        end
-    end
-
-    self:runJob()
-end
-
--- The area of a field changed (FHFieldMap:findExtension): the old area is
--- cleared and the field drawn again at the next scan.
-function FHDisplayMap:onFieldAreaChanged(field, oldOutline)
-    local fieldId = FHUtil.getFieldId(field)
-    if self.valueMapId == nil or fieldId == nil or self.visible[fieldId] == nil then
-        return
-    end
-    self:queueOutline(oldOutline, false)
-    self.visible[fieldId] = nil
-    self.scanTimer = 0
-end
-
-function FHDisplayMap:queueField(field, shown, filter, fullProtection)
-    self:queueOutline(FHUtil.getOutline(field), shown, filter, fullProtection)
-end
-
-function FHDisplayMap:queueOutline(outline, shown, filter, fullProtection)
-    if outline ~= nil then
-        local x0, z0 = FHFieldMap:toCell(outline.minX, outline.minZ)
-        local x1, z1 = FHFieldMap:toCell(outline.maxX, outline.maxZ)
-        table.insert(self.jobs, {outline = outline, shown = shown, filter = filter, fullProtection = fullProtection,
-            row = z0, lastRow = z1, x0 = x0, x1 = x1})
-    end
-end
-
-function FHDisplayMap:runJob()
-    local job = self.jobs[1]
-    if job == nil then
-        return
-    end
-    local last = math.min(job.lastRow, job.row + FHDisplayMap.ROWS_PER_FRAME - 1)
-    for z = job.row, last do
-        for x = job.x0, job.x1 do
-            local wx, wz = FHFieldMap:toWorld(x, z)
-            if FHUtil.isInside(job.outline, wx, wz) then
-                self:draw(x, z, job.shown and (job.filter == nil or job.filter(wx, wz)), job.fullProtection)
+            if name == nil then
+                self.crops[fieldId] = nil
+                self:setView(field, fieldId, nil)
+            elseif crop ~= nil and crop.name == name then
+                self:setView(field, fieldId, crop)
             end
         end
     end
-    job.row = last + 1
-    self.revision = self.revision + 1
-    if job.row > job.lastRow then
-        table.remove(self.jobs, 1)
+    return complete
+end
+
+function FHDisplayMap:setView(field, fieldId, crop)
+    local text, entry, status, enough = nil, FHSimulation:getEntry(fieldId), 0, nil
+    if crop ~= nil and entry ~= nil then
+        -- while a part is harvested the number of points changes and the
+        -- field is drawn again
+        local isPart = crop.count < crop.points
+        status, enough = FHSimulation:getFieldStatus(entry), getEnough(entry)
+        text = crop.name .. "|" .. (isPart and "part" .. crop.count or "all") .. (entry.stageProtected and "|ripe" or "")
+            .. (enough ~= nil and "|one" .. enough or "") .. "|" .. status
     end
+    if text == self.visible[fieldId] then
+        return
+    end
+    self.visible[fieldId] = text
+    self.views[fieldId] = nil
+    if crop ~= nil and entry ~= nil then
+        local filter = crop.count < crop.points and FHSimulation:getCropFilter(entry) or nil
+        self.views[fieldId] = {test = filter or isGround, fullProtection = entry.stageProtected == true, enough = enough, status = status}
+    end
+    self:queueField(fieldId, FHFieldMap:getFieldRuns(field))
+end
+
+-- isErased: the cells no longer belong to the field.
+function FHDisplayMap:queueField(fieldId, runs, isErased)
+    if runs == nil or runs[1] == nil then
+        return
+    end
+    for _, job in ipairs(self.jobs) do
+        if job.fieldId == fieldId and job.runs == runs and job.at == 1 and job.isErased == isErased then
+            return
+        end
+    end
+    table.insert(self.jobs, {fieldId = fieldId, runs = runs, at = 1, isErased = isErased})
+end
+
+function FHDisplayMap:runJobs()
+    if self.jobs[1] == nil then
+        return
+    end
+    while self.jobs[1] ~= nil and FHUtil.hasFrameWork() do
+        local job = self.jobs[1]
+        local runs, at = job.runs, job.at
+        local view = not job.isErased and self.views[job.fieldId] or nil
+        self:drawCells(view, runs[at], runs[at + 1], runs[at + 2])
+        FHUtil.useFrameWork((runs[at + 2] - runs[at + 1] + 1) * (view ~= nil and FHDisplayMap.TEST_WORK or 0.1))
+        job.at = at + 3
+        if runs[at + 3] == nil then
+            table.remove(self.jobs, 1)
+        end
+    end
+    self.revision = self.revision + 1
 end

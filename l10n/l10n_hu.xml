@@ -236,7 +236,7 @@
         <text name="fh_setting_farmLimit" text="Károsítók korlátja gazdaságonként" />
         <text name="fh_setting_farmLimit_desc" text="Az új károsítók legnagyobb száma a gazdaságod összes tábláján egy játékévben. Korlátlan – minden táblának saját esélye van. Állíts be például 1-et vagy 2-t, ha sok táblád van, és azt szeretnéd, hogy a betegségek és a kártevők ritkák legyenek." />
         <text name="fh_setting_notifications" text="Értesítések a károsítókról" />
-        <text name="fh_setting_notifications_desc" text="Üzenetet jelenít meg, ha a tábládon betegség vagy kártevő jelenik meg, és ha egy fertőzés súlyossá válik és pusztítani kezdi az állományt. Az üzenet megadja a táblát, a kultúrát, a károsítót és a szert, amellyel permetezni kell." />
+        <text name="fh_setting_notifications_desc" text="Üzenetet jelenít meg, ha a tábládon betegség vagy kártevő jelenik meg, ha egy fertőzés súlyossá válik és pusztítani kezdi az állományt, és ha lejár egy tábla védelme. Az üzenet megadja a táblát, a kultúrát, a károsítót és a szert, amellyel permetezni kell." />
         <text name="fh_set_on" text="Be" />
         <text name="fh_set_off" text="Ki" />
         <text name="fh_set_none" text="Nincs" />
@@ -299,26 +299,30 @@ A mod valósághű, de elnéző a nyugodt játékkal: egy fertőzés soha nem bo
         <text name="fh_help_intro_06" text="Alapértelmezett értékek. Az adminisztrátor mindegyiket módosíthatja a beállításokban (utolsó oszlop)." />
         <text name="fh_help_intro_08" text="Hol látod a táblák állapotát" />
         <text name="fh_help_intro_09" text="– A „Betegségek és kártevők” panel jobb alul (amikor egy táblán vagy): károsítók és fokozatuk, kockázat és fő oka, a tábla védelme, elpusztult állomány.
-– Térkép (ESC &gt; Térkép &gt; Növényvédelem): öt réteg – védelem, betegségek, kártevők, betegségfajták és kártevőfajták.
+– Térkép (ESC &gt; Térkép &gt; Növényvédelem): hat réteg – védelem, betegségek, kártevők, betegségfajták, kártevőfajták és a táblák áttekintése.
 – Minitérkép: a réteget a bal Alt + \ billentyűkkel váltod.
-– Értesítések: új károsítóról, súlyos fokozatról és a szomszéd tábláról átterjedt fertőzésről. A képernyő alján lévő panelen jelennek meg, és addig maradnak, amíg be nem zárod őket a bal egérgombbal.
+– Értesítések: új károsítóról, súlyos fokozatról, a szomszéd tábláról átterjedt fertőzésről és a védelem végéről, ha a permetezés nem tart ki a betakarításig. A képernyő alján lévő panelen jelennek meg, és addig maradnak, amíg be nem zárod őket a bal egérgombbal.
 A beteg növény a játékban normálisan néz ki, ezért a károsítókat csak ezeken a helyeken látod, a növényeken nem. A képernyő alján megjelenő rövid tippek lépésről lépésre végigvezetnek ezen (a beállításokban kikapcsolhatod őket)." />
         <text name="fh_help_origin" text="Honnan jönnek a károsítók" />
         <text name="fh_help_origin_01" text="Minden játékostábla, amelyen növény fejlődik, szezononként legfeljebb egy betegséget és egyfajta kártevőt kaphat. Az NPC-k táblái, a nyárfa és a másodvetések soha nem fertőződnek; a rétek, a fű, a lóhere és a lucerna csak akkor, ha ez be van kapcsolva a beállításokban. A Beans &amp; Alpacas DLC banánjának és kávéjának saját betegségei vannak a DLC-ben, ezért a mod nem nyúl hozzájuk.
 A fertőzés nem véletlenszerű napon jelenik meg. A mod minden nap kiszámolja a tábla fertőzési nyomását, és hozzáadja az előző napok összegéhez. A szezon elején a tábla véletlenszerű ellenállási küszöböt kap – ha a nyomás összege átlépi, a tábla megfertőződik. Ezért egy károsító az egyik szezonban korán, a másikban későn, a harmadikban pedig egyáltalán nem jelenik meg. Az admin a beállítások „Növények” részében egyes növények károsítóit is kikapcsolhatja." />
-        <text name="fh_help_origin_02" text="Mi befolyásolja a nyomást" />
-        <text name="fh_help_origin_03" text="1. Az alapesély a beállításokból – alapértelmezés szerint szezononként 15% a betegségekre és 10% a kártevőkre.
+        <text name="fh_help_origin_02" text="Mely táblák számítanak" />
+        <text name="fh_help_origin_03" text="– A térkép táblái. A játékban egy tábla mellett, ugyanazon a földterületen létrehozott rész ahhoz a táblához tartozik, amíg növény fejlődik rajta.
+– A semmiből létrehozott táblák a térkép tábláitól távol: szántó a saját földterületeden, legalább 0,05 ha. A mod egy idő után magától megtalálja őket, és a földterület számát adja nekik („45”, több tábla esetén „45b”). Az ilyen tábla szezonja attól a naptól számít, amikor a mod megtalálta. Az adminisztrátor a „Játékosok által létrehozott táblák” beállítással kikapcsolhatja őket.
+– Nem számítanak a szőlők és az olajfaligetek, a keskeny sávok (nagyjából 8 méterig) és a szántó nélküli helyek, pl. egy tábla egy részére épített udvar. Ott se károsító, se információs panel nincs, a tábla védelméhez pedig elég a többit lepermetezni." />
+        <text name="fh_help_origin_04" text="Mi befolyásolja a nyomást" />
+        <text name="fh_help_origin_05" text="1. Az alapesély a beállításokból – alapértelmezés szerint szezononként 15% a betegségekre és 10% a kártevőkre.
 2. A tábla kockázata, vagyis ahogyan gazdálkodsz rajta: trágyázás, talajművelés, vetésforgó és gyomok („Hogyan gazdálkodsz” oldal).
 3. Mennyire gyakori a károsító – a gyakori betegségek és kártevők sokkal többször jelennek meg, mint a ritkák („Betegségek” és „Kártevők” oldal).
 4. Az évszak és a fejlődési szakasz – a saját idején kívül egy károsító egyáltalán nem támad („Évszakok és fejlődési szakaszok” oldal).
 5. Az elmúlt napok időjárása – az eső a gombás betegségeknek, a meleg és a szárazság a legtöbb kártevőnek kedvez („Időjárás” oldal)." />
-        <text name="fh_help_origin_04" text="Esély szezononként" />
-        <text name="fh_help_origin_05" text="Így változtatja meg a tábla kockázata egy károsító esélyét az egész szezonra, alapértelmezett beállítások mellett:" />
-        <text name="fh_help_origin_07" text="A táblázat olyan kultúrára vonatkozik, amelynek átlagos számú károsítója van, és ezek teljes időszaka alatt fejlődik. A sok gyakori betegség vagy kártevő által támadott kultúrák gyakrabban fertőződnek (legfeljebb 1,4-szeresen), a kevés károsítójúak ritkábban (akár 0,5-szörösen):" />
-        <text name="fh_help_origin_09" text="Melyik károsító jelenik meg" />
-        <text name="fh_help_origin_10" text="Fertőzéskor a mod kiválaszt egyet azok közül a károsítók közül, amelyek aznap megtámadhatják a kultúrát. Mindegyik esélye arányos az aznapi nyomásával: gyakoriság szorozva a tábla kockázatával, az évszakkal és az időjárással. Példa: búzán májusban esős időben leggyakrabban szeptória vagy lisztharmat jelenik meg, a ritka és melegkedvelő szárrozsda viszont szinte soha." />
-        <text name="fh_help_origin_11" text="Permetezés a fertőzés előtt" />
-        <text name="fh_help_origin_12" text="Ha a fertőzés pillanatában a tábla területének legalább 90 százaléka le van permetezve a megfelelő szerrel, a fertőzés meghiúsul, és a tábla ebben a szezonban nem kap ilyen fajtájú károsítót. Kisebb fedettségnél a károsító megjelenhet, de csak a permetezetlen részeken. Előre permetezni azonban nem kell: az értesítés utáni permetezés is elég, mert az állomány csak súlyos fokozatban pusztul." />
+        <text name="fh_help_origin_06" text="Esély szezononként" />
+        <text name="fh_help_origin_07" text="Így változtatja meg a tábla kockázata egy károsító esélyét az egész szezonra, alapértelmezett beállítások mellett:" />
+        <text name="fh_help_origin_09" text="A táblázat olyan kultúrára vonatkozik, amelynek átlagos számú károsítója van, és ezek teljes időszaka alatt fejlődik. A sok gyakori betegség vagy kártevő által támadott kultúrák gyakrabban fertőződnek (legfeljebb 1,4-szeresen), a kevés károsítójúak ritkábban (akár 0,5-szörösen):" />
+        <text name="fh_help_origin_11" text="Melyik károsító jelenik meg" />
+        <text name="fh_help_origin_12" text="Fertőzéskor a mod kiválaszt egyet azok közül a károsítók közül, amelyek aznap megtámadhatják a kultúrát. Mindegyik esélye arányos az aznapi nyomásával: gyakoriság szorozva a tábla kockázatával, az évszakkal és az időjárással. Példa: búzán májusban esős időben leggyakrabban szeptória vagy lisztharmat jelenik meg, a ritka és melegkedvelő szárrozsda viszont szinte soha." />
+        <text name="fh_help_origin_13" text="Permetezés a fertőzés előtt" />
+        <text name="fh_help_origin_14" text="Ha a fertőzés pillanatában a tábla területének legalább 90 százaléka le van permetezve a megfelelő szerrel, a fertőzés meghiúsul, és a tábla ebben a szezonban nem kap ilyen fajtájú károsítót. Kisebb fedettségnél a károsító megjelenhet, de csak a permetezetlen részeken. Előre permetezni azonban nem kell: az értesítés utáni permetezés is elég, mert az állomány csak súlyos fokozatban pusztul." />
         <text name="fh_help_timing" text="Évszakok és fejlődési szakaszok" />
         <text name="fh_help_timing_01" text="Minden betegségnek és kártevőnek megvan a maga ideje: csak bizonyos hónapokban és a kultúra bizonyos fejlődési szakaszaiban támad. Ezen belül van egy csúcs, amikor a legveszélyesebb. A saját idején kívül egy károsító egyáltalán nem jelenik meg – szomszéd tábláról sem érkezhet." />
         <text name="fh_help_timing_02" text="Fejlődési szakaszok" />
@@ -356,7 +360,7 @@ A fertőzés nem véletlenszerű napon jelenik meg. A mod minden nap kiszámolja
 – A gombaölő szer nem véd a kártevők, a rovarölő szer pedig a betegségek ellen. A teljes védelemhez mindkettő kell. Az „Egy permetezés mindenre” beállítással elég az egyik.
 – A kihagyott ékek és forgók is számítanak: 90% alatti fedettségnél a permetezetlen sávokon megjelenhet a fertőzés.
 – A szerek nem trágyáznak és nem irtják a gyomokat.
-– Rövidebb védelemnél (beállítás) az egész tábla védelme ennyi idővel az utolsó permetezés után véget ér." />
+– Rövidebb védelemnél (beállítás) az egész tábla védelme ennyi idővel az utolsó permetezés után véget ér. Ilyenkor értesítést kapsz." />
         <text name="fh_help_map" text="Térkép és táblaadatok" />
         <text name="fh_help_map_01" text="A tábla információs panelje" />
         <text name="fh_help_map_02" text="Amikor egy táblán vagy, a jobb alsó „Betegségek és kártevők” panel a játék táblainformációi mellett ezt mutatja:
@@ -364,17 +368,18 @@ A fertőzés nem véletlenszerű napon jelenik meg. A mod minden nap kiszámolja
 – Betegségkockázat és Kártevőkockázat: alacsony, átlagos, emelkedett vagy magas, emelkedettől a fő okkal együtt,
 – Védelem – betegségek és Védelem – kártevők: a tábla mekkora része van lepermetezve,
 – tipp arról, melyik szer hat a fertőzés ellen.
-– Elpusztult állomány: mennyi állományt pusztított el a súlyos fokozat ebben a szezonban (terület és a tábla része)." />
+– Elpusztult állomány: mennyi állományt pusztított el a súlyos fokozat ebben a szezonban (terület és a tábla része).
+Minden játékos maga választja ki a beállításokban („A tábla paneljének mérete”), hogy a panel teljes, rövid (csak károsítók és védelem) vagy kikapcsolt legyen." />
         <text name="fh_help_map_03" text="Térkép" />
-        <text name="fh_help_map_04" text="Az ESC &gt; Térkép menüben válaszd a „Növényvédelem” oldalt. A címe alatt egy második, nyilas választó vált az öt réteg között. Ha a jelmagyarázat egy elemére kattintasz, az eltűnik a térképről. Csak a gazdaságod azon táblái látszanak, amelyeken növény fejlődik. Kattints egy földterületre, hogy lásd a tábláinak károsítóit és védelmét. A károsítót nem kapó növényű táblák (pl. rétek, fű és másodvetés, vagy a beállításokban kikapcsolt növény) nem jelennek meg, a több növényre osztott táblán pedig csak a szezon növényével bevetett rész látszik." />
+        <text name="fh_help_map_04" text="Az ESC &gt; Térkép menüben válaszd a „Növényvédelem” oldalt. A címe alatt egy második, nyilas választó vált a hat réteg között. Ha a jelmagyarázat egy elemére kattintasz, az eltűnik a térképről. Csak a gazdaságod azon táblái látszanak, amelyeken növény fejlődik. Kattints egy földterületre, hogy lásd a tábláinak károsítóit és védelmét. A károsítót nem kapó növényű táblák (pl. rétek, fű és másodvetés, vagy a beállításokban kikapcsolt növény) nem jelennek meg, a több növényre osztott táblán pedig csak a szezon növényével bevetett rész látszik. A „Táblák áttekintése” réteg minden táblát egyetlen színnel mutat, a jelmagyarázat alatt pedig felsorolja a tábláidat, elöl a legsürgősebbekkel. Ha a listában egy táblára kattintasz, a térkép odaugrik." />
         <text name="fh_help_map_06" text="A károsítófajták színei" />
         <text name="fh_help_map_08" text="Minitérkép" />
-        <text name="fh_help_map_09" text="A bal Alt + \ váltja a minitérkép rétegét: védelem, betegségek, kártevők és réteg nélkül. A billentyűket játék közben módosíthatod az ESC &gt; Beállítások &gt; Irányítás menüben, a „Field Health – növényvédelmi réteg a minitérképen” bejegyzésnél (a főmenü nem mutatja a modok billentyűit, mert a modok csak a mentéssel együtt töltődnek be). Ha járó traktorban ülsz gombaölő vagy rovarölő szeres permetezővel, és a minitérkép rétege ki van kapcsolva, a védelmi réteg magától bekapcsol, és néhány másodperccel a motor leállítása vagy a traktorból való kiszállás után eltűnik. Ha közben megnyomod a billentyűt, a te választásod marad. A billentyű minden megnyomása kiírja a képernyőre a réteg nevét." />
+        <text name="fh_help_map_09" text="A bal Alt + \ váltja a minitérkép rétegét: védelem, betegségek, kártevők és réteg nélkül. A billentyűket játék közben módosíthatod az ESC &gt; Beállítások &gt; Irányítás menüben, a „Field Health – növényvédelmi réteg a minitérképen” bejegyzésnél (a főmenü nem mutatja a modok billentyűit, mert a modok csak a mentéssel együtt töltődnek be). Ha járó traktorban ülsz gombaölő vagy rovarölő szeres permetezővel, és a minitérkép rétege ki van kapcsolva, a védelmi réteg magától bekapcsol, és néhány másodperccel a motor leállítása vagy a traktorból való kiszállás után eltűnik. Ha közben megnyomod a billentyűt, a te választásod marad. A billentyű minden megnyomása kiírja a képernyőre a réteg nevét. Ezt az automatikus bekapcsolást minden játékos kikapcsolhatja a beállításokban („Automatikus réteg a minitérképen”)." />
         <text name="fh_help_pf" text="Precíziós gazdálkodás" />
         <text name="fh_help_pf_01" text="A Precíziós gazdálkodással a Field Health annak bővítményeként működik, és használja a talajtérképeit. Általános trágyázás helyett a célértékhez mért nitrogén számít, általános meszezés helyett pedig a talaj pH-ja." />
         <text name="fh_help_pf_03" text="A legjobb védelem ugyanaz a munka, amit a hozamért is végzel: trágyázás a célértékig, meszezés az optimális pH-ig és másodvetés. Az fhPrecisionFarming konzolparancs a logba írja, hogyan olvassa a mod a Precíziós gazdálkodás adatait." />
         <text name="fh_help_settings" text="Beállítások" />
-        <text name="fh_help_settings_01" text="A mod beállításait az ESC &gt; Beállítások menüben találod, egy saját, „Field Health” nevű fülön, részekre osztva. A mentéssel együtt tárolódnak. Minden játékos látja őket, de többjátékos módban csak az adminisztrátor módosíthatja őket (dedikált szerveren előbb jelentkezz be adminisztrátorként). Vidd az egeret egy opció fölé, hogy lásd a leírását. A „Növények” rész a térkép egyes növényeinek károsítóit kapcsolja ki. A „Tippek” rész minden játékosnál külön van, és nem kerül a mentésbe: be- és kikapcsolja a képernyő alján megjelenő rövid tippeket, beállítja a gyakoriságukat, és újra is kezdheted őket. Ott választhatod ki azt is, hogyan jelenjenek meg a károsítókról szóló értesítések: a képernyő alján lévő panelen, a játék kis értesítéseként, vagy sehogy. A panel tippjeit és értesítéseit a bal egérgombbal zárod be." />
+        <text name="fh_help_settings_01" text="A mod beállításait az ESC &gt; Beállítások menüben találod, egy saját, „Field Health” nevű fülön, részekre osztva. A mentéssel együtt tárolódnak. Minden játékos látja őket, de többjátékos módban csak az adminisztrátor módosíthatja őket (dedikált szerveren előbb jelentkezz be adminisztrátorként). Vidd az egeret egy opció fölé, hogy lásd a leírását. A fül tetején a „Nehézségi szint” egyszerre nyolc beállítást állít be (lásd az alábbi táblázatot), az „Egyéni” pedig azt jelenti, hogy valamelyiküknek más az értéke. A „Növények” rész a térkép egyes növényeinek károsítóit kapcsolja ki. Minden játékosnak külön része van „A játékos beállításai” néven, amely nem kerül a mentésbe: be- és kikapcsolja a képernyő alján megjelenő rövid tippeket, beállítja a gyakoriságukat, és újra is kezdheted őket, továbbá beállítja a tábla paneljének méretét és az automatikus réteget a minitérképen. Ott választhatod ki azt is, hogyan jelenjenek meg a károsítókról szóló értesítések: a képernyő alján lévő panelen, a játék kis értesítéseként, vagy sehogy. A panel tippjeit és értesítéseit a bal egérgombbal zárod be." />
         <text name="fh_help_tips" text="Tippek" />
         <text name="fh_help_tips_01" text="Terv az egészséges táblákért" />
         <text name="fh_help_tips_02" text="1. Trágyázz igény szerint, meszezz, és ne vesd ugyanazt a kultúrát két egymást követő évben. A fő kultúrák közé vess másodvetést.
@@ -406,7 +411,7 @@ Minden játékos tipp-előzménye a saját játékprofiljában van (modSettings/
         <!-- Crops section and tips (1.5) -->
         <text name="fh_settings_section_crops" text="Növények" />
         <text name="fh_setting_crop_desc" text="Ki: ez a növény sosem kap károsítót. A meglévő károsítók másnap eltűnnek, és a táblái nem jelennek meg a védelmi térképen." />
-        <text name="fh_settings_section_tips" text="Tippek" />
+        <text name="fh_settings_section_tips" text="A játékos beállításai" />
         <text name="fh_setting_tips" text="Tippek a képernyőn" />
         <text name="fh_setting_tips_desc" text="Rövid tippek kezdőknek a képernyő alján. Ez a beállítás csak rád vonatkozik, és minden mentésben érvényes." />
         <text name="fh_setting_tipsFrequency" text="Tippek gyakorisága" />
@@ -504,6 +509,32 @@ Minden játékos tipp-előzménye a saját játékprofiljában van (modSettings/
         <text name="fh_set_alertPanel" text="Panel" />
         <text name="fh_set_alertSmall" text="Kis értesítés" />
         <text name="fh_hud_damage" text="Elpusztult állomány" />
+        <!-- 1.7 -->
+        <text name="fh_setting_difficulty" text="Nehézségi szint" />
+        <text name="fh_setting_difficulty_desc" text="Egyszerre több lenti beállítást állít be: a nyugodt kezdést, a betegségek és a kártevők esélyét, a fertőzés lefolyását és kiterjedését, az átterjedést a szomszéd táblákra, a kárt az állományban és a fedettséget a teljes védelemhez. A többi beállítás nem változik. Ezek bármelyikét később külön is módosíthatod, ilyenkor itt az Egyéni felirat áll." />
+        <text name="fh_set_diffEasy" text="Könnyű" />
+        <text name="fh_set_diffNormal" text="Normál" />
+        <text name="fh_set_diffHard" text="Nehéz" />
+        <text name="fh_set_diffCustom" text="Egyéni" />
+        <text name="fh_setting_ownFields" text="Játékosok által létrehozott táblák" />
+        <text name="fh_setting_ownFields_desc" text="Kaphatnak-e betegségeket és kártevőket azok a táblák, amelyeket a játékosok a semmiből, a térkép tábláin kívül hoztak létre. Az ilyen tábla annak a földterületnek a számát kapja, amelyen fekszik (betűvel, ha ott több tábla is van), a szezonja pedig attól a naptól számít, amikor a mod megtalálja. Kikapcsolva a térkép tábláin kívüli növények egészségesek maradnak." />
+        <text name="fh_setting_hudStyle" text="A tábla paneljének mérete" />
+        <text name="fh_setting_hudStyle_desc" text="Mennyit mutat neked a Betegségek és kártevők panel, amikor egy táblán vagy. Teljes: mindent. Rövid: csak a károsítókat, a védelmet és a permetezendő szert, a kockázat és az elpusztult állomány nélkül. Ki: a játék paneljei úgy néznek ki, mint a mod nélkül. Csak rád vonatkozik, és nem kerül a mentésbe." />
+        <text name="fh_set_hudFull" text="Teljes" />
+        <text name="fh_set_hudShort" text="Rövid" />
+        <text name="fh_setting_autoLayer" text="Automatikus réteg a minitérképen" />
+        <text name="fh_setting_autoLayer_desc" text="Megjelenjen-e magától a védelmi réteg a minitérképen, amikor járó motorú traktorban ülsz gombaölő vagy rovarölő szerrel töltött permetezővel, és eltűnjön-e munka után. Kikapcsolva a minitérkép rétegeit csak a billentyűvel váltod. Csak rád vonatkozik, és nem kerül a mentésbe." />
+        <text name="fh_alert_title_expired" text="Lejárt a védelem" />
+        <text name="fh_alert_expiredDisease" text="%s. tábla (%s): lejárt a betegségek elleni védelem. Új kezelés: %s." />
+        <text name="fh_alert_expiredPest" text="%s. tábla (%s): lejárt a kártevők elleni védelem. Új kezelés: %s." />
+        <text name="fh_map_layerFields" text="Táblák áttekintése" />
+        <text name="fh_map_fieldThreat" text="Károsító" />
+        <text name="fh_map_fieldUnprotected" text="Nincs teljes védelem" />
+        <text name="fh_map_fieldFine" text="Minden rendben" />
+        <text name="fh_tip_overview_title" text="Minden tábla egy listában" />
+        <text name="fh_tip_overview" text="Sok táblánál könnyű elveszíteni a fonalat, ezért a térkép %s nevű oldalán van egy %s nevű réteg. Ott minden táblának egyetlen színe van: piros, ha károsító van rajta, sárga, ha nincs teljes védelme, és zöld, ha most nincs szüksége semmire. A jelmagyarázat alatt a tábláid listája áll a károsítóikkal, elöl a legsürgősebbekkel. Kattints egy táblára a listában, és a térkép odaugrik." />
+        <text name="fh_tip_ownField_title" text="Saját tábla" />
+        <text name="fh_tip_ownField" text="A Field Health talált egy, a semmiből létrehozott táblát, és a földterület alapján, amelyen fekszik, a következő számot adta neki: %s. Mostantól úgy működik, mint a többi: lehetnek rajta betegségek és kártevők, saját védelme van, és látod a térképen meg az értesítésekben. A szezonja ma kezdődik, így a múltból semmi sem számít a kárára. A mod beállításaiban az ilyen táblák kikapcsolhatók." />
 
 
 

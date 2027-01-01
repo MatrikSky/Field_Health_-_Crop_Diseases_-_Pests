@@ -32,6 +32,31 @@ function FHWeather:clearSamples()
     self.samples = {count = 0, temperature = 0, rain = 0}
 end
 
+-- The memory and the hours of the running day go into the savegame; without
+-- them the weather of the moment stood for the last days after every loading.
+function FHWeather:save(xmlFile, key)
+    if self.temperature == nil then
+        return
+    end
+    setXMLFloat(xmlFile, key .. "#temperature", self.temperature)
+    setXMLFloat(xmlFile, key .. "#wetness", self.wetness)
+    setXMLInt(xmlFile, key .. "#hours", self.samples.count)
+    setXMLFloat(xmlFile, key .. "#temperatureSum", self.samples.temperature)
+    setXMLInt(xmlFile, key .. "#rainyHours", self.samples.rain)
+end
+
+function FHWeather:load(xmlFile, key)
+    local temperature, wetness = getXMLFloat(xmlFile, key .. "#temperature"), getXMLFloat(xmlFile, key .. "#wetness")
+    if temperature == nil or wetness == nil then
+        return
+    end
+    self.temperature, self.wetness = temperature, FHUtil.clamp(wetness, 0, 1)
+    local count, sum = getXMLInt(xmlFile, key .. "#hours") or 0, getXMLFloat(xmlFile, key .. "#temperatureSum")
+    if count > 0 and sum ~= nil then
+        self.samples = {count = count, temperature = sum, rain = getXMLInt(xmlFile, key .. "#rainyHours") or 0}
+    end
+end
+
 -- Temperature (degrees Celsius) and whether it rains or snows now.
 local function readWeather()
     local environment = g_currentMission ~= nil and g_currentMission.environment or nil

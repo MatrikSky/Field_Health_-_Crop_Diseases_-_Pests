@@ -3,7 +3,8 @@
 -- a notification. While the player sits in a running tractor with a sprayer of
 -- one of the liquids (or sprays) and the minimap layer is off, the protection
 -- layer turns on by itself and off again afterwards; pressing the key then
--- leaves the choice to the player.
+-- leaves the choice to the player, and the settings of the player can switch
+-- this off.
 FHMiniMap = {}
 
 FHMiniMap.ACTION = "FH_MINIMAP_LAYER"
@@ -12,7 +13,7 @@ FHMiniMap.SPRAY_CHECK_INTERVAL = 500
 -- the automatic layer stays this long after the player left the sprayer (ms)
 FHMiniMap.AUTO_HOLD = 8000
 
-FHMiniMap.overlay = FHMapLayers.newOverlay("fieldHealthMiniMap")
+FHMiniMap.overlay = FHMapLayers.newOverlay("fieldHealthMiniMap", true)
 FHMiniMap.layerIndex = 0
 FHMiniMap.eventIds = {}
 FHMiniMap.needsInput = true
@@ -56,6 +57,10 @@ function FHMiniMap:switchLayer()
     self:notifyLayer()
 end
 
+function FHMiniMap:onKey()
+    FHUtil.protect("minimap", self.switchLayer, self)
+end
+
 -- The key does nothing visible while no field of the farm is in view, so the
 -- chosen layer is named on the screen.
 function FHMiniMap:notifyLayer()
@@ -85,7 +90,7 @@ function FHMiniMap:updateAutoLayer(dt)
     self.sprayTimer = FHMiniMap.SPRAY_CHECK_INTERVAL
     local sprayer, spraying, vehicle = FHProducts:getLocalSprayer()
     local active = spraying or (sprayer ~= nil and isMotorRunning(vehicle))
-    if active and FHSettings.isOn("enabled") then
+    if active and FHSettings.isOn("enabled") and FHTips:isAutoLayerOn() then
         self.sprayHold = FHMiniMap.AUTO_HOLD
         if not self.manual and not self.autoShown and self.layerIndex == 0 then
             self.autoShown = true
@@ -122,7 +127,7 @@ function FHMiniMap:addInput()
     local label = FHUtil.text("input_" .. FHMiniMap.ACTION)
     for _, context in ipairs({PlayerInputComponent.INPUT_CONTEXT_NAME or "PLAYER", Vehicle.INPUT_CONTEXT_NAME or "VEHICLE"}) do
         g_inputBinding:beginActionEventsModification(context)
-        local _, eventId = g_inputBinding:registerActionEvent(FHMiniMap.ACTION, self, self.switchLayer, false, true, false, true)
+        local _, eventId = g_inputBinding:registerActionEvent(FHMiniMap.ACTION, self, self.onKey, false, true, false, true)
         g_inputBinding:endActionEventsModification(true)
         if eventId ~= nil then
             g_inputBinding:setActionEventTextVisibility(eventId, true)
@@ -220,43 +225,42 @@ end
 function FHMiniMap:drawLabel(map)
     local layer = self:getLayer()
     local layout = map.layout
-    if layer == nil or not isMinimap(map) or layout.drawCoordinates == nil then
+    if layer == nil or not FHSettings.isOn("enabled") or not isMinimap(map) or layout.drawCoordinates == nil then
         return
     end
     local offset = layout.coordOffsetY or 0
     layout.coordOffsetY = offset - (layout.coordinateFontSize or 0.012) * 2.5
-    layout:drawCoordinates(layer:getTitle())
+    local ok, message = pcall(layout.drawCoordinates, layout, layer:getTitle())
     layout.coordOffsetY = offset
+    if not ok then
+        error(message, 0)
+    end
 end
 
--- The HUD map exists only during a game, and Courseplay (if installed)
--- replaces the minimap drawing with its own; both are hooked late.
+local function drawLayer(map)
+    if FHMiniMap.layerIndex > 0 then
+        FHUtil.protect("minimap", FHMiniMap.drawOn, FHMiniMap, map)
+    end
+end
+
+-- Another mod may replace the drawing on the HUD map itself, which exists
+-- only during a game, so that one is hooked as well, late.
 function FHMiniMap:hookHudMap()
     local map = hudMap()
     if not self.hudHooked and map ~= nil and map.drawFields ~= nil then
-        map.drawFields = Utils.appendedFunction(map.drawFields, function(m)
-            FHMiniMap:drawOn(m)
-        end)
+        map.drawFields = Utils.appendedFunction(map.drawFields, drawLayer)
         self.hudHooked = true
-    end
-    if Courseplay ~= nil and Courseplay.drawHudMap ~= nil and not Courseplay.fieldHealthHooked then
-        Courseplay.drawHudMap = Utils.prependedFunction(Courseplay.drawHudMap, function(m)
-            FHMiniMap:drawOn(m)
-        end)
-        Courseplay.fieldHealthHooked = true
     end
 end
 
 if IngameMap ~= nil then
     if IngameMap.drawFields ~= nil then
-        IngameMap.drawFields = Utils.appendedFunction(IngameMap.drawFields, function(map)
-            FHMiniMap:drawOn(map)
-        end)
+        IngameMap.drawFields = Utils.appendedFunction(IngameMap.drawFields, drawLayer)
     end
     if IngameMap.drawPlayersCoordinates ~= nil then
         IngameMap.drawPlayersCoordinates = Utils.appendedFunction(IngameMap.drawPlayersCoordinates, function(map)
             if FHMiniMap.layerIndex > 0 then
-                FHMiniMap:drawLabel(map)
+                FHUtil.protect("minimap", FHMiniMap.drawLabel, FHMiniMap, map)
             end
         end)
     end

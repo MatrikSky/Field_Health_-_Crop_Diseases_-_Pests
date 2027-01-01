@@ -1,6 +1,5 @@
--- Field Health: catalogue of crop diseases and pests found in Poland, the
--- crops they attack, when they attack and the crop families used for crop
--- rotation.
+-- Field Health: catalogue of crop diseases and pests, the crops they attack,
+-- when they attack and the crop families used for crop rotation.
 FHThreats = {}
 
 FHThreats.CATEGORIES = {"disease", "pest"}
@@ -123,7 +122,7 @@ local function numbers(text, count)
 end
 
 --[[
-    prevalence    how common the threat is in Poland (1 = common; it weights
+    prevalence    how common the threat is (1 = common; it weights
                   which threat appears and how often a crop gets one)
     months        activity from January to December (0 = none, 1 = peak)
     stages        activity in the growth stages seedling, leaves, stem,
@@ -352,23 +351,13 @@ function FHThreats.detectCrops(fruitTypes)
     return found
 end
 
--- Threats (of a category, or all) that can attack the crop at some time.
-function FHThreats.forCrop(fruitName, category, ignoreCropSetting)
-    local mapName = fruitName
-    fruitName = FHThreats.resolveCrop(fruitName)
-    local result = {}
-    if fruitName == nil or FHThreats.EXCLUDED[fruitName] then
-        return result
-    end
-    -- crops the admin switched off in the settings (section Crops)
-    if not ignoreCropSetting and FHSettings ~= nil and FHSettings.isCropOn ~= nil
-        and (not FHSettings.isCropOn(mapName) or not FHSettings.isCropOn(fruitName)) then
-        return result
-    end
-    if FHThreats.FODDER[fruitName] and FHSettings ~= nil and not FHSettings.isOn("fodderCrops") then
-        return result
-    end
+-- Threats of each crop and category, whatever the settings say. They never
+-- change, and the question is asked for every cell of a field.
+local cropThreats = {}
+local NONE = {}
 
+local function listCropThreats(fruitName, category)
+    local result = {}
     if knownCrops[fruitName] then
         for _, threat in ipairs(FHThreats.LIST) do
             if threat.cropSet[fruitName] and (category == nil or threat.category == category) then
@@ -384,6 +373,35 @@ function FHThreats.forCrop(fruitName, category, ignoreCropSetting)
         end
     end
     return result
+end
+
+-- Threats (of a category, or all) that can attack the crop at some time. The
+-- list is shared, so it must not be changed.
+function FHThreats.forCrop(fruitName, category, ignoreCropSetting)
+    local mapName = fruitName
+    fruitName = FHThreats.resolveCrop(fruitName)
+    if fruitName == nil or FHThreats.EXCLUDED[fruitName] then
+        return NONE
+    end
+    -- crops the admin switched off in the settings (section Crops)
+    if not ignoreCropSetting and FHSettings ~= nil and FHSettings.isCropOn ~= nil
+        and (not FHSettings.isCropOn(mapName) or not FHSettings.isCropOn(fruitName)) then
+        return NONE
+    end
+    if FHThreats.FODDER[fruitName] and FHSettings ~= nil and not FHSettings.isOn("fodderCrops") then
+        return NONE
+    end
+
+    local lists = cropThreats[fruitName]
+    if lists == nil then
+        lists = {}
+        cropThreats[fruitName] = lists
+    end
+    local key = category or "all"
+    if lists[key] == nil then
+        lists[key] = listCropThreats(fruitName, category)
+    end
+    return lists[key]
 end
 
 -- True when the crop can get any threat (with the current settings).

@@ -236,7 +236,7 @@
         <text name="fh_setting_farmLimit" text="Grænse for trusler pr. gård" />
         <text name="fh_setting_farmLimit_desc" text="Det største antal nye trusler på alle din gårds marker pr. spilår. Ubegrænset – hver mark har sin egen chance. Vælg for eksempel 1 eller 2, hvis du har mange marker og vil have, at sygdomme og skadedyr skal være sjældne." />
         <text name="fh_setting_notifications" text="Meddelelser om trusler" />
-        <text name="fh_setting_notifications_desc" text="Viser en meddelelse, når en sygdom eller skadedyr viser sig på din mark, og når en trussel bliver alvorlig og begynder at ødelægge afgrøden. Meddelelsen nævner marken, afgrøden, truslen og det middel, der skal sprøjtes med." />
+        <text name="fh_setting_notifications_desc" text="Viser en meddelelse, når en sygdom eller skadedyr viser sig på din mark, når en trussel bliver alvorlig og begynder at ødelægge afgrøden, og når en marks beskyttelse udløber. Meddelelsen nævner marken, afgrøden, truslen og det middel, der skal sprøjtes med." />
         <text name="fh_set_on" text="Til" />
         <text name="fh_set_off" text="Fra" />
         <text name="fh_set_none" text="Ingen" />
@@ -299,26 +299,30 @@ Modden er realistisk, men tilgivende over for afslappet spil: en trussel dækker
         <text name="fh_help_intro_06" text="Standardværdier. Administratoren kan ændre hver af dem i indstillingerne (sidste kolonne)." />
         <text name="fh_help_intro_08" text="Hvor du tjekker dine marker" />
         <text name="fh_help_intro_09" text="– Boksen “Sygdomme og skadedyr” nederst til højre (mens du er på en mark): trusler og deres stadie, risikoen og dens hovedårsag, markens beskyttelse, ødelagt afgrøde.
-– Kort (ESC &gt; Kort &gt; Plantebeskyttelse): fem lag – beskyttelse, sygdomme, skadedyr, sygdomstyper og skadedyrstyper.
+– Kort (ESC &gt; Kort &gt; Plantebeskyttelse): seks lag – beskyttelse, sygdomme, skadedyr, sygdomstyper, skadedyrstyper og en markoversigt.
 – Minikort: skift lag med venstre Alt + \.
-– Meddelelser: om en ny trussel, om det alvorlige stadie og om en trussel, der kom fra en nabomark. De vises i panelet nederst på skærmen og bliver stående, til du lukker dem med venstre museknap.
+– Meddelelser: om en ny trussel, om det alvorlige stadie, om en trussel, der kom fra en nabomark, og om at beskyttelsen er slut, når sprøjtningen ikke virker helt til høst. De vises i panelet nederst på skærmen og bliver stående, til du lukker dem med venstre museknap.
 En syg afgrøde ser normal ud i spillet, så trusler ser du kun disse steder og ikke på planterne. Korte tips nederst på skærmen guider dig trin for trin (du kan slå dem fra i indstillingerne)." />
         <text name="fh_help_origin" text="Hvor truslerne kommer fra" />
         <text name="fh_help_origin_01" text="Hver spillermark med en voksende afgrøde kan højst få én sygdom og én slags skadedyr pr. sæson. NPC-marker, poppel og efterafgrøder får aldrig trusler; enge, græs, kløver og lucerne kun, når det er slået til i indstillingerne. Bananer og kaffe fra DLC'en Beans &amp; Alpacas har deres egne sygdomme i DLC'en, så modden lader dem være.
 En trussel viser sig ikke på en tilfældig dag. Hver dag beregner modden smittetrykket på marken og lægger det til summen fra de foregående dage. Ved sæsonens start får marken en tilfældig modstandsgrænse – når summen af trykket passerer den, bliver marken smittet. Derfor viser en trussel sig tidligt i én sæson, sent i en anden og slet ikke i en tredje. Admin kan også slå trusler fra for udvalgte afgrøder i afsnittet “Afgrøder” i indstillingerne." />
-        <text name="fh_help_origin_02" text="Hvad der driver trykket" />
-        <text name="fh_help_origin_03" text="1. Grundchancen fra indstillingerne – som standard 15 % for en sygdom og 10 % for skadedyr over en sæson.
+        <text name="fh_help_origin_02" text="Hvilke marker tæller" />
+        <text name="fh_help_origin_03" text="– Kortets marker. Et stykke, der i spillet er lagt til ved siden af en mark på samme jordstykke, hører til den mark, så længe der vokser en afgrøde på det.
+– Marker anlagt fra bunden, væk fra kortets marker: markjord på dit jordstykke, mindst 0,05 ha. Modden finder dem selv efter et stykke tid og giver dem jordstykkets nummer (“45”, eller “45b” når der er flere marker på det). Sådan en marks sæson tælles fra den dag, modden fandt den. Administratoren kan slå dem fra med indstillingen “Marker anlagt af spillere”.
+– Vinmarker og olivenlunde, smalle striber (op til cirka 8 m) og steder uden markjord tæller ikke, f.eks. en gårdsplads bygget på en del af en mark. Der er hverken trusler eller infoboks, og for at beskytte marken er det nok at sprøjte resten." />
+        <text name="fh_help_origin_04" text="Hvad der driver trykket" />
+        <text name="fh_help_origin_05" text="1. Grundchancen fra indstillingerne – som standard 15 % for en sygdom og 10 % for skadedyr over en sæson.
 2. Markens risiko, altså hvordan du dyrker den: gødskning, jordbearbejdning, sædskifte og ukrudt (siden “Sådan dyrker du”).
 3. Hvor almindelig truslen er – almindelige sygdomme og skadedyr viser sig meget oftere end sjældne (siderne “Sygdomme” og “Skadedyr”).
 4. Årstiden og vækststadiet – uden for sin tid angriber en trussel slet ikke (siden “Årstider og vækststadier”).
 5. Vejret de seneste dage – regn hjælper svampesygdomme, varme og tørke hjælper de fleste skadedyr (siden “Vejr”)." />
-        <text name="fh_help_origin_04" text="Chance pr. sæson" />
-        <text name="fh_help_origin_05" text="Sådan ændrer markens risiko chancen for en trussel over hele sæsonen med standardindstillingerne:" />
-        <text name="fh_help_origin_07" text="Tabellen gælder for en afgrøde med et gennemsnitligt antal trusler, som vokser gennem hele deres tid. Afgrøder, der angribes af mange almindelige sygdomme eller skadedyr, får dem oftere (op til 1,4 gange), afgrøder med få trusler sjældnere (ned til 0,5 gange):" />
-        <text name="fh_help_origin_09" text="Hvilken trussel der viser sig" />
-        <text name="fh_help_origin_10" text="Når en smitte sker, vælger modden en af de trusler, der kan angribe afgrøden den dag. Chancen for hver står i forhold til dens tryk den dag: hvor almindelig den er gange markens risiko, årstiden og vejret. Eksempel: på hvede i maj i regnvejr viser septoria eller meldug sig oftest, mens sortrust, som er sjælden og kan lide varme, næsten aldrig gør." />
-        <text name="fh_help_origin_11" text="Sprøjtning før smitten" />
-        <text name="fh_help_origin_12" text="Hvis marken i smitteøjeblikket er sprøjtet med det rigtige middel på mindst 90 % af sit areal, mislykkes smitten, og marken får ingen trussel af den slags i denne sæson. Med mindre dækning kan truslen vise sig, men kun på de dele, der ikke blev sprøjtet. Du behøver dog ikke sprøjte på forhånd: sprøjtning efter meddelelsen er også nok, for afgrøden dør først i det alvorlige stadie." />
+        <text name="fh_help_origin_06" text="Chance pr. sæson" />
+        <text name="fh_help_origin_07" text="Sådan ændrer markens risiko chancen for en trussel over hele sæsonen med standardindstillingerne:" />
+        <text name="fh_help_origin_09" text="Tabellen gælder for en afgrøde med et gennemsnitligt antal trusler, som vokser gennem hele deres tid. Afgrøder, der angribes af mange almindelige sygdomme eller skadedyr, får dem oftere (op til 1,4 gange), afgrøder med få trusler sjældnere (ned til 0,5 gange):" />
+        <text name="fh_help_origin_11" text="Hvilken trussel der viser sig" />
+        <text name="fh_help_origin_12" text="Når en smitte sker, vælger modden en af de trusler, der kan angribe afgrøden den dag. Chancen for hver står i forhold til dens tryk den dag: hvor almindelig den er gange markens risiko, årstiden og vejret. Eksempel: på hvede i maj i regnvejr viser septoria eller meldug sig oftest, mens sortrust, som er sjælden og kan lide varme, næsten aldrig gør." />
+        <text name="fh_help_origin_13" text="Sprøjtning før smitten" />
+        <text name="fh_help_origin_14" text="Hvis marken i smitteøjeblikket er sprøjtet med det rigtige middel på mindst 90 % af sit areal, mislykkes smitten, og marken får ingen trussel af den slags i denne sæson. Med mindre dækning kan truslen vise sig, men kun på de dele, der ikke blev sprøjtet. Du behøver dog ikke sprøjte på forhånd: sprøjtning efter meddelelsen er også nok, for afgrøden dør først i det alvorlige stadie." />
         <text name="fh_help_timing" text="Årstider og vækststadier" />
         <text name="fh_help_timing_01" text="Hver sygdom og hvert skadedyr har sin tid: det angriber kun i bestemte måneder og kun i bestemte vækststadier af afgrøden. Inden for den tid har det et højdepunkt, hvor det er farligst. Uden for sin tid viser en trussel sig slet ikke – den kan heller ikke komme fra en nabomark." />
         <text name="fh_help_timing_02" text="Vækststadier" />
@@ -356,7 +360,7 @@ En trussel viser sig ikke på en tilfældig dag. Hver dag beregner modden smitte
 – Svampemiddel beskytter ikke mod skadedyr, og insektmiddel ikke mod sygdomme. Fuld beskyttelse kræver begge. Med indstillingen “Én sprøjtning til alt” er ét af dem nok.
 – Oversete kiler og forager tæller: under 90 % dækning kan en trussel vise sig på usprøjtede striber.
 – Midlerne gøder ikke og dræber ikke ukrudt.
-– Med en kortere sprøjtebeskyttelse (indstilling) slutter hele markens beskyttelse så længe efter den seneste sprøjtning." />
+– Med en kortere sprøjtebeskyttelse (indstilling) slutter hele markens beskyttelse så længe efter den seneste sprøjtning. Så får du en meddelelse." />
         <text name="fh_help_map" text="Kort og markinfo" />
         <text name="fh_help_map_01" text="Markinfoboksen" />
         <text name="fh_help_map_02" text="Mens du er på en mark, viser boksen “Sygdomme og skadedyr” nederst til højre, ved siden af spillets markinfo:
@@ -364,17 +368,18 @@ En trussel viser sig ikke på en tilfældig dag. Hver dag beregner modden smitte
 – Sygdomsrisiko og Skadedyrsrisiko: lav, normal, forhøjet eller høj, og fra forhøjet også hovedårsagen,
 – Sygdomsbeskyttelse og Skadedyrsbeskyttelse: hvor meget af marken der er sprøjtet,
 – et tip om, hvilket middel der bekæmper truslen.
-– Ødelagt afgrøde: hvor meget afgrøde det alvorlige stadie har ødelagt i denne sæson (areal og andel af marken)." />
+– Ødelagt afgrøde: hvor meget afgrøde det alvorlige stadie har ødelagt i denne sæson (areal og andel af marken).
+Hver spiller vælger i indstillingerne (“Størrelse på markboksen”), om boksen er fuld, kort (kun trusler og beskyttelse) eller slået fra." />
         <text name="fh_help_map_03" text="Kort" />
-        <text name="fh_help_map_04" text="Vælg siden “Plantebeskyttelse” under ESC &gt; Kort. Under dens titel skifter en anden vælger med pile mellem fem lag. Et klik på et punkt i signaturforklaringen skjuler det på kortet. Kun marker på din gård med en voksende afgrøde vises. Klik på et jordstykke for at se truslerne og beskyttelsen på dets marker. Marker med en afgrøde, der ikke kan få trusler (f.eks. enge, græs og efterafgrøder eller en afgrøde, der er slået fra i indstillingerne), vises ikke, og på en mark delt mellem flere afgrøder ses kun delen med sæsonens afgrøde." />
+        <text name="fh_help_map_04" text="Vælg siden “Plantebeskyttelse” under ESC &gt; Kort. Under dens titel skifter en anden vælger med pile mellem seks lag. Et klik på et punkt i signaturforklaringen skjuler det på kortet. Kun marker på din gård med en voksende afgrøde vises. Klik på et jordstykke for at se truslerne og beskyttelsen på dets marker. Marker med en afgrøde, der ikke kan få trusler (f.eks. enge, græs og efterafgrøder eller en afgrøde, der er slået fra i indstillingerne), vises ikke, og på en mark delt mellem flere afgrøder ses kun delen med sæsonens afgrøde. Laget “Markoversigt” viser hver mark i én farve og opregner dine marker under signaturforklaringen, de mest presserende først. Et klik på en mark på listen flytter kortet derhen." />
         <text name="fh_help_map_06" text="Farver på trusselstyperne" />
         <text name="fh_help_map_08" text="Minikort" />
-        <text name="fh_help_map_09" text="Venstre Alt + \ skifter minikortets lag: beskyttelse, sygdomme, skadedyr og intet lag. Du kan ændre tasterne under spillet i ESC &gt; Indstillinger &gt; Styring, punktet “Field Health – lag for plantebeskyttelse på minikortet” (hovedmenuen viser ikke mods' taster, fordi mods indlæses med det gemte spil). Når du sidder i en traktor med motoren i gang og en sprøjte med svampemiddel eller insektmiddel, og minikortets lag er slået fra, tænder beskyttelseslaget af sig selv og forsvinder nogle sekunder efter, at du slukker motoren eller stiger ud af traktoren. Trykker du på tasten imens, bliver dit valg stående. Hvert tryk på tasten viser lagets navn på skærmen." />
+        <text name="fh_help_map_09" text="Venstre Alt + \ skifter minikortets lag: beskyttelse, sygdomme, skadedyr og intet lag. Du kan ændre tasterne under spillet i ESC &gt; Indstillinger &gt; Styring, punktet “Field Health – lag for plantebeskyttelse på minikortet” (hovedmenuen viser ikke mods' taster, fordi mods indlæses med det gemte spil). Når du sidder i en traktor med motoren i gang og en sprøjte med svampemiddel eller insektmiddel, og minikortets lag er slået fra, tænder beskyttelseslaget af sig selv og forsvinder nogle sekunder efter, at du slukker motoren eller stiger ud af traktoren. Trykker du på tasten imens, bliver dit valg stående. Hvert tryk på tasten viser lagets navn på skærmen. Hver spiller kan slå denne automatik fra i indstillingerne (“Automatisk lag på minikortet”)." />
         <text name="fh_help_pf" text="Præcisionslandbrug" />
         <text name="fh_help_pf_01" text="Med Præcisionslandbrug fungerer Field Health som en udvidelse af det og bruger dets jordkort. I stedet for gødskning generelt tæller kvælstoffet sammenlignet med målet, og i stedet for kalkning generelt jordens pH." />
         <text name="fh_help_pf_03" text="Den bedste beskyttelse er det samme arbejde, du gør for udbyttet: gødskning til målet, kalkning til optimal pH og efterafgrøder. Konsolkommandoen fhPrecisionFarming skriver i loggen, hvordan modden aflæser data fra Præcisionslandbrug." />
         <text name="fh_help_settings" text="Indstillinger" />
-        <text name="fh_help_settings_01" text="Du finder moddens indstillinger under ESC &gt; Indstillinger på en egen fane, “Field Health”, delt op i afsnit. De gemmes med det gemte spil. Alle spillere kan se dem, men i multiplayer kan kun administratoren ændre dem (på en dedikeret server skal du først logge ind som administrator). Hold markøren over en mulighed for at se dens beskrivelse. Afsnittet “Afgrøder” slår trusler fra for udvalgte afgrøder på kortet. Afsnittet “Tips” er særskilt for hver spiller og gemmes ikke i det gemte spil: det slår de korte tips nederst på skærmen til eller fra, indstiller, hvor ofte de kommer, og lader dig starte dem forfra. Der vælger du også, hvordan meddelelser om trusler vises: i panelet nederst på skærmen, som en lille meddelelse fra spillet eller slået fra. Tips og meddelelser i panelet lukker du med venstre museknap." />
+        <text name="fh_help_settings_01" text="Du finder moddens indstillinger under ESC &gt; Indstillinger på en egen fane, “Field Health”, delt op i afsnit. De gemmes med det gemte spil. Alle spillere kan se dem, men i multiplayer kan kun administratoren ændre dem (på en dedikeret server skal du først logge ind som administrator). Hold markøren over en mulighed for at se dens beskrivelse. “Sværhedsgrad” øverst på fanen indstiller otte muligheder på én gang (tabellen nedenfor), og “Brugerdefineret” betyder, at en af dem har en anden værdi. Afsnittet “Afgrøder” slår trusler fra for udvalgte afgrøder på kortet. Afsnittet “Spillerens indstillinger” er særskilt for hver spiller og gemmes ikke i det gemte spil: det slår de korte tips nederst på skærmen til eller fra, indstiller, hvor ofte de kommer, lader dig starte dem forfra og indstiller også markboksens størrelse og det automatiske lag på minikortet. Der vælger du også, hvordan meddelelser om trusler vises: i panelet nederst på skærmen, som en lille meddelelse fra spillet eller slået fra. Tips og meddelelser i panelet lukker du med venstre museknap." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="En plan for sunde marker" />
         <text name="fh_help_tips_02" text="1. Gød efter behov, kalk, og så ikke den samme afgrøde to år i træk. Så en efterafgrøde mellem hovedafgrøderne.
@@ -406,7 +411,7 @@ Hver spillers tip-historik ligger i spillerens spilprofil (modSettings/FS25_Fiel
         <!-- Crops section and tips (1.5) -->
         <text name="fh_settings_section_crops" text="Afgrøder" />
         <text name="fh_setting_crop_desc" text="Fra: denne afgrøde får aldrig trusler. Trusler, den allerede har, forsvinder næste dag, og dens marker vises ikke på beskyttelseskortet." />
-        <text name="fh_settings_section_tips" text="Tips" />
+        <text name="fh_settings_section_tips" text="Spillerens indstillinger" />
         <text name="fh_setting_tips" text="Tips på skærmen" />
         <text name="fh_setting_tips_desc" text="Korte tips til begyndere nederst på skærmen. Indstillingen gælder kun dig og alle gemte spil." />
         <text name="fh_setting_tipsFrequency" text="Hyppighed af tips" />
@@ -504,6 +509,32 @@ Hver spillers tip-historik ligger i spillerens spilprofil (modSettings/FS25_Fiel
         <text name="fh_set_alertPanel" text="Panel" />
         <text name="fh_set_alertSmall" text="Lille meddelelse" />
         <text name="fh_hud_damage" text="Ødelagt afgrøde" />
+        <!-- 1.7 -->
+        <text name="fh_setting_difficulty" text="Sværhedsgrad" />
+        <text name="fh_setting_difficulty_desc" text="Indstiller flere af mulighederne nedenfor på én gang: den rolige start, chancen for sygdomme og skadedyr, truslernes udvikling og udbredelse, spredning til nabomarker, skade på afgrøden og dækning for fuld beskyttelse. Alle andre indstillinger bliver, som de er. Bagefter kan du ændre hver af dem for sig, og så står der Brugerdefineret her." />
+        <text name="fh_set_diffEasy" text="Let" />
+        <text name="fh_set_diffNormal" text="Normal" />
+        <text name="fh_set_diffHard" text="Svær" />
+        <text name="fh_set_diffCustom" text="Brugerdefineret" />
+        <text name="fh_setting_ownFields" text="Marker anlagt af spillere" />
+        <text name="fh_setting_ownFields_desc" text="Om marker, som spillere har anlagt fra bunden uden for kortets marker, kan få sygdomme og skadedyr. Sådan en mark får nummeret på det jordstykke, den ligger på (med et bogstav, hvis der er flere marker), og dens sæson tælles fra den dag, modden finder den. Når det er slået fra, forbliver afgrøder uden for kortets marker sunde." />
+        <text name="fh_setting_hudStyle" text="Størrelse på markboksen" />
+        <text name="fh_setting_hudStyle_desc" text="Hvor meget boksen Sygdomme og skadedyr viser dig, når du er på en mark. Fuld: alt. Kort: kun truslerne, beskyttelsen og det middel, der skal sprøjtes med, uden risikoen og den ødelagte afgrøde. Fra: spillets bokse ser ud som uden modden. Det gælder kun dig og gemmes ikke i spillet." />
+        <text name="fh_set_hudFull" text="Fuld" />
+        <text name="fh_set_hudShort" text="Kort" />
+        <text name="fh_setting_autoLayer" text="Automatisk lag på minikortet" />
+        <text name="fh_setting_autoLayer_desc" text="Om beskyttelseslaget selv dukker op på minikortet, når du sidder i en startet traktor med en marksprøjte med svampemiddel eller insektmiddel, og forsvinder igen efter arbejdet. Når det er slået fra, skifter du kun minikortets lag med tasten. Det gælder kun dig og gemmes ikke i spillet." />
+        <text name="fh_alert_title_expired" text="Beskyttelsen er udløbet" />
+        <text name="fh_alert_expiredDisease" text="Mark %s (%s): beskyttelsen mod sygdomme er udløbet. Sprøjt igen med: %s." />
+        <text name="fh_alert_expiredPest" text="Mark %s (%s): beskyttelsen mod skadedyr er udløbet. Sprøjt igen med: %s." />
+        <text name="fh_map_layerFields" text="Markoversigt" />
+        <text name="fh_map_fieldThreat" text="Trussel" />
+        <text name="fh_map_fieldUnprotected" text="Ikke fuldt beskyttet" />
+        <text name="fh_map_fieldFine" text="Alt i orden" />
+        <text name="fh_tip_overview_title" text="Alle marker på én liste" />
+        <text name="fh_tip_overview" text="Med mange marker er det let at miste overblikket, og derfor har kortsiden %s et lag, der hedder %s. Der har hver mark én farve: rød ved en trussel, gul uden fuld beskyttelse og grøn, når den ikke har brug for noget lige nu. Under signaturforklaringen står dine marker med deres trusler, de mest presserende først. Klik på en mark på listen, og kortet flytter sig derhen." />
+        <text name="fh_tip_ownField_title" text="Din egen mark" />
+        <text name="fh_tip_ownField" text="Field Health har fundet en mark, der er anlagt fra bunden, og givet den nummer %s efter det jordstykke, den ligger på. Fra nu af fungerer den som alle andre marker: den kan få sygdomme og skadedyr, har sin egen beskyttelse, og du ser den på kortet og i meddelelser. Dens sæson begynder i dag, så intet fra fortiden tæller imod den. Sådanne marker kan slås fra i moddens indstillinger." />
 
 
 

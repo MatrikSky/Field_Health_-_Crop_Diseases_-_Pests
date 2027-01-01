@@ -236,7 +236,7 @@
         <text name="fh_setting_farmLimit" text="Threat limit per farm" />
         <text name="fh_setting_farmLimit_desc" text="Maximum number of new threats on all fields of your farm per game year. Unlimited – every field has its own chance. Set for example 1 or 2 if you have many fields and want diseases and pests to be rare." />
         <text name="fh_setting_notifications" text="Threat notifications" />
-        <text name="fh_setting_notifications_desc" text="Shows a message when a disease or pests appear on your field and when a threat becomes severe and starts destroying the crop. The message names the field, the crop, the threat and the product to spray." />
+        <text name="fh_setting_notifications_desc" text="Shows a message when a disease or pests appear on your field, when a threat becomes severe and starts destroying the crop, and when the protection of a field ends. The message names the field, the crop, the threat and the product to spray." />
         <text name="fh_set_on" text="On" />
         <text name="fh_set_off" text="Off" />
         <text name="fh_set_none" text="None" />
@@ -299,26 +299,30 @@ The mod is realistic but forgiving for casual play: a threat never covers the wh
         <text name="fh_help_intro_06" text="Default values. The admin can change each of them in the settings (last column)." />
         <text name="fh_help_intro_08" text="Where to check your fields" />
         <text name="fh_help_intro_09" text="– The “Diseases and pests” box at the bottom right (while you are on a field): threats with their severity, the risk and its main cause, the field's protection, destroyed crop.
-– Map (ESC &gt; Map &gt; Crop protection): five layers – protection, diseases, pests, disease types and pest types.
+– Map (ESC &gt; Map &gt; Crop protection): six layers – protection, diseases, pests, disease types, pest types and an overview of your fields.
 – Minimap: switch the layer with Left Alt + \.
-– Notifications: about a new threat, about the severe stage and about a threat that came from a neighbouring field. They appear in the panel at the bottom of the screen and stay until you close them with the left mouse button.
+– Notifications: about a new threat, about the severe stage, about a threat that came from a neighbouring field and about the end of the protection when spraying does not last until the harvest. They appear in the panel at the bottom of the screen and stay until you close them with the left mouse button.
 A sick crop looks normal in the game, so you see threats only in these places, not on the plants. Short tips at the bottom of the screen guide you through it step by step (you can turn them off in the settings)." />
         <text name="fh_help_origin" text="Where threats come from" />
         <text name="fh_help_origin_01" text="Every player field with a growing crop can get at most one disease and one kind of pest per season. NPC fields, poplar and catch crops never get threats; meadows, grass, clover and alfalfa only when enabled in the settings. Bananas and coffee from the Beans &amp; Alpacas DLC have diseases of their own in the DLC, so the mod leaves them alone.
 A threat does not appear on a random day. Every day the mod works out the infection pressure on the field and adds it to the sum of the days before. At the start of the season the field gets a random resistance threshold – when the sum of the pressure passes it, the field gets infected. That is why a threat appears early in one season, late in another and not at all in a third. The admin can also switch off threats for chosen crops in the “Crops” section of the settings." />
-        <text name="fh_help_origin_02" text="What drives the pressure" />
-        <text name="fh_help_origin_03" text="1. The base chance from the settings – by default 15% for a disease and 10% for pests over a season.
+        <text name="fh_help_origin_02" text="Which fields count" />
+        <text name="fh_help_origin_03" text="– Fields of the map. A part added next to a field in the game, on the same farmland, belongs to that field while a crop grows on it.
+– Fields made from scratch, away from the fields of the map: field ground on your farmland, at least 0.05 ha. The mod finds them by itself after a while and gives them the number of the farmland (“45”, or “45b” when there are several fields on it). The season of such a field counts from the day the mod found it. The admin can switch them off with the setting “Fields made by players”.
+– Vineyards and olive groves, narrow strips (up to about 8 m) and places without field ground do not count, e.g. a farmyard built on a part of a field. There are no threats and no info box there, and spraying the rest is enough to protect the field." />
+        <text name="fh_help_origin_04" text="What drives the pressure" />
+        <text name="fh_help_origin_05" text="1. The base chance from the settings – by default 15% for a disease and 10% for pests over a season.
 2. The field's risk, i.e. how you farm it: fertilizing, soil work, crop rotation and weeds (page “How you farm”).
 3. How common the threat is – common diseases and pests appear much more often than rare ones (pages “Diseases” and “Pests”).
 4. The time of year and the growth stage – outside its time a threat does not attack at all (page “Seasons and growth stages”).
 5. The weather of the last days – rain helps fungal diseases, warmth and drought help most pests (page “Weather”)." />
-        <text name="fh_help_origin_04" text="Chance per season" />
-        <text name="fh_help_origin_05" text="This is how the field's risk changes the chance of a threat over the whole season with the default settings:" />
-        <text name="fh_help_origin_07" text="The table applies to a crop with an average set of threats that grows through all of their time. Crops attacked by many common diseases or pests get them more often (up to 1.4 times), crops with few threats less often (down to 0.5 times):" />
-        <text name="fh_help_origin_09" text="Which threat appears" />
-        <text name="fh_help_origin_10" text="When an infection happens, the mod picks one of the threats that can attack the crop on that day. The chance of each is in proportion to its pressure of the day: how common it is times the field's risk, the time of year and the weather. Example: on wheat in May in rainy weather septoria or mildew appear most often, while stem rust, which is rare and likes heat, almost never does." />
-        <text name="fh_help_origin_11" text="Spraying before the infection" />
-        <text name="fh_help_origin_12" text="If at the moment of the infection the field is sprayed with the right product on at least 90% of its area, the infection fails and the field gets no threat of that kind this season. With less coverage the threat can appear, but only on the parts that were not sprayed. You don't have to spray in advance, though: spraying after the notification is enough too, because the crop only dies in the severe stage." />
+        <text name="fh_help_origin_06" text="Chance per season" />
+        <text name="fh_help_origin_07" text="This is how the field's risk changes the chance of a threat over the whole season with the default settings:" />
+        <text name="fh_help_origin_09" text="The table applies to a crop with an average set of threats that grows through all of their time. Crops attacked by many common diseases or pests get them more often (up to 1.4 times), crops with few threats less often (down to 0.5 times):" />
+        <text name="fh_help_origin_11" text="Which threat appears" />
+        <text name="fh_help_origin_12" text="When an infection happens, the mod picks one of the threats that can attack the crop on that day. The chance of each is in proportion to its pressure of the day: how common it is times the field's risk, the time of year and the weather. Example: on wheat in May in rainy weather septoria or mildew appear most often, while stem rust, which is rare and likes heat, almost never does." />
+        <text name="fh_help_origin_13" text="Spraying before the infection" />
+        <text name="fh_help_origin_14" text="If at the moment of the infection the field is sprayed with the right product on at least 90% of its area, the infection fails and the field gets no threat of that kind this season. With less coverage the threat can appear, but only on the parts that were not sprayed. You don't have to spray in advance, though: spraying after the notification is enough too, because the crop only dies in the severe stage." />
         <text name="fh_help_timing" text="Seasons and growth stages" />
         <text name="fh_help_timing_01" text="Every disease and every pest has its time: it attacks only in certain months and only in certain growth stages of the crop. Within that time it has a peak, when it is most dangerous. Outside its time a threat does not appear at all – it cannot come from a neighbouring field either." />
         <text name="fh_help_timing_02" text="Growth stages" />
@@ -356,7 +360,7 @@ A threat does not appear on a random day. Every day the mod works out the infect
 – Fungicide does not protect against pests and insecticide not against diseases. Full protection needs both. With the setting “One spray for both” one of them is enough.
 – Missed wedges and headlands count: below 90% coverage a threat can appear on unsprayed strips.
 – The products do not fertilize and do not kill weeds.
-– With a shorter spray protection (setting) the protection of the whole field ends that long after the last spraying." />
+– With a shorter spray protection (setting) the protection of the whole field ends that long after the last spraying. You get a notification then." />
         <text name="fh_help_map" text="Map and field info" />
         <text name="fh_help_map_01" text="Field info box" />
         <text name="fh_help_map_02" text="While you are on a field, the “Diseases and pests” box at the bottom right, next to the game's field info, shows:
@@ -364,17 +368,18 @@ A threat does not appear on a random day. Every day the mod works out the infect
 – Disease risk and Pest risk: low, normal, elevated or high, and from elevated on also the main cause,
 – Disease protection and Pest protection: how much of the field is sprayed,
 – a hint which product fights the threat.
-– Destroyed crop: how much crop the severe stage destroyed this season (area and share of the field)." />
+– Destroyed crop: how much crop the severe stage destroyed this season (area and share of the field).
+Each player chooses in the settings (“Size of the field box”) whether the box is full, short (only threats and protection) or off." />
         <text name="fh_help_map_03" text="Map" />
-        <text name="fh_help_map_04" text="In ESC &gt; Map choose the page “Crop protection”. Below its title a second selector with arrows switches between five layers. Clicking a legend entry hides it on the map. Only fields of your farm with a growing crop are shown. Click a farmland to see the threats and the protection of its fields. Fields with a crop that cannot get threats (e.g. meadows, grass and catch crops, or a crop switched off in the settings) are not shown, and on a field split into several crops only the part with the season's crop is shown." />
+        <text name="fh_help_map_04" text="In ESC &gt; Map choose the page “Crop protection”. Below its title a second selector with arrows switches between six layers. Clicking a legend entry hides it on the map. Only fields of your farm with a growing crop are shown. Click a farmland to see the threats and the protection of its fields. Fields with a crop that cannot get threats (e.g. meadows, grass and catch crops, or a crop switched off in the settings) are not shown, and on a field split into several crops only the part with the season's crop is shown. The layer “Field overview” shows every field in one colour and lists your fields below the legend, the most urgent ones first. A click on a field in that list moves the map to it." />
         <text name="fh_help_map_06" text="Colours of the threat types" />
         <text name="fh_help_map_08" text="Minimap" />
-        <text name="fh_help_map_09" text="Left Alt + \ switches the minimap layer: protection, diseases, pests and no layer. You can change the keys during the game in ESC &gt; Settings &gt; Controls, entry “Field Health – crop protection layer on the minimap” (the main menu does not list mod keys, because mods are loaded with the savegame). When you sit in a running tractor with a sprayer of fungicide or insecticide while the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you stop the motor or leave the tractor. If you press the key in the meantime, your choice stays. Each press of the key shows the name of the layer on the screen." />
+        <text name="fh_help_map_09" text="Left Alt + \ switches the minimap layer: protection, diseases, pests and no layer. You can change the keys during the game in ESC &gt; Settings &gt; Controls, entry “Field Health – crop protection layer on the minimap” (the main menu does not list mod keys, because mods are loaded with the savegame). When you sit in a running tractor with a sprayer of fungicide or insecticide while the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you stop the motor or leave the tractor. If you press the key in the meantime, your choice stays. Each press of the key shows the name of the layer on the screen. Each player can turn this automatic switching off in the settings (“Automatic minimap layer”)." />
         <text name="fh_help_pf" text="Precision Farming" />
         <text name="fh_help_pf_01" text="With Precision Farming, Field Health works as its extension and uses its soil maps. Instead of fertilizing in general the nitrogen compared with the target counts, and instead of liming in general the soil pH." />
         <text name="fh_help_pf_03" text="The best protection is the same work you do for the yield: fertilizing to the target, liming to the optimal pH and catch crops. The console command fhPrecisionFarming writes to the log how the mod reads Precision Farming data." />
         <text name="fh_help_settings" text="Settings" />
-        <text name="fh_help_settings_01" text="You find the mod settings in ESC &gt; Settings, in a tab of their own called “Field Health”, divided into sections. They are saved with the savegame. Every player can see them, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Move over an option to see its description. The “Crops” section switches off threats for chosen crops of the map. The “Tips” section is separate for every player and is not stored in the savegame: it turns the short tips at the bottom of the screen on or off, sets how often they come and lets you start them over. There you also choose how alerts about threats are shown: in the panel at the bottom of the screen, as a small game notification, or off. You close tips and alerts in the panel with the left mouse button." />
+        <text name="fh_help_settings_01" text="You find the mod settings in ESC &gt; Settings, in a tab of their own called “Field Health”, divided into sections. They are saved with the savegame. Every player can see them, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Move over an option to see its description. “Difficulty level” at the top of the tab sets eight options at once (table below), and “Custom” means that one of them has another value. The “Crops” section switches off threats for chosen crops of the map. The “Player settings” section is separate for every player and is not stored in the savegame: it turns the short tips at the bottom of the screen on or off, sets how often they come and lets you start them over, and it also sets the size of the field box and the automatic minimap layer. There you also choose how alerts about threats are shown: in the panel at the bottom of the screen, as a small game notification, or off. You close tips and alerts in the panel with the left mouse button." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="A plan for healthy fields" />
         <text name="fh_help_tips_02" text="1. Fertilize as needed, lime and do not sow the same crop two years in a row. Sow a catch crop between main crops.
@@ -406,7 +411,7 @@ Each player's tip history is kept in their game profile (modSettings/FS25_FieldH
         <!-- Crops section and tips (1.5) -->
         <text name="fh_settings_section_crops" text="Crops" />
         <text name="fh_setting_crop_desc" text="Off: this crop never gets threats. Threats already on it disappear the next day and its fields are not shown on the protection map." />
-        <text name="fh_settings_section_tips" text="Tips" />
+        <text name="fh_settings_section_tips" text="Player settings" />
         <text name="fh_setting_tips" text="Tips on screen" />
         <text name="fh_setting_tips_desc" text="Short tips for beginners at the bottom of the screen. This setting is yours only and applies to every savegame." />
         <text name="fh_setting_tipsFrequency" text="Tip frequency" />
@@ -504,6 +509,32 @@ Each player's tip history is kept in their game profile (modSettings/FS25_FieldH
         <text name="fh_set_alertPanel" text="Panel" />
         <text name="fh_set_alertSmall" text="Small notification" />
         <text name="fh_hud_damage" text="Destroyed crop" />
+        <!-- 1.7 -->
+        <text name="fh_setting_difficulty" text="Difficulty level" />
+        <text name="fh_setting_difficulty_desc" text="Sets several of the options below at once: the calm start, the chance of diseases and pests, how fast threats progress and how far they spread, the spread to neighbouring fields, the crop damage and the coverage for full protection. All other settings stay as they are. You can still change each of these options on its own, and this setting then shows Custom." />
+        <text name="fh_set_diffEasy" text="Easy" />
+        <text name="fh_set_diffNormal" text="Normal" />
+        <text name="fh_set_diffHard" text="Hard" />
+        <text name="fh_set_diffCustom" text="Custom" />
+        <text name="fh_setting_ownFields" text="Fields made by players" />
+        <text name="fh_setting_ownFields_desc" text="Whether fields that players made from scratch, away from the fields of the map, can get diseases and pests. Such a field gets the number of the farmland it lies on (with a letter when there are more fields on it), and its season counts from the day the mod finds it. When switched off, crops outside the fields of the map stay healthy." />
+        <text name="fh_setting_hudStyle" text="Size of the field box" />
+        <text name="fh_setting_hudStyle_desc" text="How much the Diseases and pests box shows you while you are on a field. Full: everything. Short: only the threats, the protection and the product to spray, without the risk and the destroyed crop. Off: the boxes of the game look as without the mod. It applies to you only and is not stored in the savegame." />
+        <text name="fh_set_hudFull" text="Full" />
+        <text name="fh_set_hudShort" text="Short" />
+        <text name="fh_setting_autoLayer" text="Automatic minimap layer" />
+        <text name="fh_setting_autoLayer_desc" text="Whether the protection layer appears on the minimap by itself while you sit in a running tractor with a sprayer of fungicide or insecticide, and disappears after the work. When switched off, you change the minimap layers only with the key. It applies to you only and is not stored in the savegame." />
+        <text name="fh_alert_title_expired" text="Protection ended" />
+        <text name="fh_alert_expiredDisease" text="Field %s (%s): the protection against diseases has ended. Spray again: %s." />
+        <text name="fh_alert_expiredPest" text="Field %s (%s): the protection against pests has ended. Spray again: %s." />
+        <text name="fh_map_layerFields" text="Field overview" />
+        <text name="fh_map_fieldThreat" text="Threat" />
+        <text name="fh_map_fieldUnprotected" text="Not fully protected" />
+        <text name="fh_map_fieldFine" text="All fine" />
+        <text name="fh_tip_overview_title" text="All your fields in one list" />
+        <text name="fh_tip_overview" text="With many fields it is easy to lose track, so the %s map page has a layer called %s. There every field has one colour: red for a threat, yellow for a field without full protection and green for one that needs nothing right now. Below the legend you find your fields with their threats, the most urgent ones first. Click a field on the list and the map moves to it." />
+        <text name="fh_tip_ownField_title" text="A field of your own" />
+        <text name="fh_tip_ownField" text="Field Health found a field that was made from scratch and gave it the number %s, after the farmland it lies on. From now on it works like every other field: it can get diseases and pests, it has its own protection, and you see it on the map and in notifications. Its season starts today, so nothing from the past counts against it. Such fields can be switched off in the settings of the mod." />
 
 
 

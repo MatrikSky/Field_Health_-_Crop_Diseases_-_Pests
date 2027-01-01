@@ -38,11 +38,7 @@ FHRisk.STAGE_LIMITS = {{"seedling", 0.2}, {"leaves", 0.45}, {"stem", 0.7}}
 
 -- Maps a growth state to a growth stage of FHThreats.STAGES. Withered, cut
 -- or prepared crops are not active, so they cannot get threats.
-local function classifyStage(desc, growthState)
-    if desc == nil or growthState == nil or growthState < 0 then
-        return nil, false
-    end
-
+local function findStage(desc, growthState)
     if desc.getIsWithered ~= nil and desc:getIsWithered(growthState) then
         return nil, false
     end
@@ -78,6 +74,27 @@ local function classifyStage(desc, growthState)
     return nil, false
 end
 
+-- {stage, is active crop} per growth state of each crop: whole fields are
+-- looked at cell by cell, and the answer of a crop never changes.
+local stageCache = setmetatable({}, {__mode = "k"})
+
+local function classifyStage(desc, growthState)
+    if desc == nil or growthState == nil or growthState < 0 then
+        return nil, false
+    end
+    local states = stageCache[desc]
+    if states == nil then
+        states = {}
+        stageCache[desc] = states
+    end
+    local known = states[growthState]
+    if known == nil then
+        known = {findStage(desc, growthState)}
+        states[growthState] = known
+    end
+    return known[1], known[2]
+end
+
 -- A field can be split into parts with different crops; the game still sees
 -- one field. The mod follows one crop per field: the crop of the season stays
 -- while it grows anywhere on the grid, otherwise the crop of most points wins.
@@ -90,20 +107,22 @@ local function getFruitDesc(fruitIndex)
     return g_fruitTypeManager:getFruitTypeByIndex(fruitIndex)
 end
 
+local function readCrop(x, z)
+    if FSDensityMapUtil ~= nil and FSDensityMapUtil.getFruitTypeIndexAtWorldPos ~= nil then
+        return FSDensityMapUtil.getFruitTypeIndexAtWorldPos(x, z)
+    end
+    if FieldState ~= nil and FieldState.new ~= nil then
+        local state = FieldState.new()
+        state:update(x, z)
+        return state.fruitTypeIndex, state.growthState
+    end
+    return nil
+end
+
 -- Fruit index and growth state at a world point, nil when it cannot be read.
 -- The density map lookup is cheap; FieldState is the fallback.
 function FHRisk.readCropAt(x, z)
-    local ok, fruitIndex, growthState = pcall(function()
-        if FSDensityMapUtil ~= nil and FSDensityMapUtil.getFruitTypeIndexAtWorldPos ~= nil then
-            return FSDensityMapUtil.getFruitTypeIndexAtWorldPos(x, z)
-        end
-        if FieldState ~= nil and FieldState.new ~= nil then
-            local state = FieldState.new()
-            state:update(x, z)
-            return state.fruitTypeIndex, state.growthState
-        end
-        return nil
-    end)
+    local ok, fruitIndex, growthState = pcall(readCrop, x, z)
     if not ok then
         return nil
     end
@@ -150,19 +169,25 @@ function FHRisk.surveyCrops(field)
     return crops, points, cropPoints
 end
 
+-- Points of the grid with the crop and all points in the field.
+function FHRisk.countCropPoints(field, fruitName)
+    local crops, points = FHRisk.surveyCrops(field)
+    for _, crop in pairs(crops) do
+        if crop.desc ~= nil and crop.desc.name == fruitName then
+            return crop.count, points
+        end
+    end
+    return 0, points
+end
+
 -- True when the crop does not grow on the whole grid of the field (other
 -- crops or bare parts). nil when the grid cannot be read.
 function FHRisk.isMixedField(field, fruitName)
-    local crops, points = FHRisk.surveyCrops(field)
+    local count, points = FHRisk.countCropPoints(field, fruitName)
     if points == 0 then
         return nil
     end
-    for _, crop in pairs(crops) do
-        if crop.desc ~= nil and crop.desc.name == fruitName then
-            return crop.count < points
-        end
-    end
-    return true
+    return count < points
 end
 
 local function mostCommon(counts)
@@ -540,13 +565,14 @@ end
 -- Evaluates one threat category ("disease" or "pest") for a field. The
 -- multiplier is the one of the most likely threat; "threats" are all threats
 -- of the category that attack the crop, each with its risk multiplier.
-function FHRisk.evaluateCategory(snapshot, entry, category)
+-- work: the field work, when it is known already (FHRisk.getFieldWork).
+function FHRisk.evaluateCategory(snapshot, entry, category, work)
     local result = {multiplier = 1, mainCause = nil, threats = {}, hasThreats = false}
     if snapshot == nil or not snapshot.isActiveCrop then
         return result
     end
 
-    local work = FHRisk.getFieldWork(snapshot, entry)
+    work = work or FHRisk.getFieldWork(snapshot, entry)
     local bestMultiplier = nil
     for _, threat in ipairs(FHThreats.forCrop(snapshot.fruitName, category)) do
         local multiplier, causes = FHRisk.getThreatMultiplier(threat, snapshot, entry, work)

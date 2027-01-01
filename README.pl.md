@@ -53,11 +53,12 @@ Twoje pola wreszcie żyją! Field Health dodaje do Farming Simulator 25 choroby 
 - 🦠 **44 prawdziwych zagrożeń:** 24 chorób i 20 szkodników, z którymi mierzą się rolnicy w całej Europie,[^poland] każde z własnymi uprawami, miesiącami i fazami wzrostu.
 - 🌦️ **Ryzyko zależy od Ciebie:** płodozmian, orka, wapnowanie, mulczowanie, nawożenie, walka z chwastami i pogoda z ostatnich dni zmieniają presję zakażenia.
 - 🧩 **Naturalne ogniska:** nieregularne łaty, które rosną, wysyłają z wiatrem małe nowe ogniska i mogą przeskoczyć na stykające się pole.
+- 🚜 **Liczą się wszystkie Twoje pola:** pola mapy, pola powiększone w grze i pola założone od zera.
 - 💧 **Jeden oprysk leczy:** fungicyd albo insektycyd usuwa zagrożenie i chroni pole do zbioru. Pomocnik AI pryska tylko tam, gdzie trzeba, a uprawa gotowa do zbioru jest chroniona bez oprysku.
 - 🧴 **Prawdziwe środki:** butelki 1 l oraz bańki 5 l i 20 l z realistycznymi etykietami dwóch marek, Opryskex i MST.
-- 🗺️ **Przejrzysty podgląd:** strona mapy z pięcioma warstwami, warstwa na minimapie, która sama włącza się przy gotowym opryskiwaczu, własna sekcja w informacjach o polu i powiadomienia.
+- 🗺️ **Przejrzysty podgląd:** strona mapy z sześcioma warstwami, w tym przegląd z listą Twoich pól, którą można klikać, warstwa na minimapie, która sama włącza się przy gotowym opryskiwaczu, własna sekcja w informacjach o polu i powiadomienia.
 - 💡 **Podpowiedzi:** krótkie podpowiedzi na dole ekranu tłumaczą to, co w modzie nowe, opisują każdą chorobę i każdego szkodnika, gdy pierwszy raz pojawi się na Twoich polach, i pomagają w odpowiedniej chwili (gotowy opryskiwacz, oprysk, stadium silne). Podpowiedź zostaje na ekranie, dopóki nie zamkniesz jej lewym przyciskiem myszy. Każdy gracz może je wyłączyć albo zacząć od nowa.
-- ⚙️ **34 ustawienia:** wyłączenie całego moda, chorób albo szkodników, spokojny start, szanse, tempo, rozrost, szkody, ochrona, dawki i ceny, wszystko w zakładce Field Health w menu gry. Admin może też wyłączyć zagrożenia wybranych upraw mapy.
+- ⚙️ **35 ustawień i trzy poziomy trudności:** wyłączenie całego moda, chorób albo szkodników, spokojny start, szanse, tempo, rozrost, szkody, ochrona, dawki i ceny, wszystko w zakładce Field Health w menu gry. Admin może też wyłączyć zagrożenia wybranych upraw mapy.
 - 🌍 **20 języków:** język gry wybiera się automatycznie.
 - 🔌 **Dogaduje się z innymi:** Precision Farming, cebula z DLC Highlands Fishing, DLC Beans & Alpacas, mapy z modów, gra wieloosobowa i bezpieczne zapisy.
 
@@ -128,6 +129,14 @@ To wartości domyślne. Admin może zmienić każdą z nich w ustawieniach (osta
 ### Skąd biorą się zagrożenia
 
 Każde pole gracza z rosnącą uprawą może dostać **w sezonie najwyżej jedną chorobę i jeden rodzaj szkodników**. Pola NPC, topola i poplony nigdy nie chorują, podobnie jak banany i kawa z DLC Beans & Alpacas, które mają tam własne choroby. Łąki, trawa, koniczyna i lucerna chorują tylko, jeśli włączysz to w ustawieniach.
+
+### Które pola się liczą
+
+- **Pola mapy.** Kawałek dorobiony w grze przy polu, na tej samej działce, należy do tego pola, gdy rośnie na nim uprawa.
+- **Pola założone od zera**, z dala od pól mapy: ziemia uprawna na Twojej działce, co najmniej 0,05 ha. Mod sam je po chwili znajduje i nadaje im numer działki („45”, a przy kilku polach na działce „45b”). Sezon takiego pola liczy się od dnia, w którym mod je znalazł. Admin wyłączy je ustawieniem *Pola założone przez graczy*.
+- Winnice i gaje oliwne, wąskie pasy (do około 8 m) i miejsca bez ziemi uprawnej, na przykład podwórze zbudowane na części pola, się nie liczą. Nie ma tam zagrożeń ani panelu informacji, a do pełnej ochrony pola wystarczy opryskać resztę.
+
+### Co napędza presję
 
 Zagrożenie nie pojawia się w przypadkowym dniu. Każdego dnia mod liczy presję zakażenia na polu i dodaje ją do sumy z poprzednich dni. Na początku sezonu każde pole dostaje losowy próg odporności, a gdy suma go przekroczy, pole zostaje zakażone. Dlatego w jednym sezonie zagrożenie może się pojawić wcześnie, w innym późno, a w jeszcze innym wcale.
 
@@ -461,7 +470,7 @@ Nowe zagrożenie to jedna albo dwie nieregularne łaty z poszarpanym brzegiem i 
 | Rozrost | brzeg plamy rozrasta się nierówno, a czasem obok: zwykle z wiatrem: pojawia się nowa, mała plama | nowe plamy powstają od 4 do 12 m dalej i mają promień od 2 do 5 m. Zagrożenie zajmuje łącznie najwyżej 1,5% pola w stadium słabym, 3% w średnim i 5% w silnym. Ustawienie „Zasięg zagrożeń” mnoży te wartości przez 0,5, 1 lub 2. |
 | Niszczenie uprawy | tylko w stadium silnym i tylko wewnątrz porażonego miejsca; zniszczona uprawa nie daje plonu | 3 małe łaty dziennie, każda o promieniu od 1 do 2 m. Ustawienie „Niszczenie uprawy” pozwala je wyłączyć albo zmienić na 1 lub 6 łat dziennie. |
 | Przejście na sąsiednie pole | od stadium średniego na stykające się pole gracza, jeśli rośnie na nim atakowana uprawa we właściwej porze i fazie, a pole nie jest w pełni chronione | do 8 m od brzegu pola. W stadium silnym codziennie 4% szansy dla szkodników i 2% dla chorób, w średnim połowa tego. Ustawienie „Przenoszenie na sąsiednie pola” mnoży szansę przez 0,5, 1 lub 2. |
-| Powiadomienia | o nowym zagrożeniu, o stadium silnym i o zagrożeniu, które przeszło z sąsiedniego pola | trafiają do graczy farmy, do której należy pole; można je wyłączyć w ustawieniach |
+| Powiadomienia | o nowym zagrożeniu, o stadium silnym, o zagrożeniu, które przeszło z sąsiedniego pola, i o końcu ochrony przed zbiorem | trafiają do graczy farmy, do której należy pole; można je wyłączyć w ustawieniach |
 
 Zniszczona uprawa nie odrasta i nic nie daje przy zbiorze, ale niszczy ją dopiero stadium silne, w małych łatach. Do tego czasu chora uprawa wygląda zwyczajnie. Nie musisz więc pryskać na zapas: wystarczy oprysk po powiadomieniu, bo przy domyślnym tempie stadium silne przychodzi po mniej więcej miesiącu gry albo później. Oprysk w każdym stadium całkiem usuwa zagrożenie z opryskanych miejsc.
 
@@ -503,7 +512,7 @@ Kupisz je w sklepie w butelkach 1 l oraz w bańkach 5 l i 20 l. Postaw pojemnik 
 > - Fungicyd nie chroni przed szkodnikami, a insektycyd przed chorobami. **Do pełnej ochrony potrzebne są oba**, chyba że włączysz ustawienie *Jeden oprysk na wszystko*.
 > - Pominięte kliny i uwrocia też się liczą. Przy pokryciu poniżej 90% zagrożenie może się pojawić na nieopryskanych pasach.
 > - Środki nie nawożą i nie zwalczają chwastów.
-> - Przy krótszym czasie działania oprysku w ustawieniach ochrona całego pola wygasa po tym czasie od ostatniego oprysku.
+> - Przy krótszym czasie działania oprysku w ustawieniach ochrona całego pola wygasa po tym czasie od ostatniego oprysku, a Ty dostajesz powiadomienie.
 
 <p align="right"><a href="#-spis-treści">⬆️ Wróć do spisu treści</a></p>
 
@@ -519,9 +528,13 @@ Gdy jesteś na polu, mod pokazuje w prawym dolnym rogu własną sekcję **Chorob
 - **Zniszczona uprawa**: ile uprawy zniszczyło w tym sezonie stadium silne (powierzchnia i część pola),
 - podpowiedź, który środek zwalcza zagrożenie.
 
+Każdy gracz wybiera w ustawieniach (*Wielkość okienka na polu*), czy panel jest pełny, skrócony (tylko zagrożenia i ochrona), czy wyłączony.
+
 ### Mapa
 
-W **ESC > Mapa** wybierz stronę **Ochrona roślin**. Tuż pod jej tytułem jest drugi wybór ze strzałkami, który przełącza pięć warstw. Kliknij pozycję legendy, żeby ukryć ją na mapie. Pokazane są tylko pola Twojego gospodarstwa z rosnącą uprawą, która może chorować. Łąki, trawy, poplony i uprawy wyłączone w ustawieniach są ukryte, a na polu podzielonym na kilka upraw widać tylko uprawę sezonu. Kliknij działkę, żeby zobaczyć zagrożenia i ochronę jej pól.
+W **ESC > Mapa** wybierz stronę **Ochrona roślin**. Tuż pod jej tytułem jest drugi wybór ze strzałkami, który przełącza sześć warstw. Kliknij pozycję legendy, żeby ukryć ją na mapie. Pokazane są tylko pola Twojego gospodarstwa z rosnącą uprawą, która może chorować. Łąki, trawy, poplony i uprawy wyłączone w ustawieniach są ukryte, a na polu podzielonym na kilka upraw widać tylko uprawę sezonu. Kliknij działkę, żeby zobaczyć zagrożenia i ochronę jej pól.
+
+Warstwa *Przegląd pól* pokazuje każde pole w jednym kolorze, a pod legendą wypisuje Twoje pola, najpilniejsze na początku. Kliknij pole na tej liście, a mapa przesunie się do niego.
 
 | Warstwa mapy | Kolor i jego znaczenie | Co zrobić |
 |---|---|---|
@@ -533,6 +546,9 @@ W **ESC > Mapa** wybierz stronę **Ochrona roślin**. Tuż pod jej tytułem jest
 |   | ![#f78c29](https://placehold.co/12x12/f78c29/f78c29.png) Stadium średnie | opryskać jak najszybciej: zagrożenie może przejść na sąsiednie pole |
 |   | ![#d6211c](https://placehold.co/12x12/d6211c/d6211c.png) Stadium silne | opryskać natychmiast: uprawa już ginie |
 | Rodzaje chorób oraz Rodzaje szkodników | każde zagrożenie ma własny kolor (tabela poniżej) | sprawdzić, co dokładnie atakuje pole |
+| Przegląd pól | ![#d6211c](https://placehold.co/12x12/d6211c/d6211c.png) Zagrożenie | opryskać te pola najpierw |
+|   | ![#fcdb4c](https://placehold.co/12x12/fcdb4c/fcdb4c.png) Bez pełnej ochrony | opryskać, jeśli chcesz mieć spokój do zbioru |
+|   | ![#33ad45](https://placehold.co/12x12/33ad45/33ad45.png) W porządku | nic: pole niczego teraz nie potrzebuje |
 
 <details>
 <summary><b>🎨 Kolory rodzajów zagrożeń</b></summary>
@@ -558,17 +574,28 @@ W **ESC > Mapa** wybierz stronę **Ochrona roślin**. Tuż pod jej tytułem jest
 
 <kbd>Lewy Alt</kbd> + <kbd>&#92;</kbd> przełącza warstwę na minimapie: ochrona, choroby, szkodniki i bez warstwy. Klawisze zmienisz w trakcie gry w **ESC > Ustawienia > Sterowanie**, szukaj warstwy Field Health na minimapie. Menu główne nie pokazuje klawiszy modów, bo mody wczytują się dopiero z zapisem.
 
-Gdy siedzisz w uruchomionym ciągniku z opryskiwaczem z fungicydem albo insektycydem, a warstwa na minimapie jest wyłączona, warstwa ochrony włącza się sama i znika kilka sekund po zgaszeniu silnika albo wyjściu z ciągnika. Jeśli w tym czasie naciśniesz klawisz, zostaje Twój wybór. Każde naciśnięcie klawisza pokazuje na ekranie nazwę warstwy.
+Gdy siedzisz w uruchomionym ciągniku z opryskiwaczem z fungicydem albo insektycydem, a warstwa na minimapie jest wyłączona, warstwa ochrony włącza się sama i znika kilka sekund po zgaszeniu silnika albo wyjściu z ciągnika. Jeśli w tym czasie naciśniesz klawisz, zostaje Twój wybór. Każde naciśnięcie klawisza pokazuje na ekranie nazwę warstwy. Każdy gracz może to wyłączyć w ustawieniach (*Automatyczna warstwa na minimapie*).
 
 ### Powiadomienia
 
-Dostajesz powiadomienie o nowym zagrożeniu, o stadium silnym i o zagrożeniu, które przeszło z sąsiedniego pola. Pojawia się w panelu na dole ekranu, tak jak podpowiedzi, i zostaje, dopóki nie zamkniesz go lewym przyciskiem myszy. Kilka powiadomień widać naraz. Trafiają do graczy gospodarstwa, do którego należy pole, każdy w swoim języku. Każdy gracz wybiera w sekcji *Podpowiedzi* ustawień, jak chce je dostawać: w panelu, jako mały komunikat gry albo wcale. Admin może też wyłączyć je wszystkim.
+Dostajesz powiadomienie o nowym zagrożeniu, o stadium silnym, o zagrożeniu, które przeszło z sąsiedniego pola, i o końcu ochrony, gdy oprysk działa krócej niż do zbioru. Pojawia się w panelu na dole ekranu, tak jak podpowiedzi, i zostaje, dopóki nie zamkniesz go lewym przyciskiem myszy. Kilka powiadomień widać naraz. Trafiają do graczy gospodarstwa, do którego należy pole, każdy w swoim języku. Każdy gracz wybiera w sekcji *Ustawienia gracza*, jak chce je dostawać: w panelu, jako mały komunikat gry albo wcale. Admin może też wyłączyć je wszystkim.
 
 <p align="right"><a href="#-spis-treści">⬆️ Wróć do spisu treści</a></p>
 
 ## 🔧 Ustawienia
 
-Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field Health**, podzielone na sekcje: ogólne, szansa zagrożeń, rozwój zagrożeń, oprysk i ochrona, ceny, wyświetlanie, uprawy oraz podpowiedzi. Pierwsze ustawienie wyłącza cały mod, a choroby i szkodniki można wyłączyć osobno. Sekcja **Uprawy** wyłącza zagrożenia wybranych upraw mapy. Ustawienia zapisują się razem z zapisem gry, poza sekcją **Podpowiedzi**: należy ona do każdego gracza (włączenie, częstość, zaczęcie od nowa) i jest zapisywana w jego profilu. Widzi je każdy gracz, ale w grze wieloosobowej zmieniać może tylko admin (na serwerze dedykowanym najpierw zaloguj się jako admin). Najedź w grze na opcję, żeby zobaczyć jej opis.
+Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field Health**, podzielone na sekcje: ogólne, szansa zagrożeń, rozwój zagrożeń, oprysk i ochrona, ceny, wyświetlanie, uprawy oraz ustawienia gracza. **Poziom trudności** na samej górze ustawia naraz osiem opcji (pierwsza tabela), a *Własny* oznacza, że któraś z nich ma inną wartość. Pierwsze ustawienie pod nim wyłącza cały mod, a choroby i szkodniki można wyłączyć osobno. Sekcja **Uprawy** wyłącza zagrożenia wybranych upraw mapy. Ustawienia zapisują się razem z zapisem gry, poza sekcją **Ustawienia gracza**: każdy ma ją własną (podpowiedzi, wygląd powiadomień, wielkość okienka na polu, automatyczna warstwa na minimapie) i jest zapisywana w jego profilu. Pozostałe ustawienia widzi każdy gracz, ale w grze wieloosobowej zmienia je tylko admin (na serwerze dedykowanym najpierw zaloguj się jako admin). Najedź w grze na opcję, żeby zobaczyć jej opis.
+
+| Ustawienie | Łatwy | Normalny | Trudny |
+|---|---|---|---|
+| Spokojny start | pierwszy rok | wyłączone | wyłączone |
+| Szansa na chorobę w sezonie | 5% | 15% | 30% |
+| Szansa na szkodniki w sezonie | 5% | 10% | 25% |
+| Tempo rozwoju zagrożeń | wolne | normalne | szybkie |
+| Zasięg zagrożeń | mały | średni | duży |
+| Przenoszenie na sąsiednie pola | rzadko | czasem | często |
+| Niszczenie uprawy | małe | normalne | duże |
+| Pokrycie dla pełnej ochrony | 80% | 90% | 95% |
 
 | Ustawienie | Możliwe wartości | Domyślnie | Co zmienia |
 |---|---|---|---|
@@ -577,6 +604,7 @@ Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field
 | Szkodniki | włączone lub wyłączone | włączone | czy szkodniki w ogóle występują |
 | Spokojny start | wyłączone, pierwszy rok lub pierwsze dwa lata | wyłączone | brak nowych zagrożeń w pierwszym roku albo w dwóch pierwszych latach gry |
 | Zagrożenia na łąkach i uprawach pastewnych | włączone lub wyłączone | wyłączone | czy łąki, trawy, koniczyna i lucerna mogą chorować |
+| Pola założone przez graczy | włączone lub wyłączone | włączone | czy pola założone przez graczy od zera mogą chorować |
 | Limit zagrożeń w gospodarstwie | bez limitu, 1, 2, 3, 5 lub 10 | bez limitu | ile nowych zagrożeń może dostać jedno gospodarstwo w ciągu roku |
 | Szansa na chorobę w sezonie | od 0% do 50% | 15% | szansa na chorobę w ciągu sezonu na dobrze prowadzonym polu |
 | Szansa na szkodniki w sezonie | od 0% do 50% | 10% | szansa na szkodniki w ciągu sezonu na dobrze prowadzonym polu |
@@ -603,7 +631,7 @@ Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field
 | Cena bańki insektycydu 5 l | od 50 do 600 | 350 | cena bańki 5 l w sklepie |
 | Cena bańki fungicydu 20 l | od 200 do 2 000 | 800 | cena bańki 20 l w sklepie |
 | Cena bańki insektycydu 20 l | od 200 do 2 000 | 1 200 | cena bańki 20 l w sklepie |
-| Powiadomienia o zagrożeniach | włączone lub wyłączone | włączone | powiadomienia o nowych i silnych zagrożeniach |
+| Powiadomienia o zagrożeniach | włączone lub wyłączone | włączone | powiadomienia o nowych i silnych zagrożeniach i o końcu ochrony |
 | Informacje w panelu pola | włączone lub wyłączone | włączone | czy panel informacji o polu pokazuje dane moda |
 | Ryzyko w panelu pola | włączone lub wyłączone | włączone | czy panel informacji o polu pokazuje ryzyko i jego przyczynę |
 
@@ -618,7 +646,7 @@ Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field
 3. Sprawdzaj warstwę *Ochrona* na mapie. Zielone pola są chronione przed oboma rodzajami zagrożeń.
 4. Po powiadomieniu opryskaj wskazane pole wskazanym środkiem, zanim zagrożenie dojdzie do stadium silnego.
 5. Pomocnik AI z fungicydem albo insektycydem pryska niechronione pola w całości, a chronione tylko tam, gdzie jest zagrożenie.
-6. Masz dużo pól? Ustaw *Limit zagrożeń w gospodarstwie* albo włącz *Jeden oprysk na wszystko*, a uprawy, które mają nie chorować, wyłącz w sekcji *Uprawy*.
+6. Masz dużo pól? Warstwa *Przegląd pól* na mapie wypisuje je od najpilniejszych. Możesz też ustawić *Limit zagrożeń w gospodarstwie* albo włączyć *Jeden oprysk na wszystko*, a uprawy, które mają nie chorować, wyłączyć w sekcji *Uprawy*.
 
 **Uważaj**
 
@@ -652,7 +680,7 @@ Mod mówi w językach: angielski, polski, francuski, niemiecki, hiszpański (His
 - **Mapy i uprawy z modów:** mod działa na każdej mapie. Uprawy, których nie zna, mogą dostać szarą pleśń i mszyce.
 - **Gra wieloosobowa:** symulacja działa na serwerze, a gracze widzą jej wyniki. Ustawienia i komendy `fhSet`, `fhClear` i `fhDailyTick` są tylko dla admina.
 - **Inne mody:** każdy hook Field Health wywołuje oryginalną funkcję gry, a błąd w modzie jest przechwytywany i zapisywany w logu, więc nie zepsuje gry. Opryskiwacze i zbiorniki z innych modów przyjmują płyny, bo używają wspólnych nazw `FUNGICIDE` i `INSECTICIDE`.
-- **Wydajność:** większość pracy odbywa się raz na dobę gry i jest rozłożona na kilka klatek.
+- **Wydajność:** codzienna praca i liczenie Twoich pól po wczytaniu zapisu są rozłożone na wiele klatek, więc gra się nie przycina.
 - **Zapisy gry:** mod trzyma dane we własnych plikach. Usunięcie go nie psuje zapisu, a aktualizacje zachowują pola, ustawienia i kupione środki.
 
 <details>
@@ -694,6 +722,7 @@ Potem otwórz konsolę w grze klawiszem pod <kbd>Esc</kbd> i wpisz komendę.
 | Komenda | Co robi |
 |---|---|
 | `fhInfo [numer pola lub here]` | pokazuje dane pola: zagrożenia, ryzyko, fazę rozwoju, miesiąc, pogodę i porę ataku każdego zagrożenia |
+| `fhInfo own` | wypisuje pola założone przez graczy od zera |
 | `fhList` | wypisuje klucze wszystkich zagrożeń |
 | `fhSet <numer pola lub here> <klucz zagrożenia> [stadium 1-3]` | wstawia zagrożenie na pole (tylko administrator) |
 | `fhClear <numer pola lub here>` | usuwa wszystkie zagrożenia z pola (tylko administrator) |
@@ -807,6 +836,20 @@ Tak. Wszystkie uprawy z gry i cebula z DLC Highlands Fishing mają własne zagro
 </details>
 
 <details>
+<summary><b>Czy działa na polach, które zrobię sam?</b></summary>
+
+Tak. Pole powiększone w grze (mulczer leśny, pług) liczy się w całości, gdy nowa część jest obsiana. Pole założone od zera na Twojej działce mod znajduje sam po chwili i nadaje mu numer działki (zobacz [Które pola się liczą](#które-pola-się-liczą)).
+
+</details>
+
+<details>
+<summary><b>Mam gospodarstwo zbudowane na części pola. Czy ta część się liczy?</b></summary>
+
+Nie. Liczy się tylko ziemia uprawna. Na podwórzu nie ma zagrożeń ani panelu informacji, a do pełnej ochrony wystarczy opryskać resztę pola.
+
+</details>
+
+<details>
 <summary><b>Czy pola NPC chorują?</b></summary>
 
 Nie. Pola NPC są pominięte celowo, bo nie możesz ich opryskać. Zagrożenie nie przejdzie też z Twojego pola na pole NPC.
@@ -851,7 +894,7 @@ Tak. Gra pominie dwa pliki moda w folderze zapisu, a z mapy znikną tylko kupion
 <details>
 <summary><b>Czy mod obniża FPS?</b></summary>
 
-Nie powinien. Większość pracy odbywa się raz na dobę gry i jest rozłożona na kilka klatek.
+Nie powinien. Codzienna praca i liczenie Twoich pól po wczytaniu zapisu są rozłożone na wiele klatek.
 
 </details>
 
@@ -887,6 +930,6 @@ I dziękuję wszystkim, którzy grają w mod, zgłaszają błędy i dzielą się
 
 **Miłej gry i zdrowych pól!** 🌱
 
-<sub>Field Health 1.6.0.0 • autor: MatrikSky</sub>
+<sub>Field Health 1.7.0.0 • autor: MatrikSky</sub>
 
 </div>

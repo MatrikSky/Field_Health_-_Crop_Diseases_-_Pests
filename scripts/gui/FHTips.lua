@@ -3,7 +3,8 @@
 -- its situation (in a running vehicle with a sprayer of our liquid, or while
 -- spraying it); the welcome comes anywhere. Event tips
 -- come when something happens: a sprayer with a liquid is ready, the player
--- sprays, a threat reaches the severe stage. A threat tip describes a disease
+-- sprays, a threat reaches the severe stage, a field the player made was
+-- found. A threat tip describes a disease
 -- or pest the first time it appears on one of the player's fields. Every tip
 -- is shown once per player: the history is kept in the player's profile, for
 -- all savegames, until the player resets it in the settings. Nothing of this
@@ -21,15 +22,15 @@ FHTips.FILE = "modSettings/FS25_FieldHealth/tips.xml"
 FHTips.FILE_VERSION = 1
 
 -- General tips in the order they are shown.
-FHTips.GENERAL = {"welcome", "monitoring", "products", "whenToSpray", "protection", "farming", "weather", "aiHelper", "settings"}
+FHTips.GENERAL = {"welcome", "monitoring", "products", "whenToSpray", "protection", "overview", "farming", "weather", "aiHelper", "settings"}
 -- Event tips in the order they are shown when several wait; threat tips
 -- (id THREAT_PREFIX .. threat name) come before all of them.
-FHTips.EVENTS = {"severe", "sprayerReady", "spraying"}
+FHTips.EVENTS = {"severe", "ownField", "sprayerReady", "spraying"}
 -- Situation a general tip belongs to (missing = anywhere): "ready" in a
 -- running vehicle with a sprayer of our liquid, "spraying" while spraying it.
 FHTips.CONTEXTS = {
     monitoring = "ready", products = "ready", whenToSpray = "ready", farming = "ready",
-    weather = "ready", aiHelper = "ready", settings = "ready", protection = "spraying"
+    weather = "ready", aiHelper = "ready", settings = "ready", protection = "spraying", overview = "ready"
 }
 -- the situation lasts this long before a general tip of it comes (ms)
 FHTips.CONTEXT_DELAY = 10000
@@ -50,12 +51,20 @@ FHTips.ALERT_STYLES = {
     {name = "off", text = "fh_set_off"}
 }
 FHTips.DEFAULT_ALERT_STYLE = 1
+-- Size of the box on the HUD (FHFieldInfo), a choice of each player as well.
+FHTips.HUD_STYLES = {
+    {name = "full", text = "fh_set_hudFull"},
+    {name = "short", text = "fh_set_hudShort"},
+    {name = "off", text = "fh_set_off"}
+}
+FHTips.DEFAULT_HUD_STYLE = 1
 FHTips.FIRST_DELAY = {45000, 90000}
 FHTips.SPREAD = {0.6, 1.4}
 -- no tip right after another one (ms)
 FHTips.DOWNTIME = 45000
 -- an event tip that could not be shown at once waits this long at most; a
--- threat description waits longer, as several threats can appear on one day
+-- threat description waits longer, as several threats can appear on one day,
+-- and so does the one about a field the player made
 FHTips.EVENT_WAIT = 120000
 FHTips.THREAT_WAIT = 900000
 FHTips.CHECK_INTERVAL = 500
@@ -78,6 +87,8 @@ function FHTips:load()
     self.enabled = true
     self.frequency = FHTips.DEFAULT_FREQUENCY
     self.alertStyle = FHTips.DEFAULT_ALERT_STYLE
+    self.hudStyle = FHTips.DEFAULT_HUD_STYLE
+    self.autoLayer = true
     self.seen = {}
     self.queue = {}
     self.alerts = {}
@@ -140,6 +151,14 @@ function FHTips:readFile()
     if alertStyle ~= nil and FHTips.ALERT_STYLES[alertStyle] ~= nil then
         self.alertStyle = alertStyle
     end
+    local hudStyle = getXMLInt(xmlFile, "fieldHealthTips#hudStyle")
+    if hudStyle ~= nil and FHTips.HUD_STYLES[hudStyle] ~= nil then
+        self.hudStyle = hudStyle
+    end
+    local autoLayer = getXMLBool(xmlFile, "fieldHealthTips#autoLayer")
+    if autoLayer ~= nil then
+        self.autoLayer = autoLayer
+    end
     for id in string.gmatch(getXMLString(xmlFile, "fieldHealthTips#seen") or "", "%S+") do
         self.seen[id] = true
     end
@@ -168,6 +187,8 @@ function FHTips:writeFile()
     setXMLBool(xmlFile, "fieldHealthTips#enabled", self.enabled)
     setXMLInt(xmlFile, "fieldHealthTips#frequency", self.frequency)
     setXMLInt(xmlFile, "fieldHealthTips#alertStyle", self.alertStyle or FHTips.DEFAULT_ALERT_STYLE)
+    setXMLInt(xmlFile, "fieldHealthTips#hudStyle", self.hudStyle or FHTips.DEFAULT_HUD_STYLE)
+    setXMLBool(xmlFile, "fieldHealthTips#autoLayer", self.autoLayer ~= false)
     setXMLString(xmlFile, "fieldHealthTips#seen", table.concat(seen, " "))
     saveXMLFile(xmlFile)
     delete(xmlFile)
@@ -212,18 +233,34 @@ function FHTips:getAlertStyle()
     return style.name
 end
 
-function FHTips:getAlertStyleLabels()
-    local labels = {}
-    for i, style in ipairs(FHTips.ALERT_STYLES) do
-        labels[i] = FHUtil.text(style.text)
+function FHTips:setHudStyle(index)
+    if FHTips.HUD_STYLES[index] ~= nil then
+        self.hudStyle = index
+        self:writeFile()
     end
-    return labels
 end
 
-function FHTips:getFrequencyLabels()
+-- "full", "short" or "off"
+function FHTips:getHudStyle()
+    local style = FHTips.HUD_STYLES[self.hudStyle or FHTips.DEFAULT_HUD_STYLE] or FHTips.HUD_STYLES[FHTips.DEFAULT_HUD_STYLE]
+    return style.name
+end
+
+-- Whether the protection layer of the minimap turns on by itself (FHMiniMap).
+function FHTips:setAutoLayer(isOn)
+    self.autoLayer = isOn == true
+    self:writeFile()
+end
+
+function FHTips:isAutoLayerOn()
+    return self.autoLayer ~= false
+end
+
+-- Texts of a list of choices ({text = key}) for the menu.
+function FHTips.getLabels(choices)
     local labels = {}
-    for i, frequency in ipairs(FHTips.FREQUENCIES) do
-        labels[i] = FHUtil.text(frequency.text)
+    for i, choice in ipairs(choices) do
+        labels[i] = FHUtil.text(choice.text)
     end
     return labels
 end
@@ -321,10 +358,14 @@ end
 
 -- Values filled into the texts: names as the game shows them and the
 -- protection threshold of the settings, as a whole number of percent.
-function FHTips.getArguments(id)
+function FHTips.getArguments(id, extra)
     local threshold = tostring(math.floor(FHSettings.get("protectionThreshold") * 100 + 0.5))
     if id == "monitoring" or id == "sprayerReady" then
         return {FHUtil.text("fh_map_page")}
+    elseif id == "overview" then
+        return {FHUtil.text("fh_map_page"), FHUtil.text("fh_map_layerFields")}
+    elseif id == "ownField" then
+        return {extra or "?"}
     elseif id == "protection" then
         return {threshold, FHUtil.text("fh_setting_oneSpray")}
     elseif id == "spraying" then
@@ -336,7 +377,7 @@ function FHTips.getArguments(id)
 end
 
 -- Title and text of a tip; extra is the category of the sprayer's liquid
--- (the insecticide has a text of its own).
+-- (the insecticide has a text of its own) or the number of the field.
 function FHTips.getText(id, extra)
     local threat = FHTips.getThreat(id)
     if threat ~= nil then
@@ -344,7 +385,7 @@ function FHTips.getText(id, extra)
     end
     local title = FHUtil.text("fh_tip_" .. id .. "_title")
     local text = FHUtil.text("fh_tip_" .. id .. ((id == "sprayerReady" and extra == "pest") and "_pest" or ""))
-    local arguments = FHTips.getArguments(id)
+    local arguments = FHTips.getArguments(id, extra)
     if #arguments > 0 then
         local ok, formatted = pcall(string.format, text, unpack(arguments))
         if ok then
@@ -396,8 +437,15 @@ function FHTips:onEvent(id, extra)
             return
         end
     end
-    local wait = FHTips.getThreat(id) ~= nil and FHTips.THREAT_WAIT or FHTips.EVENT_WAIT
-    table.insert(self.queue, {id = id, extra = extra, wait = wait})
+    local isPatient = FHTips.getThreat(id) ~= nil or id == "ownField"
+    table.insert(self.queue, {id = id, extra = extra, wait = isPatient and FHTips.THREAT_WAIT or FHTips.EVENT_WAIT})
+end
+
+-- A field made by a player was found (FHFieldAreas).
+function FHTips:onOwnField(field)
+    if g_dedicatedServer == nil and self.queue ~= nil and FHUtil.getOwnerFarmId(field) == FHUtil.getLocalFarmId() then
+        self:onEvent("ownField", FHUtil.getFieldLabel(FHUtil.getFieldId(field)))
+    end
 end
 
 -- Alerts of the simulation (FHSimulation:showAlert, on the clients of the
@@ -418,7 +466,15 @@ end
 function FHTips:addAlert(kind, text)
     table.insert(self.alerts, {kind = kind, text = text})
     while #self.alerts > FHTips.MAX_ALERTS do
-        table.remove(self.alerts, 1)
+        -- a protection that ended matters less than a threat
+        local drop = 1
+        for i, alert in ipairs(self.alerts) do
+            if FHSimulation.EXPIRED_KINDS[alert.kind] ~= nil then
+                drop = i
+                break
+            end
+        end
+        table.remove(self.alerts, drop)
     end
     FHTips.alertCount = FHTips.alertCount + 1
     FHTips.lastAlert = text
@@ -433,12 +489,16 @@ function FHTips:showAlerts()
     if #self.alerts == 0 then
         return
     end
-    local severe, texts = false, {}
+    local severe, expired, texts = false, true, {}
     for i, alert in ipairs(self.alerts) do
         severe = severe or alert.kind == "severe"
+        expired = expired and FHSimulation.EXPIRED_KINDS[alert.kind] ~= nil
         texts[i] = alert.text
     end
     local titleKey = #self.alerts > 1 and "fh_alert_title_many" or (severe and "fh_alert_title_severe" or "fh_alert_title_new")
+    if expired then
+        titleKey = "fh_alert_title_expired"
+    end
     self.current = {alert = true, severe = severe, title = FHUtil.text(titleKey), text = table.concat(texts, "\n"), time = 0}
     self.lines = nil
 end
@@ -653,6 +713,17 @@ function FHTips:draw()
     if current == nil or not self:canDisplay() then
         return
     end
+    local ok, message = pcall(self.drawPanel, self, current)
+    -- also after an error: the game draws its own texts the way these are set
+    setTextBold(false)
+    setTextAlignment(RenderText.ALIGN_LEFT)
+    setTextColor(1, 1, 1, 1)
+    if not ok then
+        error(message, 0)
+    end
+end
+
+function FHTips:drawPanel(current)
     local panel = FHTips.PANEL
     local alpha = math.min(1, current.time / FHTips.FADE_IN)
     if alpha <= 0 then
@@ -693,7 +764,4 @@ function FHTips:draw()
     end
     y = y - panel.gap * 2 - footerSize * 1.2
     self:drawFooter(y, footerSize, alpha)
-
-    setTextAlignment(RenderText.ALIGN_LEFT)
-    setTextColor(1, 1, 1, 1)
 end

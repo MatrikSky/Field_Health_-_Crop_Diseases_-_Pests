@@ -23,6 +23,9 @@ FHSettings.OPTIONS = {
     {name = "pests", section = "general", values = {1, 0}, format = ON_OFF, default = 1},
     {name = "gracePeriod", section = "general", values = {0, 1, 2}, format = {"fh_set_off", "fh_set_firstYear", "fh_set_firstTwoYears"}, default = 1},
     {name = "fodderCrops", section = "general", values = {1, 0}, format = ON_OFF, default = 2},
+    -- fields players made from scratch (FHFieldAreas); on also in older
+    -- savegames, where such a field starts its season on the day it is found
+    {name = "ownFields", section = "general", values = {1, 0}, format = ON_OFF, default = 1},
     {name = "farmLimit", section = "general", values = {0, 1, 2, 3, 5, 10}, format = {"fh_set_unlimited", "1", "2", "3", "5", "10"}, default = 1},
     {name = "diseaseChance", section = "chances", values = CHANCES, format = "percent", default = 4},
     {name = "pestChance", section = "chances", values = CHANCES, format = "percent", default = 3},
@@ -55,6 +58,18 @@ FHSettings.OPTIONS = {
     {name = "notifications", section = "display", values = {1, 0}, format = ON_OFF, default = 1},
     {name = "fieldInfo", section = "display", values = {1, 0}, format = ON_OFF, default = 1},
     {name = "fieldInfoRisk", section = "display", values = {1, 0}, format = ON_OFF, default = 1}
+}
+
+-- Levels of difficulty: each sets these options at once, all others stay as
+-- they are. The normal level has the defaults.
+FHSettings.PRESET_NAME = "difficulty"
+FHSettings.PRESETS = {
+    {text = "fh_set_diffEasy", values = {gracePeriod = 1, diseaseChance = 0.05, pestChance = 0.05, progression = 1.0, spread = 0.5,
+        neighbourSpread = 0.5, damage = 1, protectionThreshold = 0.80}},
+    {text = "fh_set_diffNormal", values = {gracePeriod = 0, diseaseChance = 0.15, pestChance = 0.10, progression = 0.5, spread = 1,
+        neighbourSpread = 1, damage = 3, protectionThreshold = 0.90}},
+    {text = "fh_set_diffHard", values = {gracePeriod = 0, diseaseChance = 0.30, pestChance = 0.25, progression = 0.25, spread = 2,
+        neighbourSpread = 2, damage = 6, protectionThreshold = 0.95}}
 }
 
 -- Parts of the settings tab, in this order (header text fh_settings_section_<name>).
@@ -109,7 +124,7 @@ local function notify()
         FHUtil.protect("settings listener", listener)
     end
     if FHSettingsPage ~= nil then
-        FHSettingsPage:refresh()
+        FHUtil.protect("settings page", FHSettingsPage.refresh, FHSettingsPage)
     end
 end
 
@@ -137,6 +152,31 @@ function FHSettings.getLabels(option)
     return labels
 end
 
+-- Number of the level of difficulty the settings match, nil for a mix of the
+-- player's own.
+function FHSettings.getPreset()
+    for i, preset in ipairs(FHSettings.PRESETS) do
+        local matches = true
+        for name, value in pairs(preset.values) do
+            matches = matches and FHSettings.get(name) == value
+        end
+        if matches then
+            return i
+        end
+    end
+    return nil
+end
+
+local function applyPreset(preset)
+    for name, value in pairs(preset.values) do
+        for i, candidate in ipairs(optionByName[name].values) do
+            if candidate == value then
+                FHSettings.selected[name] = i
+            end
+        end
+    end
+end
+
 function FHSettings.canEdit()
     return g_server ~= nil or (g_currentMission ~= nil and g_currentMission.isMasterUser == true)
 end
@@ -161,7 +201,8 @@ function FHSettings.select(name, index)
         return
     end
     local option = optionByName[name]
-    if option == nil or option.values[index] == nil then
+    local preset = name == FHSettings.PRESET_NAME and FHSettings.PRESETS[index] or nil
+    if preset == nil and (option == nil or option.values[index] == nil) then
         return
     end
     if g_server == nil then
@@ -169,7 +210,11 @@ function FHSettings.select(name, index)
         return
     end
 
-    FHSettings.selected[name] = index
+    if preset ~= nil then
+        applyPreset(preset)
+    else
+        FHSettings.selected[name] = index
+    end
     notify()
     if FHUtil.isMultiplayer() then
         FHSyncEvent.broadcastSettings()

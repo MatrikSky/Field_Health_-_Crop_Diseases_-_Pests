@@ -82,6 +82,38 @@ function FHUtil.percent(share)
     return string.format("%d%%", math.floor(share * 100 + 0.5))
 end
 
+-- Sprayed part of a field, rounded down: "90%" must mean that the threshold
+-- of 90% is reached.
+function FHUtil.coveragePercent(share)
+    return string.format("%d%%", math.floor(share * 100 + 0.000001))
+end
+
+---------------------------------------------------------------------------
+-- Work of the background jobs
+---------------------------------------------------------------------------
+
+-- Searching the area of fields, drawing the map layers, counting sprayed
+-- cells and sweeping the field map share one budget per frame, so they never
+-- stop the game, also not right after loading. It is counted in cells read
+-- from a map (a look at the terrain counts as several) and, where the engine
+-- has a clock, also limited in time for slow computers.
+FHUtil.FRAME_CELLS = 3000
+FHUtil.FRAME_SECONDS = 0.002
+local cellsLeft, frameEnd = 0, nil
+
+function FHUtil.startFrameWork()
+    cellsLeft = FHUtil.FRAME_CELLS
+    frameEnd = getTimeSec ~= nil and getTimeSec() + FHUtil.FRAME_SECONDS or nil
+end
+
+function FHUtil.hasFrameWork()
+    return cellsLeft > 0 and (frameEnd == nil or getTimeSec() < frameEnd)
+end
+
+function FHUtil.useFrameWork(cells)
+    cellsLeft = cellsLeft - cells
+end
+
 ---------------------------------------------------------------------------
 -- Smooth noise for natural looking infection patches
 ---------------------------------------------------------------------------
@@ -198,32 +230,61 @@ end
 
 local outlines = {}
 local bases = {}
--- cells of the field map added to a field beyond the outline of the map
--- (FHFieldMap:findExtension): cell key -> field
-local extensionOwner = {}
+-- cells of the field map that belong to a field without lying in an outline
+-- of the map (FHFieldAreas): {[z] = {first x, last x, field, ...}}
+local areaRows = {}
 local index = nil
 local indexedFields = 0
+local merged = nil -- fields of the map and fields made by players in one list
 local INDEX_CELL = 64 -- metres per bucket of the field index
 
 function FHUtil.resetFieldCache()
     outlines = {}
     bases = {}
-    extensionOwner = {}
+    areaRows = {}
     index = nil
+    merged = nil
+end
+
+-- The fields of the map and those players made themselves (FHFieldAreas).
+function FHUtil.getFields()
+    local fields = g_fieldManager ~= nil and g_fieldManager:getFields() or {}
+    local own = FHFieldAreas ~= nil and FHFieldAreas:getOwnFields() or nil
+    if own == nil or own[1] == nil then
+        return fields
+    end
+    if merged == nil or merged.source ~= fields or merged.count ~= #fields or merged.own ~= own or merged.ownCount ~= #own then
+        merged = {source = fields, count = #fields, own = own, ownCount = #own, list = {}}
+        for _, field in ipairs(fields) do
+            table.insert(merged.list, field)
+        end
+        for _, field in ipairs(own) do
+            table.insert(merged.list, field)
+        end
+    end
+    return merged.list
 end
 
 local function buildOutline(field)
+    if field.isOwn then
+        return false
+    end
     local polygon = Polygon2D.new()
+    local points = {}
+    local function add(x, z)
+        polygon:addPos(x, z)
+        points[#points + 1], points[#points + 2] = x, z
+    end
     local densityPolygon = field.getDensityMapPolygon ~= nil and field:getDensityMapPolygon() or nil
     local vertices = densityPolygon ~= nil and densityPolygon.getVerticesList ~= nil and densityPolygon:getVerticesList() or nil
     if vertices ~= nil and #vertices >= 6 then
         for i = 1, #vertices - 1, 2 do
-            polygon:addPos(vertices[i], vertices[i + 1])
+            add(vertices[i], vertices[i + 1])
         end
     elseif field.getPolygonPoints ~= nil then
         for _, point in ipairs(field:getPolygonPoints() or {}) do
             local x, _, z = getWorldTranslation(point)
-            polygon:addPos(x, z)
+            add(x, z)
         end
     end
 
@@ -231,10 +292,11 @@ local function buildOutline(field)
         return false
     end
     local minX, maxX, minZ, maxZ = polygon:getBoundingBox()
-    return {polygon = polygon, minX = minX, maxX = maxX, minZ = minZ, maxZ = maxZ}
+    return {polygon = polygon, points = points, minX = minX, maxX = maxX, minZ = minZ, maxZ = maxZ}
 end
 
--- The outline of the map alone: {polygon, minX, maxX, minZ, maxZ}.
+-- The outline of the map alone: {polygon, points, minX, maxX, minZ, maxZ};
+-- nil for a field the map does not have.
 function FHUtil.getBaseOutline(field)
     if field == nil then
         return nil
@@ -248,7 +310,8 @@ function FHUtil.getBaseOutline(field)
 end
 
 -- {polygon, minX, maxX, minZ, maxZ[, extra]} of a field, or nil without an
--- outline; extra = cells of the field map the field covers beyond it.
+-- area; extra = cells of the field map (FHSpans) the field covers beyond the
+-- outline. A field made by a player has only those cells and no polygon.
 function FHUtil.getOutline(field)
     if field == nil then
         return nil
@@ -256,79 +319,84 @@ function FHUtil.getOutline(field)
     return outlines[field] or FHUtil.getBaseOutline(field)
 end
 
-local function cellKey(x, z)
-    if FHFieldMap == nil or FHFieldMap.size == nil then
-        return nil
-    end
-    local cx, cz = FHFieldMap:toCell(x, z)
-    return cz * FHFieldMap.size + cx
-end
-
 function FHUtil.isInside(o, x, z)
     if o == nil or x < o.minX or x > o.maxX or z < o.minZ or z > o.maxZ then
         return false
     end
-    if o.polygon:getIsPosInside(x, z) then
+    if o.polygon ~= nil and o.polygon:getIsPosInside(x, z) then
         return true
     end
-    return o.extra ~= nil and o.extra[cellKey(x, z) or -1] == true
+    return o.extra ~= nil and FHSpans.contains(o.extra, FHFieldMap:toCell(x, z))
 end
 
 function FHUtil.contains(field, x, z)
     return FHUtil.isInside(FHUtil.getOutline(field), x, z)
 end
 
--- Field whose extension holds the cell, nil when none.
-function FHUtil.getExtensionOwner(key)
-    return extensionOwner[key]
+-- Field that holds the cell beyond the outlines of the map, nil when none.
+function FHUtil.getAreaOwner(x, z)
+    local row = areaRows[z]
+    if row ~= nil then
+        for i = 1, #row, 3 do
+            if x >= row[i] and x <= row[i + 1] then
+                return row[i + 2]
+            end
+        end
+    end
+    return nil
 end
 
--- Sets the cells a field covers beyond its outline (nil = none). Returns true
--- when the area of the field changed.
-function FHUtil.setExtension(field, cells, count)
+local function removeFromRow(z, field)
+    local row, rest = areaRows[z], {}
+    for i = 1, #(row or {}), 3 do
+        if row[i + 2] ~= field then
+            rest[#rest + 1], rest[#rest + 2], rest[#rest + 3] = row[i], row[i + 1], row[i + 2]
+        end
+    end
+    areaRows[z] = rest[1] ~= nil and rest or nil
+end
+
+-- Sets the cells (FHSpans) a field covers beyond its outline, nil = none.
+-- Returns true when the area of the field changed.
+function FHUtil.setArea(field, rows)
     local base = FHUtil.getBaseOutline(field)
-    if base == nil then
+    if base == nil and not field.isOwn then
         return false
     end
     local current = outlines[field]
     local old = current ~= nil and current.extra or nil
-    count = cells ~= nil and (count or 0) or 0
-    if count == 0 and old == nil then
+    if rows ~= nil and next(rows) == nil then
+        rows = nil
+    end
+    if (rows == nil and old == nil) or (rows ~= nil and old ~= nil and FHSpans.equal(rows, old)) then
         return false
     end
-    if old ~= nil and count == current.extraCount then
-        local same = true
-        for key in pairs(cells) do
-            if not old[key] then
-                same = false
-                break
-            end
-        end
-        if same then
-            return false
-        end
-    end
 
-    for key in pairs(old or {}) do
-        if extensionOwner[key] == field then
-            extensionOwner[key] = nil
-        end
+    for z in pairs(old or {}) do
+        removeFromRow(z, field)
     end
-    if count == 0 then
+    if rows == nil then
         outlines[field] = nil
-    else
-        local size, half = FHFieldMap.size, FHFieldMap:getCellSize() * 0.5
-        local outline = {polygon = base.polygon, minX = base.minX, maxX = base.maxX, minZ = base.minZ, maxZ = base.maxZ,
-            extra = cells, extraCount = count}
-        for key in pairs(cells) do
-            extensionOwner[key] = field
-            local wx, wz = FHFieldMap:toWorld(key % size, math.floor(key / size))
-            outline.minX, outline.maxX = math.min(outline.minX, wx - half), math.max(outline.maxX, wx + half)
-            outline.minZ, outline.maxZ = math.min(outline.minZ, wz - half), math.max(outline.maxZ, wz + half)
-        end
-        outlines[field] = outline
+        return true
     end
-    index = nil
+    for z, spans in pairs(rows) do
+        local row = areaRows[z] or {}
+        for i = 1, #spans, 2 do
+            row[#row + 1], row[#row + 2], row[#row + 3] = spans[i], spans[i + 1], field
+        end
+        areaRows[z] = row
+    end
+    local count, x0, z0, x1, z1 = FHSpans.measure(rows)
+    local half = FHFieldMap:getCellSize() * 0.5
+    local minX, minZ = FHFieldMap:toWorld(x0, z0)
+    local maxX, maxZ = FHFieldMap:toWorld(x1, z1)
+    local outline = {extra = rows, extraCount = count, minX = minX - half, maxX = maxX + half, minZ = minZ - half, maxZ = maxZ + half}
+    if base ~= nil then
+        outline.polygon = base.polygon
+        outline.minX, outline.maxX = math.min(outline.minX, base.minX), math.max(outline.maxX, base.maxX)
+        outline.minZ, outline.maxZ = math.min(outline.minZ, base.minZ), math.max(outline.maxZ, base.maxZ)
+    end
+    outlines[field] = outline
     return true
 end
 
@@ -340,7 +408,7 @@ local function buildIndex(fields)
     index = {}
     indexedFields = #fields
     for _, field in ipairs(fields) do
-        local o = FHUtil.getOutline(field)
+        local o = FHUtil.getBaseOutline(field)
         if o ~= nil then
             for bx = math.floor(o.minX / INDEX_CELL), math.floor(o.maxX / INDEX_CELL) do
                 for bz = math.floor(o.minZ / INDEX_CELL), math.floor(o.maxZ / INDEX_CELL) do
@@ -353,7 +421,7 @@ local function buildIndex(fields)
     end
 end
 
--- With outlineOnly the cells fields cover beyond their outline do not count.
+-- With outlineOnly only the outlines of the map count.
 function FHUtil.getFieldAt(x, z, outlineOnly)
     if x == nil or z == nil or g_fieldManager == nil then
         return nil
@@ -363,17 +431,32 @@ function FHUtil.getFieldAt(x, z, outlineOnly)
     if index == nil or #fields ~= indexedFields then
         buildIndex(fields)
     end
-    local bucket = index[bucketKey(math.floor(x / INDEX_CELL), math.floor(z / INDEX_CELL))] or {}
-    for _, field in ipairs(bucket) do
+    for _, field in ipairs(index[bucketKey(math.floor(x / INDEX_CELL), math.floor(z / INDEX_CELL))] or {}) do
         local o = FHUtil.getBaseOutline(field)
         if o ~= nil and x >= o.minX and x <= o.maxX and z >= o.minZ and z <= o.maxZ and o.polygon:getIsPosInside(x, z) then
             return field
         end
     end
-    if outlineOnly or next(extensionOwner) == nil then
+    if outlineOnly or next(areaRows) == nil then
         return nil
     end
-    return extensionOwner[cellKey(x, z) or -1]
+    return FHUtil.getAreaOwner(FHFieldMap:toCell(x, z))
+end
+
+-- True on field ground, false on anything else (a farmyard, grassland, a
+-- road), nil when the game offers no way to tell.
+function FHUtil.isFieldGround(x, z)
+    local util = FSDensityMapUtil
+    if util == nil or x == nil or z == nil then
+        return nil
+    end
+    if util.getFieldDataAtWorldPosition ~= nil then
+        local isOnField = util.getFieldDataAtWorldPosition(x, 0, z)
+        return isOnField == true
+    elseif util.getIsFieldAtWorldPos ~= nil then
+        return util.getIsFieldAtWorldPos(x, z) == true
+    end
+    return nil
 end
 
 function FHUtil.getFieldId(field)
@@ -386,6 +469,8 @@ end
 function FHUtil.getField(fieldId)
     if fieldId == nil or g_fieldManager == nil then
         return nil
+    elseif FHFieldAreas.isOwnId(fieldId) then
+        return FHFieldAreas:getOwnField(fieldId)
     end
     local field = g_fieldManager.getFieldById ~= nil and g_fieldManager:getFieldById(fieldId) or nil
     if field ~= nil then
@@ -397,6 +482,23 @@ function FHUtil.getField(fieldId)
         end
     end
     return nil
+end
+
+-- Number of a field as players know it. A field made by a player goes by the
+-- number of its farmland, with a letter when that has other fields too: "45b".
+function FHUtil.getFieldLabel(fieldId)
+    local field = FHUtil.getField(fieldId)
+    if field == nil or not field.isOwn then
+        return tostring(fieldId)
+    end
+    local farmlandId = field.farmland ~= nil and field.farmland.id or nil
+    local position = 1
+    for _, other in ipairs(FHUtil.getFields()) do
+        if other ~= field and other.farmland ~= nil and other.farmland.id == farmlandId and (not other.isOwn or other.fieldId < fieldId) then
+            position = position + 1
+        end
+    end
+    return tostring(farmlandId) .. (position > 1 and string.char(96 + math.min(position, 26)) or "")
 end
 
 function FHUtil.getFieldAtPlayer()

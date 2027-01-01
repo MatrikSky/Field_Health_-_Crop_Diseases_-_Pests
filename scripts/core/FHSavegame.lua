@@ -51,17 +51,32 @@ function FHSavegame.save()
     setXMLInt(xmlFile, root .. "#version", FHSavegame.VERSION)
     setXMLInt(xmlFile, root .. "#mapBits", FHFieldMap.BITS)
     FHSettings.save(xmlFile, root .. ".settings")
+    FHWeather:save(xmlFile, root .. ".weather")
 
     local i = 0
     for fieldId, entry in pairs(FHSimulation.fields) do
-        local key = string.format("%s.fields.field(%d)", root, i)
-        setXMLInt(xmlFile, key .. "#id", fieldId)
-        for _, def in ipairs(FHSimulation.ENTRY) do
-            if def.save and entry[def.name] ~= nil then
-                writeValue(xmlFile, key .. "#" .. def.name, def.type, entry[def.name])
-            end
+        if not FHFieldAreas.isOwnId(fieldId) then
+            local key = string.format("%s.fields.field(%d)", root, i)
+            setXMLInt(xmlFile, key .. "#id", fieldId)
+            FHSavegame.writeEntry(xmlFile, key, entry)
+            i = i + 1
         end
-        i = i + 1
+    end
+
+    -- fields made by players; versions before 1.7 do not read this part
+    for index, own in ipairs(FHFieldAreas:listForSaving()) do
+        local key = string.format("%s.ownFields.field(%d)", root, index - 1)
+        setXMLInt(xmlFile, key .. "#id", own.fieldId)
+        setXMLInt(xmlFile, key .. "#farmland", own.farmlandId)
+        setXMLString(xmlFile, key .. "#ground", own.starts)
+        setXMLInt(xmlFile, key .. "#mapSize", FHFieldMap.size)
+        for part, cells in ipairs(own.area) do
+            setXMLString(xmlFile, string.format("%s.area(%d)#cells", key, part - 1), cells)
+        end
+        local entry = FHSimulation:getEntry(own.fieldId)
+        if entry ~= nil then
+            FHSavegame.writeEntry(xmlFile, key, entry)
+        end
     end
 
     i = 0
@@ -76,6 +91,14 @@ function FHSavegame.save()
     saveXMLFile(xmlFile)
     delete(xmlFile)
     FHFieldMap:save(directory)
+end
+
+function FHSavegame.writeEntry(xmlFile, key, entry)
+    for _, def in ipairs(FHSimulation.ENTRY) do
+        if def.save and entry[def.name] ~= nil then
+            writeValue(xmlFile, key .. "#" .. def.name, def.type, entry[def.name])
+        end
+    end
 end
 
 -- Reads an int attribute of the root of the savegame file, nil without data.
@@ -128,6 +151,7 @@ function FHSavegame.load(directory)
 
     local root = FHSavegame.ROOT
     FHSettings.load(xmlFile, root .. ".settings")
+    FHWeather:load(xmlFile, root .. ".weather")
 
     -- entries without a valid id (e.g. edited by hand) are skipped
     local skipped = 0
@@ -138,6 +162,26 @@ function FHSavegame.load(directory)
         end
         local fieldId = getXMLInt(xmlFile, key .. "#id")
         if fieldId ~= nil then
+            FHSimulation.fields[fieldId] = FHSavegame.readEntry(xmlFile, key)
+        else
+            skipped = skipped + 1
+        end
+    end
+
+    for i = 0, math.huge do
+        local key = string.format("%s.ownFields.field(%d)", root, i)
+        if not hasXMLProperty(xmlFile, key) then
+            break
+        end
+        local fieldId, area = getXMLInt(xmlFile, key .. "#id"), {}
+        while getXMLInt(xmlFile, key .. "#mapSize") == FHFieldMap.size do
+            local cells = getXMLString(xmlFile, string.format("%s.area(%d)#cells", key, #area))
+            if cells == nil then
+                break
+            end
+            area[#area + 1] = cells
+        end
+        if FHFieldAreas:restore(fieldId, getXMLInt(xmlFile, key .. "#farmland"), getXMLString(xmlFile, key .. "#ground"), table.concat(area, " ")) then
             FHSimulation.fields[fieldId] = FHSavegame.readEntry(xmlFile, key)
         else
             skipped = skipped + 1

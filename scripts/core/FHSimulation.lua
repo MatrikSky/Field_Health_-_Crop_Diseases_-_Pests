@@ -6,12 +6,14 @@ FHSimulation = {}
 FHSimulation.TUNING = {
     -- field states are unreliable right after loading (ms)
     startupDelay = 5000,
-    seasonWatchInterval = 250,
-    seasonWatchFields = 4,
-    dailyFieldsPerFrame = 2,
+    -- one field is checked for sowing and harvest in this time (ms)
+    seasonWatchInterval = 62.5,
+    seasonWatchMaxFields = 4,
+    dailyFieldsPerFrame = 1,
     -- fields are checked again this long after they were sprayed (ms)
     rescanDelay = 3000,
-    sweepRowsPerFrame = 16,
+    -- protection of larger fields is counted on every second cell
+    countStrideCells = 4000,
     -- days a crop grows before a threat may appear
     minActiveDays = 2,
     -- Crops with many common threats get one more often: the sum of the
@@ -122,6 +124,7 @@ function FHSimulation:load()
     self.farmThreats = {}
     self.dailyQueue = {}
     self.rescans = {}
+    self.rescanJob = nil
     self.sweepJob = nil
     self.startupTimer = FHSimulation.TUNING.startupDelay
     self.watchTimer = 0
@@ -150,6 +153,7 @@ function FHSimulation:unload()
     self.fields = nil
     self.dailyQueue = {}
     self.rescans = {}
+    self.rescanJob = nil
 end
 
 function FHSimulation:getEntry(fieldId)
@@ -188,6 +192,8 @@ function FHSimulation:update(dt)
     if self.startupTimer > 0 then
         self.startupTimer = self.startupTimer - dt
         return
+    elseif not FHFieldAreas:isReady() then
+        return
     end
     self:watchSeasons(dt)
     self:runDailyQueue()
@@ -202,6 +208,10 @@ end
 -- Detects sowing and harvest; returns the entry and the field snapshot.
 function FHSimulation:checkSeason(field)
     local fieldId = FHUtil.getFieldId(field)
+    if field.isOwn and FHFieldAreas:getOwnField(fieldId) ~= field then
+        -- given up since it was queued
+        return nil
+    end
     local known = fieldId ~= nil and self:getEntry(fieldId) or nil
     local seasonCrop = known ~= nil and known.cropActive and known.cropFruitName or nil
     local snapshot = fieldId ~= nil and FHRisk.getFieldSnapshot(field, seasonCrop) or nil
@@ -299,6 +309,7 @@ end
 function FHSimulation:resetSeasonState(field, entry, keep)
     keep = keep or {}
     entry.damagedArea = 0
+    self:dropCount(FHUtil.getFieldId(field))
     for _, category in ipairs(FHThreats.CATEGORIES) do
         local slot = FHSimulation.SLOT[category]
         self:clearThreat(entry, category)
@@ -318,14 +329,14 @@ function FHSimulation:resetSeasonState(field, entry, keep)
 end
 
 function FHSimulation:watchSeasons(dt)
-    self.watchTimer = self.watchTimer - dt
-    if self.watchTimer > 0 then
-        return
-    end
-    self.watchTimer = FHSimulation.TUNING.seasonWatchInterval
-
-    local fields = g_fieldManager:getFields() or {}
-    for _ = 1, math.min(FHSimulation.TUNING.seasonWatchFields, #fields) do
+    local tuning = FHSimulation.TUNING
+    local fields = FHUtil.getFields()
+    -- with long frames several fields, so the whole map takes the same time
+    self.watchTimer = math.max(self.watchTimer - dt, -tuning.seasonWatchInterval * (tuning.seasonWatchMaxFields - 1))
+    local checked = 0
+    while self.watchTimer <= 0 and checked < #fields do
+        self.watchTimer = self.watchTimer + tuning.seasonWatchInterval
+        checked = checked + 1
         if self.watchIndex > #fields then
             self.watchIndex = 1
         end
@@ -358,7 +369,7 @@ function FHSimulation:onDayChanged()
 end
 
 function FHSimulation:queueDay()
-    for _, field in ipairs(g_fieldManager:getFields() or {}) do
+    for _, field in ipairs(FHUtil.getFields()) do
         table.insert(self.dailyQueue, field)
     end
 end
@@ -390,9 +401,10 @@ end
 
 function FHSimulation:updateRisk(entry, snapshot)
     local evaluations = {}
+    local work = snapshot ~= nil and snapshot.isActiveCrop and FHRisk.getFieldWork(snapshot, entry) or nil
     for _, category in ipairs(FHThreats.CATEGORIES) do
         local slot = FHSimulation.SLOT[category]
-        local evaluation = FHRisk.evaluateCategory(snapshot, entry, category)
+        local evaluation = FHRisk.evaluateCategory(snapshot, entry, category, work)
         entry[slot.risk] = evaluation.multiplier
         entry[slot.cause] = evaluation.mainCause
         evaluations[category] = evaluation
@@ -406,9 +418,20 @@ function FHSimulation:processDay(field)
         return
     end
 
+    -- sprayed moments ago: the day needs the protection of now
+    local fieldId = FHUtil.getFieldId(field)
+    local isBeingSprayed = self.rescans[fieldId] ~= nil
+    local isBeingCounted = self:dropCount(fieldId)
+    if isBeingSprayed or isBeingCounted then
+        self:rescan(fieldId)
+    end
+
     entry.activeDays = entry.activeDays + 1
     local evaluations = self:updateRisk(entry, snapshot)
-    self:expireProtection(field, entry)
+    if not isBeingSprayed then
+        -- spraying that goes on over midnight does not lose its first half
+        self:expireProtection(field, entry)
+    end
 
     -- only fields of player farms get threats
     if not FHUtil.isPlayerField(field) then
@@ -519,16 +542,16 @@ function FHSimulation:buildPressure(field, entry, snapshot, category, evaluation
     entry[slot.used] = true
     local fieldId = FHUtil.getFieldId(field)
     if self:getProtection(entry, category) >= FHSettings.get("protectionThreshold") then
-        FHUtil.trace("field %s: %s infection stopped by spraying", tostring(fieldId), category)
+        FHUtil.trace("field %s: %s infection stopped by spraying", FHUtil.getFieldLabel(fieldId), category)
         return
     end
     if self:isGracePeriod() then
-        FHUtil.trace("field %s: %s infection skipped in the calm start of the game", tostring(fieldId), category)
+        FHUtil.trace("field %s: %s infection skipped in the calm start of the game", FHUtil.getFieldLabel(fieldId), category)
         return
     end
     local farmId = FHUtil.getOwnerFarmId(field)
     if not self:farmMayGetThreat(farmId) then
-        FHUtil.trace("field %s: %s infection skipped by the farm limit", tostring(fieldId), category)
+        FHUtil.trace("field %s: %s infection skipped by the farm limit", FHUtil.getFieldLabel(fieldId), category)
         return
     end
     local threat = FHRisk.pickCandidate(hazards)
@@ -745,14 +768,28 @@ function FHSimulation:expireProtection(field, entry)
         return
     end
     local days = math.max(1, math.floor(periods * FHUtil.getDaysPerPeriod() + 0.5))
+    local isReported = false
     for _, category in ipairs(FHThreats.CATEGORIES) do
         local slot = FHSimulation.SLOT[category]
         if entry[slot.sprayDay] ~= nil and FHUtil.getDay() - entry[slot.sprayDay] >= days then
+            local wasProtected = self:getProtection(entry, category) >= FHSettings.get("protectionThreshold")
             FHFieldMap:removeProtection(field, category)
             entry[slot.protection] = 0
             entry[slot.sprayDay] = nil
+            -- with one spray for both kinds one reminder is enough
+            if wasProtected and not (isReported and FHSettings.isOn("oneSpray")) and self:canGetNewThreat(field, entry, category) then
+                self:alert(field, entry, nil, category == "pest" and "expiredPest" or "expiredDisease")
+                isReported = true
+            end
         end
     end
+end
+
+-- True while a new threat of the category may still come this season, so
+-- spraying the field again makes sense.
+function FHSimulation:canGetNewThreat(field, entry, category)
+    return FHSettings.isCategoryOn(category) and FHUtil.isPlayerField(field) and entry.cropActive and not entry.stageProtected
+        and not entry[FHSimulation.SLOT[category].used] and #FHThreats.forCrop(entry.cropFruitName, category) > 0
 end
 
 function FHSimulation:farmMayGetThreat(farmId)
@@ -785,7 +822,6 @@ function FHSimulation:getSprayMargin()
     return math.max(0.75, FHFieldMap:getCellSize() * 0.25)
 end
 
--- Every active sprayer section with insecticide or fungicide ends here.
 -- Kinds of threats a liquid of the category treats: its own, or both with
 -- the setting "one spray for both".
 function FHSimulation.getTreatedCategories(category)
@@ -805,6 +841,7 @@ function FHSimulation.treatsActiveCategory(category)
     return false
 end
 
+-- Every active sprayer section with insecticide or fungicide ends here.
 function FHSimulation:onSprayed(workArea, category)
     if self.fields == nil then
         return
@@ -825,34 +862,97 @@ function FHSimulation:onSprayed(workArea, category)
     end
 end
 
+-- Counts one field after the other, each spread over several frames.
 function FHSimulation:runRescans(dt)
+    local due = nil
     for fieldId, remaining in pairs(self.rescans) do
         remaining = remaining - dt
-        if remaining <= 0 then
-            self.rescans[fieldId] = nil
-            self:rescan(fieldId)
-        else
-            self.rescans[fieldId] = remaining
+        self.rescans[fieldId] = remaining
+        if remaining <= 0 and (due == nil or remaining < self.rescans[due]) then
+            due = fieldId
+        end
+    end
+    if self.rescanJob == nil and due ~= nil then
+        self.rescans[due] = nil
+        self.rescanJob = self:startRescan(due)
+    end
+    while self.rescanJob ~= nil and FHUtil.hasFrameWork() do
+        local done, work = FHFieldMap:runCount(self.rescanJob.count)
+        FHUtil.useFrameWork(work)
+        if done then
+            local job = self.rescanJob
+            self.rescanJob = nil
+            self.rescanJob = self:finishRescan(job)
         end
     end
 end
 
--- Protection share, risk and threat states of a field from the field map.
+-- Protection share, risk and threat states of a field from the field map, at once.
 function FHSimulation:rescan(fieldId)
+    local job = self:startRescan(fieldId)
+    while job ~= nil do
+        repeat
+            local done = FHFieldMap:runCount(job.count)
+        until done
+        job = self:finishRescan(job)
+    end
+end
+
+-- The cells of a field were changed, so a count of it that is under way would
+-- end with numbers of before. Returns true when there was one.
+function FHSimulation:dropCount(fieldId)
+    if self.rescanJob == nil or self.rescanJob.fieldId ~= fieldId then
+        return false
+    end
+    self.rescanJob = nil
+    return true
+end
+
+local function isGround(x, z)
+    return FHUtil.isFieldGround(x, z) ~= false
+end
+
+function FHSimulation:startRescan(fieldId)
     local field = FHUtil.getField(fieldId)
     local entry = self:getEntry(fieldId)
     if field == nil or entry == nil or not entry.cropActive then
-        return
+        return nil
+    end
+    -- on a split field only the parts with the crop of the season count,
+    -- otherwise all field ground: not a farmyard built on a part of the field
+    local filter = FHRisk.isMixedField(field, entry.cropFruitName) and self:getCropFilter(entry) or nil
+    local stride = (filter ~= nil or FHFieldMap:countFieldCells(field) > FHSimulation.TUNING.countStrideCells) and 2 or 1
+    return {fieldId = fieldId, field = field, entry = entry, revision = FHFieldMap.revision,
+        count = FHFieldMap:newCount(field, filter or isGround, stride)}
+end
+
+-- Returns the job again when it has to go on.
+function FHSimulation:finishRescan(job)
+    local field, entry, count = job.field, job.entry, job.count
+    if self:getEntry(job.fieldId) ~= entry or not entry.cropActive then
+        return nil
+    end
+    if count.cells == 0 and count.isCounted ~= nil then
+        -- nothing of the crop was met: all cells count
+        job.count = FHFieldMap:newCount(field)
+        return job
+    elseif count.cells == 0 then
+        -- an own field whose area is not known yet: nothing can be said about it
+        return nil
     end
 
-    -- on a split field only the parts with the crop of the season count
-    local filter = FHRisk.isMixedField(field, entry.cropFruitName) and self:getCropFilter(entry) or nil
-    entry.diseaseProtection, entry.pestProtection = FHFieldMap:getCoverage(field, filter, 2)
+    entry.diseaseProtection = count.cells > 0 and count.disease / count.cells or 0
+    entry.pestProtection = count.cells > 0 and count.pest / count.cells or 0
     self:updateRisk(entry, FHRisk.getFieldSnapshot(field, entry.cropFruitName))
+    -- cells written while the field was counted may be missing
+    local isExact = FHFieldMap.revision == job.revision
+    if isExact and FHFieldMap.threatRows ~= nil then
+        FHFieldMap.threatRows[field] = count.rows
+    end
     for _, category in ipairs(FHThreats.CATEGORIES) do
         local threat = self:getActiveThreat(entry, category)
         if threat ~= nil then
-            local state = FHFieldMap:inspect(field, threat.id)
+            local state = isExact and count.threats[threat.id] or FHFieldMap:inspect(field, threat.id)
             if state.infected == 0 then
                 self:clearThreat(entry, category)
             else
@@ -860,10 +960,70 @@ function FHSimulation:rescan(fieldId)
             end
         end
     end
+    return nil
+end
+
+---------------------------------------------------------------------------
+-- Fields that change their area (FHFieldAreas)
+---------------------------------------------------------------------------
+
+-- New parts are not sprayed yet, so the protection is counted again.
+function FHSimulation:onFieldAreaChanged(field)
+    local fieldId = FHUtil.getFieldId(field)
+    local entry = g_server ~= nil and self:getEntry(fieldId) or nil
+    if fieldId ~= nil and entry ~= nil and entry.cropActive then
+        self:dropCount(fieldId)
+        self.rescans[fieldId] = self.rescans[fieldId] or FHSimulation.TUNING.rescanDelay
+    end
+end
+
+function FHSimulation:forgetField(fieldId)
+    if self.fields ~= nil then
+        self.fields[fieldId] = nil
+        self.rescans[fieldId] = nil
+    end
+end
+
+-- A field grew together with another one that disappears: its threats stay
+-- unless the field has one of that kind already. The season of a growing crop
+-- goes before bare ground, whichever field is larger.
+function FHSimulation:takeOverField(fieldId, otherId)
+    local entry, other = self:getEntry(fieldId), self:getEntry(otherId)
+    if other == nil then
+        return
+    elseif entry == nil or (other.cropActive and not entry.cropActive) then
+        self.fields[fieldId] = other
+        return
+    end
+    for _, category in ipairs(FHThreats.CATEGORIES) do
+        local slot = FHSimulation.SLOT[category]
+        if entry.cropActive and other.cropActive and entry.cropFruitName == other.cropFruitName and entry[slot.key] == nil and other[slot.key] ~= nil then
+            for _, name in ipairs({slot.key, slot.state, slot.stageDays, slot.used}) do
+                entry[name] = other[name]
+            end
+        end
+    end
+    entry.damagedArea = (entry.damagedArea or 0) + (other.damagedArea or 0)
+end
+
+-- Threat cells the entry of the field knows nothing about are healed.
+function FHSimulation:healForeignThreats(field)
+    local entry, ids = self:getEntry(FHUtil.getFieldId(field)), {}
+    for _, category in ipairs(FHThreats.CATEGORIES) do
+        local threat = entry ~= nil and self:getActiveThreat(entry, category) or nil
+        if threat ~= nil then
+            ids[threat.id] = true
+        end
+    end
+    FHFieldMap:keepThreats(field, ids)
 end
 
 function FHSimulation:runSweep()
     if self.sweepJob == nil then
+        return
+    elseif #FHFieldAreas.hidden > 0 then
+        -- own fields that are switched off keep their cells
+        self.sweepJob = nil
         return
     end
     -- threat cells of fields without a known threat are leftovers
@@ -871,25 +1031,37 @@ function FHSimulation:runSweep()
         local entry = self:getEntry(FHUtil.getFieldId(field))
         return entry ~= nil and entry.cropActive and (entry.diseaseKey ~= nil or entry.pestKey ~= nil) and FHUtil.isPlayerField(field)
     end
-    if FHFieldMap:sweep(self.sweepJob, FHSimulation.TUNING.sweepRowsPerFrame, isInfected) then
-        self.sweepJob = nil
+    while self.sweepJob ~= nil and FHUtil.hasFrameWork() do
+        if FHFieldMap:sweep(self.sweepJob, 1, isInfected) then
+            self.sweepJob = nil
+        end
+        FHUtil.useFrameWork(FHFieldMap.size)
     end
+end
+
+-- Whether the crop of a field can get threats of a category at all (cotton
+-- has no diseases, grass has neither).
+function FHSimulation.needsProtection(entry, category)
+    return FHSettings.isCategoryOn(category) and #FHThreats.forCrop(entry.cropFruitName, category) > 0
 end
 
 -- AI helpers spray while the field is not protected yet (preventive) or
 -- while threats of the category remain in the area.
 function FHSimulation:isSprayNeeded(sx, sz, wx, wz, hx, hz, category)
-    local field = FHUtil.getFieldAt((wx + hx) * 0.5, (wz + hz) * 0.5)
+    local x, z = (wx + hx) * 0.5, (wz + hz) * 0.5
+    local field = FHUtil.getFieldAt(x, z)
     local entry = self:getEntry(FHUtil.getFieldId(field))
-    if field ~= nil and entry == nil then
-        -- not looked at yet (right after loading): the game decides
+    if entry == nil and (field ~= nil or FHUtil.isFieldGround(x, z)) then
+        -- not looked at yet (right after loading, or field ground just made by
+        -- a player): the game decides
         return nil
     end
     if entry == nil or not entry.cropActive or entry.stageProtected then
         return false
     end
     for _, kind in ipairs(FHSimulation.getTreatedCategories(category)) do
-        if FHSettings.isCategoryOn(kind) and (self:getProtection(entry, kind) < FHSettings.get("protectionThreshold")
+        if FHSettings.isCategoryOn(kind) and ((FHSimulation.needsProtection(entry, kind)
+            and self:getProtection(entry, kind) < FHSettings.get("protectionThreshold"))
             or FHFieldMap:countThreatsInArea(sx, sz, wx, wz, hx, hz, kind) > 0) then
             return true
         end
@@ -897,17 +1069,40 @@ function FHSimulation:isSprayNeeded(sx, sz, wx, wz, hx, hz, category)
     return false
 end
 
--- Lowest protection of the growing fields of a farmland, nil without crops.
+-- State of a growing field for the overview on the map.
+FHSimulation.STATUS = {fine = 1, unprotected = 2, threat = 3}
+
+function FHSimulation:getFieldStatus(entry)
+    local status = FHSimulation.STATUS.fine
+    for _, category in ipairs(FHThreats.CATEGORIES) do
+        if FHSettings.isCategoryOn(category) then
+            if self:getActiveThreat(entry, category) ~= nil then
+                return FHSimulation.STATUS.threat
+            elseif not entry.stageProtected and FHSimulation.needsProtection(entry, category)
+                and self:getProtection(entry, category) < FHSettings.get("protectionThreshold") then
+                status = FHSimulation.STATUS.unprotected
+            end
+        end
+    end
+    return status
+end
+
+-- Lowest protection of the growing fields of a farmland, nil without crops
+-- that can get threats. Crops without threats of a category leave it out.
 function FHSimulation:getFarmlandProtection(farmlandId)
     local disease, pest, found = 1, 1, false
-    for _, field in ipairs(g_fieldManager:getFields() or {}) do
+    for _, field in ipairs(FHUtil.getFields()) do
         if field.farmland ~= nil and field.farmland.id == farmlandId then
             local entry = self:getEntry(FHUtil.getFieldId(field))
-            if entry ~= nil and entry.cropActive then
+            if entry ~= nil and entry.cropActive and FHThreats.canGetThreats(entry.cropFruitName) then
                 found = true
                 if not entry.stageProtected then
-                    disease = math.min(disease, entry.diseaseProtection or 0)
-                    pest = math.min(pest, entry.pestProtection or 0)
+                    if FHSimulation.needsProtection(entry, "disease") then
+                        disease = math.min(disease, entry.diseaseProtection or 0)
+                    end
+                    if FHSimulation.needsProtection(entry, "pest") then
+                        pest = math.min(pest, entry.pestProtection or 0)
+                    end
                 end
             end
         end
@@ -922,6 +1117,11 @@ end
 -- Alerts
 ---------------------------------------------------------------------------
 
+-- Alerts about a protection that ended, with its category; all others are
+-- about a threat.
+FHSimulation.EXPIRED_KINDS = {expiredDisease = "disease", expiredPest = "pest"}
+FHSimulation.PRODUCT_TEXT = {disease = "fh_fillType_fungicide", pest = "fh_fillType_insecticide"}
+
 function FHSimulation:alert(field, entry, threat, kind)
     if not FHSettings.isOn("notifications") then
         return
@@ -929,7 +1129,7 @@ function FHSimulation:alert(field, entry, threat, kind)
     local message = {
         kind = kind,
         fieldId = FHUtil.getFieldId(field),
-        threatKey = threat.key,
+        threatKey = threat ~= nil and threat.key or nil,
         fruitName = entry.cropFruitName,
         farmId = FHUtil.getOwnerFarmId(field)
     }
@@ -944,14 +1144,17 @@ function FHSimulation:showAlert(message)
     if g_currentMission == nil or (message.farmId ~= nil and FHUtil.getLocalFarmId() ~= message.farmId) then
         return
     end
-    local threat = FHThreats.get(message.threatKey)
-    if threat == nil then
+    local label, crop = FHUtil.getFieldLabel(message.fieldId), FHUtil.getCropTitle(message.fruitName)
+    local threat, expired = FHThreats.get(message.threatKey), FHSimulation.EXPIRED_KINDS[message.kind]
+    local text = nil
+    if expired ~= nil then
+        text = string.format(FHUtil.text("fh_alert_" .. message.kind), label, crop, FHUtil.text(FHSimulation.PRODUCT_TEXT[expired]))
+    elseif threat ~= nil then
+        local textKey = ({severe = "fh_alert_severe", neighbour = "fh_alert_neighbour"})[message.kind] or "fh_alert_new"
+        text = string.format(FHUtil.text(textKey), label, crop, FHUtil.text(threat.key), FHUtil.text(FHSimulation.PRODUCT_TEXT[threat.category]))
+    else
         return
     end
-    local textKey = ({severe = "fh_alert_severe", neighbour = "fh_alert_neighbour"})[message.kind] or "fh_alert_new"
-    local product = threat.category == "pest" and "fh_fillType_insecticide" or "fh_fillType_fungicide"
-    local text = string.format(FHUtil.text(textKey), tostring(message.fieldId), FHUtil.getCropTitle(message.fruitName),
-        FHUtil.text(threat.key), FHUtil.text(product))
     -- in the panel of the tips, which stays until the player closes it (the
     -- small notification of the game was easy to miss), unless the player
     -- chose the small notification or no alerts at all
@@ -977,7 +1180,7 @@ function FHSimulation:forceThreat(fieldId, threatKey, severity)
     if field == nil then
         return "Unknown field: " .. tostring(fieldId)
     elseif entry == nil or not entry.cropActive then
-        return "Field " .. tostring(fieldId) .. " has no growing crop"
+        return "Field " .. FHUtil.getFieldLabel(fieldId) .. " has no growing crop"
     elseif threat == nil then
         return "Unknown threat: " .. tostring(threatKey) .. " (see fhList)"
     end
@@ -988,7 +1191,9 @@ function FHSimulation:forceThreat(fieldId, threatKey, severity)
         FHFieldMap:removeThreat(field, previous.id)
     end
     severity = FHUtil.clamp(tonumber(severity) or 1, 1, FHThreats.MAX_SEVERITY)
+    FHFieldMap.cropFilter = self:getCropFilter(entry)
     local placed = self:placeOutbreak(field, threat, severity)
+    FHFieldMap.cropFilter = nil
     if placed <= 0 then
         self:clearThreat(entry, threat.category)
         return "Could not place the threat (is the field sprayed against it?)"
@@ -998,7 +1203,7 @@ function FHSimulation:forceThreat(fieldId, threatKey, severity)
     entry[slot.state] = severity
     entry[slot.stageDays] = 0
     entry[slot.used] = true
-    return string.format("Field %d: %s, severity %d, %d cells", fieldId, threat.key, severity, placed)
+    return string.format("Field %s: %s, severity %d, %d cells", FHUtil.getFieldLabel(fieldId), threat.key, severity, placed)
 end
 
 function FHSimulation:clearFieldThreats(fieldId)
@@ -1010,5 +1215,5 @@ function FHSimulation:clearFieldThreats(fieldId)
     FHFieldMap:removeThreat(field, nil)
     self:clearThreat(entry, "disease")
     self:clearThreat(entry, "pest")
-    return "Field " .. tostring(fieldId) .. ": threats removed"
+    return "Field " .. FHUtil.getFieldLabel(fieldId) .. ": threats removed"
 end

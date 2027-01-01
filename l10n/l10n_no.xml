@@ -236,7 +236,7 @@
         <text name="fh_setting_farmLimit" text="Grense for trusler per gård" />
         <text name="fh_setting_farmLimit_desc" text="Høyeste antall nye trusler på alle åkrene til gården din per spillår. Ubegrenset – hver åker har sin egen sjanse. Velg for eksempel 1 eller 2 hvis du har mange åkre og vil at sykdommer og skadedyr skal være sjeldne." />
         <text name="fh_setting_notifications" text="Varsler om trusler" />
-        <text name="fh_setting_notifications_desc" text="Viser en melding når en sykdom eller skadedyr viser seg på åkeren din, og når en trussel blir alvorlig og begynner å ødelegge avlingen. Meldingen nevner åkeren, veksten, trusselen og middelet det skal sprøytes med." />
+        <text name="fh_setting_notifications_desc" text="Viser en melding når en sykdom eller skadedyr viser seg på åkeren din, når en trussel blir alvorlig og begynner å ødelegge avlingen, og når vernet av en åker er over. Meldingen nevner åkeren, veksten, trusselen og middelet det skal sprøytes med." />
         <text name="fh_set_on" text="På" />
         <text name="fh_set_off" text="Av" />
         <text name="fh_set_none" text="Ingen" />
@@ -299,26 +299,30 @@ Modden er realistisk, men tilgivende for avslappet spilling: en trussel dekker a
         <text name="fh_help_intro_06" text="Standardverdier. Administratoren kan endre hver av dem i innstillingene (siste kolonne)." />
         <text name="fh_help_intro_08" text="Hvor du sjekker åkrene dine" />
         <text name="fh_help_intro_09" text="– Boksen «Sykdommer og skadedyr» nederst til høyre (mens du er på en åker): trusler og stadiet deres, risikoen og hovedårsaken, åkerens vern, ødelagt avling.
-– Kart (ESC &gt; Kart &gt; Plantevern): fem lag – vern, sykdommer, skadedyr, sykdomstyper og skadedyrtyper.
+– Kart (ESC &gt; Kart &gt; Plantevern): seks lag – vern, sykdommer, skadedyr, sykdomstyper, skadedyrtyper og en åkeroversikt.
 – Minikart: bytt lag med venstre Alt + \.
-– Varsler: om en ny trussel, om det alvorlige stadiet og om en trussel som kom fra en naboåker. De vises i panelet nederst på skjermen og blir stående til du lukker dem med venstre museknap.
+– Varsler: om en ny trussel, om det alvorlige stadiet, om en trussel som kom fra en naboåker, og om at vernet er slutt når sprøytingen ikke virker helt til innhøsting. De vises i panelet nederst på skjermen og blir stående til du lukker dem med venstre museknap.
 En syk vekst ser normal ut i spillet, så trusler ser du bare disse stedene og ikke på plantene. Korte tips nederst på skjermen viser deg vei steg for steg (du kan slå dem av i innstillingene)." />
         <text name="fh_help_origin" text="Hvor truslene kommer fra" />
         <text name="fh_help_origin_01" text="Hver spilleråker med en voksende avling kan få høyst én sykdom og én sort skadedyr per sesong. NPC-åkre, poppel og fangvekster får aldri trusler; eng, gress, kløver og luserne bare når det er slått på i innstillingene. Bananer og kaffe fra DLC-en Beans &amp; Alpacas har egne sykdommer i DLC-en, så modden lar dem være.
 En trussel dukker ikke opp på en tilfeldig dag. Hver dag regner modden ut smittepresset på åkeren og legger det til summen av dagene før. Ved starten av sesongen får åkeren en tilfeldig motstandsgrense – når summen av presset passerer den, blir åkeren smittet. Derfor dukker en trussel opp tidlig én sesong, sent en annen og ikke i det hele tatt en tredje. Admin kan også slå av trusler for utvalgte vekster i delen «Vekster» i innstillingene." />
-        <text name="fh_help_origin_02" text="Hva som driver presset" />
-        <text name="fh_help_origin_03" text="1. Grunnsjansen fra innstillingene – som standard 15 % for en sykdom og 10 % for skadedyr over en sesong.
+        <text name="fh_help_origin_02" text="Hvilke åkrer teller" />
+        <text name="fh_help_origin_03" text="– Kartets åkrer. En bit som i spillet er lagt til ved siden av en åker på samme jordstykke, hører til den åkeren så lenge det vokser noe på den.
+– Åkrer anlagt fra bunnen av, borte fra kartets åkrer: åkerjord på jordstykket ditt, minst 0,05 ha. Modden finner dem selv etter en stund og gir dem nummeret til jordstykket («45», eller «45b» når det er flere åkrer der). Sesongen til en slik åker telles fra dagen modden fant den. Administratoren kan slå dem av med innstillingen «Åkrer anlagt av spillere».
+– Vingårder og olivenlunder, smale striper (opptil omtrent 8 m) og steder uten åkerjord teller ikke, f.eks. et gårdstun bygd på en del av en åker. Der er det verken trusler eller infoboks, og for å verne åkeren holder det å sprøyte resten." />
+        <text name="fh_help_origin_04" text="Hva som driver presset" />
+        <text name="fh_help_origin_05" text="1. Grunnsjansen fra innstillingene – som standard 15 % for en sykdom og 10 % for skadedyr over en sesong.
 2. Åkerens risiko, altså hvordan du driver den: gjødsling, jordarbeiding, vekstskifte og ugress (siden «Slik driver du»).
 3. Hvor vanlig trusselen er – vanlige sykdommer og skadedyr dukker opp mye oftere enn sjeldne (sidene «Sykdommer» og «Skadedyr»).
 4. Tiden av året og utviklingsstadiet – utenfor sin tid angriper en trussel ikke i det hele tatt (siden «Årstider og utviklingsstadier»).
 5. Været de siste dagene – regn hjelper soppsykdommer, varme og tørke hjelper de fleste skadedyr (siden «Vær»)." />
-        <text name="fh_help_origin_04" text="Sjanse per sesong" />
-        <text name="fh_help_origin_05" text="Slik endrer åkerens risiko sjansen for en trussel over hele sesongen med standardinnstillingene:" />
-        <text name="fh_help_origin_07" text="Tabellen gjelder en vekst med et gjennomsnittlig antall trusler som vokser gjennom hele tiden deres. Vekster som angripes av mange vanlige sykdommer eller skadedyr, får dem oftere (opptil 1,4 ganger), vekster med få trusler sjeldnere (ned til 0,5 ganger):" />
-        <text name="fh_help_origin_09" text="Hvilken trussel som dukker opp" />
-        <text name="fh_help_origin_10" text="Når en smitte skjer, velger modden en av truslene som kan angripe veksten den dagen. Sjansen for hver står i forhold til presset den dagen: hvor vanlig den er ganger åkerens risiko, tiden av året og været. Eksempel: på hvete i mai i regnvær dukker hvetebladprikk eller mjøldogg oftest opp, mens svartrust, som er sjelden og liker varme, nesten aldri gjør det." />
-        <text name="fh_help_origin_11" text="Sprøyting før smitten" />
-        <text name="fh_help_origin_12" text="Hvis åkeren i smitteøyeblikket er sprøytet med riktig middel på minst 90 % av arealet, mislykkes smitten, og åkeren får ingen trussel av den typen denne sesongen. Med mindre dekning kan trusselen dukke opp, men bare på de delene som ikke ble sprøytet. Du trenger likevel ikke sprøyte på forhånd: sprøyting etter varselet holder også, fordi avlingen først dør i det alvorlige stadiet." />
+        <text name="fh_help_origin_06" text="Sjanse per sesong" />
+        <text name="fh_help_origin_07" text="Slik endrer åkerens risiko sjansen for en trussel over hele sesongen med standardinnstillingene:" />
+        <text name="fh_help_origin_09" text="Tabellen gjelder en vekst med et gjennomsnittlig antall trusler som vokser gjennom hele tiden deres. Vekster som angripes av mange vanlige sykdommer eller skadedyr, får dem oftere (opptil 1,4 ganger), vekster med få trusler sjeldnere (ned til 0,5 ganger):" />
+        <text name="fh_help_origin_11" text="Hvilken trussel som dukker opp" />
+        <text name="fh_help_origin_12" text="Når en smitte skjer, velger modden en av truslene som kan angripe veksten den dagen. Sjansen for hver står i forhold til presset den dagen: hvor vanlig den er ganger åkerens risiko, tiden av året og været. Eksempel: på hvete i mai i regnvær dukker hvetebladprikk eller mjøldogg oftest opp, mens svartrust, som er sjelden og liker varme, nesten aldri gjør det." />
+        <text name="fh_help_origin_13" text="Sprøyting før smitten" />
+        <text name="fh_help_origin_14" text="Hvis åkeren i smitteøyeblikket er sprøytet med riktig middel på minst 90 % av arealet, mislykkes smitten, og åkeren får ingen trussel av den typen denne sesongen. Med mindre dekning kan trusselen dukke opp, men bare på de delene som ikke ble sprøytet. Du trenger likevel ikke sprøyte på forhånd: sprøyting etter varselet holder også, fordi avlingen først dør i det alvorlige stadiet." />
         <text name="fh_help_timing" text="Årstider og utviklingsstadier" />
         <text name="fh_help_timing_01" text="Hver sykdom og hvert skadedyr har sin tid: det angriper bare i visse måneder og bare i visse utviklingsstadier av veksten. Innenfor den tiden har det en topp, da det er farligst. Utenfor sin tid dukker en trussel ikke opp i det hele tatt – den kan heller ikke komme fra en naboåker." />
         <text name="fh_help_timing_02" text="Utviklingsstadier" />
@@ -356,7 +360,7 @@ En trussel dukker ikke opp på en tilfeldig dag. Hver dag regner modden ut smitt
 – Soppmiddel verner ikke mot skadedyr, og insektmiddel ikke mot sykdommer. Fullt vern krever begge. Med innstillingen «Én sprøyting for alt» holder ett av dem.
 – Glemte kiler og vendeteiger teller: under 90 % dekning kan en trussel dukke opp på usprøytede striper.
 – Midlene gjødsler ikke og dreper ikke ugress.
-– Med kortere vern fra sprøyting (innstilling) slutter vernet av hele åkeren så lenge etter den siste sprøytingen." />
+– Med kortere vern fra sprøyting (innstilling) slutter vernet av hele åkeren så lenge etter den siste sprøytingen. Da får du et varsel." />
         <text name="fh_help_map" text="Kart og åkerinfo" />
         <text name="fh_help_map_01" text="Åkerinfoboksen" />
         <text name="fh_help_map_02" text="Mens du er på en åker, viser boksen «Sykdommer og skadedyr» nederst til høyre, ved siden av spillets åkerinfo:
@@ -364,17 +368,18 @@ En trussel dukker ikke opp på en tilfeldig dag. Hver dag regner modden ut smitt
 – Sykdomsrisiko og Skadedyrrisiko: lav, normal, forhøyet eller høy, og fra forhøyet også hovedårsaken,
 – Sykdomsvern og Skadedyrvern: hvor mye av åkeren som er sprøytet,
 – et tips om hvilket middel som bekjemper trusselen.
-– Ødelagt avling: hvor mye avling det alvorlige stadiet har ødelagt denne sesongen (areal og andel av åkeren)." />
+– Ødelagt avling: hvor mye avling det alvorlige stadiet har ødelagt denne sesongen (areal og andel av åkeren).
+Hver spiller velger i innstillingene («Størrelse på åkerboksen») om boksen er full, kort (bare trusler og vern) eller slått av." />
         <text name="fh_help_map_03" text="Kart" />
-        <text name="fh_help_map_04" text="Velg siden «Plantevern» i ESC &gt; Kart. Under tittelen bytter en annen velger med piler mellom fem lag. Et klikk på et punkt i tegnforklaringen skjuler det på kartet. Bare åkre på gården din med en voksende avling vises. Klikk på et jordstykke for å se truslene og vernet på åkrene der. Åkre med en vekst som ikke kan få trusler (f.eks. eng, gress og fangvekster eller en vekst som er slått av i innstillingene) vises ikke, og på en åker delt mellom flere vekster ser du bare delen med sesongens vekst." />
+        <text name="fh_help_map_04" text="Velg siden «Plantevern» i ESC &gt; Kart. Under tittelen bytter en annen velger med piler mellom seks lag. Et klikk på et punkt i tegnforklaringen skjuler det på kartet. Bare åkre på gården din med en voksende avling vises. Klikk på et jordstykke for å se truslene og vernet på åkrene der. Åkre med en vekst som ikke kan få trusler (f.eks. eng, gress og fangvekster eller en vekst som er slått av i innstillingene) vises ikke, og på en åker delt mellom flere vekster ser du bare delen med sesongens vekst. Laget «Åkeroversikt» viser hver åker i én farge og lister opp åkrene dine under tegnforklaringen, de som haster mest først. Et klikk på en åker i listen flytter kartet dit." />
         <text name="fh_help_map_06" text="Fargene til trusseltypene" />
         <text name="fh_help_map_08" text="Minikart" />
-        <text name="fh_help_map_09" text="Venstre Alt + \ bytter laget på minikartet: vern, sykdommer, skadedyr og ingen lag. Du kan endre tastene under spillet i ESC &gt; Innstillinger &gt; Kontroller, punktet «Field Health – plantevernlag på minikartet» (hovedmenyen viser ikke taster for modder, fordi modder lastes med lagringen). Når du sitter i en traktor med motoren i gang og en sprøyte med soppmiddel eller insektmiddel, og minikartets lag er slått av, slås vernlaget på av seg selv og forsvinner noen sekunder etter at du slår av motoren eller går ut av traktoren. Trykker du på tasten i mellomtiden, blir valget ditt stående. Hvert trykk på tasten viser lagets navn på skjermen." />
+        <text name="fh_help_map_09" text="Venstre Alt + \ bytter laget på minikartet: vern, sykdommer, skadedyr og ingen lag. Du kan endre tastene under spillet i ESC &gt; Innstillinger &gt; Kontroller, punktet «Field Health – plantevernlag på minikartet» (hovedmenyen viser ikke taster for modder, fordi modder lastes med lagringen). Når du sitter i en traktor med motoren i gang og en sprøyte med soppmiddel eller insektmiddel, og minikartets lag er slått av, slås vernlaget på av seg selv og forsvinner noen sekunder etter at du slår av motoren eller går ut av traktoren. Trykker du på tasten i mellomtiden, blir valget ditt stående. Hvert trykk på tasten viser lagets navn på skjermen. Hver spiller kan slå av denne automatikken i innstillingene («Automatisk lag på minikartet»)." />
         <text name="fh_help_pf" text="Presisjonsgårdbruk" />
         <text name="fh_help_pf_01" text="Med Presisjonsgårdbruk fungerer Field Health som en utvidelse av det og bruker jordkartene. I stedet for gjødsling generelt teller nitrogenet sammenlignet med målet, og i stedet for kalking generelt jordens pH." />
         <text name="fh_help_pf_03" text="Det beste vernet er det samme arbeidet du gjør for avlingen: gjødsling til målet, kalking til optimal pH og fangvekster. Konsollkommandoen fhPrecisionFarming skriver i loggen hvordan modden leser data fra Presisjonsgårdbruk." />
         <text name="fh_help_settings" text="Innstillinger" />
-        <text name="fh_help_settings_01" text="Du finner innstillingene for modden i ESC &gt; Innstillinger, på en egen fane, «Field Health», delt inn i deler. De lagres med lagringen. Alle spillere ser dem, men i flerspiller kan bare administratoren endre dem (på en dedikert server logger du først inn som administrator). Hold pekeren over et valg for å se beskrivelsen. Delen «Vekster» slår av trusler for utvalgte vekster på kartet. Delen «Tips» er egen for hver spiller og lagres ikke i det lagrede spillet: den slår de korte tipsene nederst på skjermen av eller på, stiller inn hvor ofte de kommer, og lar deg starte dem på nytt. Der velger du også hvordan varsler om trusler vises: i panelet nederst på skjermen, som et lite varsel fra spillet eller slått av. Tips og varsler i panelet lukker du med venstre museknap." />
+        <text name="fh_help_settings_01" text="Du finner innstillingene for modden i ESC &gt; Innstillinger, på en egen fane, «Field Health», delt inn i deler. De lagres med lagringen. Alle spillere ser dem, men i flerspiller kan bare administratoren endre dem (på en dedikert server logger du først inn som administrator). Hold pekeren over et valg for å se beskrivelsen. «Vanskelighetsgrad» øverst på fanen stiller inn åtte valg på én gang (tabellen nedenfor), og «Egendefinert» betyr at ett av dem har en annen verdi. Delen «Vekster» slår av trusler for utvalgte vekster på kartet. Delen «Spillerens innstillinger» er egen for hver spiller og lagres ikke i det lagrede spillet: den slår de korte tipsene nederst på skjermen av eller på, stiller inn hvor ofte de kommer, lar deg starte dem på nytt og stiller også inn størrelsen på åkerboksen og det automatiske laget på minikartet. Der velger du også hvordan varsler om trusler vises: i panelet nederst på skjermen, som et lite varsel fra spillet eller slått av. Tips og varsler i panelet lukker du med venstre museknap." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="En plan for friske åkre" />
         <text name="fh_help_tips_02" text="1. Gjødsle etter behov, kalk, og ikke så samme vekst to år på rad. Så en fangvekst mellom hovedvekstene.
@@ -406,7 +411,7 @@ Tipshistorikken til hver spiller ligger i spillerens spillprofil (modSettings/FS
         <!-- Crops section and tips (1.5) -->
         <text name="fh_settings_section_crops" text="Vekster" />
         <text name="fh_setting_crop_desc" text="Av: denne veksten får aldri trusler. Trusler den allerede har, forsvinner neste dag, og åkrene vises ikke på kartet for plantevern." />
-        <text name="fh_settings_section_tips" text="Tips" />
+        <text name="fh_settings_section_tips" text="Spillerens innstillinger" />
         <text name="fh_setting_tips" text="Tips på skjermen" />
         <text name="fh_setting_tips_desc" text="Korte tips for nybegynnere nederst på skjermen. Innstillingen gjelder bare deg og alle lagrede spill." />
         <text name="fh_setting_tipsFrequency" text="Hvor ofte tips vises" />
@@ -504,6 +509,32 @@ Tipshistorikken til hver spiller ligger i spillerens spillprofil (modSettings/FS
         <text name="fh_set_alertPanel" text="Panel" />
         <text name="fh_set_alertSmall" text="Lite varsel" />
         <text name="fh_hud_damage" text="Ødelagt avling" />
+        <!-- 1.7 -->
+        <text name="fh_setting_difficulty" text="Vanskelighetsgrad" />
+        <text name="fh_setting_difficulty_desc" text="Stiller inn flere av valgene nedenfor på én gang: den rolige starten, sjansen for sykdommer og skadedyr, truslenes utvikling og utbredelse, spredningen til naboåkre, skaden på avlingen og dekningen for fullt vern. Alle andre innstillinger forblir som de er. Etterpå kan du endre hvert av dem for seg, og da står det Egendefinert her." />
+        <text name="fh_set_diffEasy" text="Lett" />
+        <text name="fh_set_diffNormal" text="Normal" />
+        <text name="fh_set_diffHard" text="Vanskelig" />
+        <text name="fh_set_diffCustom" text="Egendefinert" />
+        <text name="fh_setting_ownFields" text="Åkrer anlagt av spillere" />
+        <text name="fh_setting_ownFields_desc" text="Om åkrer som spillere har anlagt fra bunnen av, utenfor kartets åkrer, kan få sykdommer og skadedyr. En slik åker får nummeret til jordstykket den ligger på (med en bokstav hvis det er flere åkrer der), og sesongen dens telles fra dagen modden finner den. Når dette er slått av, forblir avlinger utenfor kartets åkrer friske." />
+        <text name="fh_setting_hudStyle" text="Størrelse på åkerboksen" />
+        <text name="fh_setting_hudStyle_desc" text="Hvor mye boksen Sykdommer og skadedyr viser deg når du er på en åker. Full: alt. Kort: bare truslene, vernet og middelet det skal sprøytes med, uten risikoen og den ødelagte avlingen. Av: spillets bokser ser ut som uten modden. Det gjelder bare deg og lagres ikke i spillet." />
+        <text name="fh_set_hudFull" text="Full" />
+        <text name="fh_set_hudShort" text="Kort" />
+        <text name="fh_setting_autoLayer" text="Automatisk lag på minikartet" />
+        <text name="fh_setting_autoLayer_desc" text="Om vernlaget dukker opp av seg selv på minikartet når du sitter i en startet traktor med en sprøyte med soppmiddel eller insektmiddel, og forsvinner igjen etter arbeidet. Når dette er slått av, bytter du minikartets lag bare med tasten. Det gjelder bare deg og lagres ikke i spillet." />
+        <text name="fh_alert_title_expired" text="Vernet er over" />
+        <text name="fh_alert_expiredDisease" text="Åker %s (%s): vernet mot sykdommer er over. Sprøyt igjen: %s." />
+        <text name="fh_alert_expiredPest" text="Åker %s (%s): vernet mot skadedyr er over. Sprøyt igjen: %s." />
+        <text name="fh_map_layerFields" text="Åkeroversikt" />
+        <text name="fh_map_fieldThreat" text="Trussel" />
+        <text name="fh_map_fieldUnprotected" text="Ikke fullt vern" />
+        <text name="fh_map_fieldFine" text="Alt i orden" />
+        <text name="fh_tip_overview_title" text="Alle åkrene på én liste" />
+        <text name="fh_tip_overview" text="Med mange åkrer er det lett å miste oversikten, derfor har kartsiden %s et lag som heter %s. Der har hver åker én farge: rød ved en trussel, gul uten fullt vern og grønn når den ikke trenger noe akkurat nå. Under tegnforklaringen står åkrene dine med truslene sine, de som haster mest først. Klikk på en åker i listen, så flytter kartet seg dit." />
+        <text name="fh_tip_ownField_title" text="Din egen åker" />
+        <text name="fh_tip_ownField" text="Field Health har funnet en åker som er anlagt fra bunnen av, og gitt den nummer %s etter jordstykket den ligger på. Fra nå av fungerer den som alle andre åkrer: den kan få sykdommer og skadedyr, har sitt eget vern, og du ser den på kartet og i varsler. Sesongen dens starter i dag, så ingenting fra fortiden teller mot den. Slike åkrer kan slås av i moddens innstillinger." />
 
 
 

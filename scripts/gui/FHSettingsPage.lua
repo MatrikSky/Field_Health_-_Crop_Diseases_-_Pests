@@ -73,7 +73,7 @@ local function bind(option, name)
         if type(state) ~= "number" then
             state = option:getState()
         end
-        FHSettings.select(name, state)
+        FHUtil.protect("settings page", FHSettings.select, name, state)
     end
 end
 
@@ -83,7 +83,7 @@ local function onChange(option, callback)
         if type(state) ~= "number" then
             state = option:getState()
         end
-        callback(state)
+        FHUtil.protect("settings page", callback, state)
     end
 end
 
@@ -148,6 +148,8 @@ function FHSettingsPage:install()
         for name, option in pairs(self.options) do
             bind(option, name)
         end
+        self.difficulty = saved.difficulty
+        self:bindDifficulty()
         -- another map may have other crops: the crops and tips sections are
         -- built again for it
         self.templates, self.dynamic = saved.templates, saved.dynamic
@@ -157,6 +159,7 @@ function FHSettingsPage:install()
             end
             self:fillDynamic(self.layout)
             saved.dynamic, saved.cropKey = self.dynamic, self.cropKey
+            saved.cropOptions, saved.tipOptions = self.cropOptions, self.tipOptions
             self.layout:invalidateLayout()
             self:registerFocus(frame, saved.page, saved.tab)
         else
@@ -219,6 +222,7 @@ function FHSettingsPage:install()
     self.frame, self.layout = frame, layout
     frame.fieldHealthSettings.options, frame.fieldHealthSettings.adminNote, frame.fieldHealthSettings.layout = self.options, self.adminNote, layout
     local saved = frame.fieldHealthSettings
+    saved.difficulty = self.difficulty
     saved.templates, saved.dynamic, saved.cropKey, saved.page, saved.tab = self.templates, self.dynamic, self.cropKey, page, tab
     saved.cropOptions, saved.tipOptions = self.cropOptions, self.tipOptions
     self:fitTabs(frame)
@@ -308,38 +312,6 @@ function FHSettingsPage:registerFocus(frame, page, tab)
     FocusManager:setGui(current)
 end
 
--- One header per section and one row per setting.
-function FHSettingsPage:fill(controller, layout)
-    local headerTemplate, rowTemplate = controller.fieldHealthHeaderTemplate, controller.fieldHealthRowTemplate
-
-    -- shown on top when the player may not change the settings
-    self.adminNote = headerTemplate:clone(layout)
-    clearCopy(self.adminNote)
-    self.adminNote:setText(FHUtil.text("fh_settings_adminOnly"))
-
-    self.options = {}
-    for _, section in ipairs(FHSettings.SECTIONS) do
-        local header = headerTemplate:clone(layout)
-        clearCopy(header)
-        header:setText(FHUtil.text("fh_settings_section_" .. section))
-        for _, setting in ipairs(FHSettings.OPTIONS) do
-            if setting.section == section then
-                local row = rowTemplate:clone(layout)
-                clearCopy(row)
-                local option = find(row, isOption)
-                local title = find(row, function(element) return element.name == "title" end)
-                if option ~= nil and title ~= nil then
-                    title:setText(FHUtil.text("fh_setting_" .. setting.name))
-                    option.id = "fieldHealth_" .. setting.name
-                    setDescription(option, FHUtil.text("fh_setting_" .. setting.name .. "_desc"))
-                    bind(option, setting.name)
-                    self.options[setting.name] = option
-                end
-            end
-        end
-    end
-end
-
 local function addHeader(template, layout, textKey, list)
     local header = template:clone(layout)
     clearCopy(header)
@@ -362,8 +334,93 @@ local function addRow(template, layout, title, description, id, list)
     return option
 end
 
--- Sections after the game settings: crops of the map (admin) and the tips
--- (every player for himself, never locked).
+-- One header per section and one row per setting; the level of difficulty,
+-- which sets several of them, comes first.
+function FHSettingsPage:fill(controller, layout)
+    local headerTemplate, rowTemplate = controller.fieldHealthHeaderTemplate, controller.fieldHealthRowTemplate
+
+    -- shown on top when the player may not change the settings
+    self.adminNote = headerTemplate:clone(layout)
+    clearCopy(self.adminNote)
+    self.adminNote:setText(FHUtil.text("fh_settings_adminOnly"))
+
+    self.options = {}
+    for i, section in ipairs(FHSettings.SECTIONS) do
+        local header = headerTemplate:clone(layout)
+        clearCopy(header)
+        header:setText(FHUtil.text("fh_settings_section_" .. section))
+        if i == 1 then
+            self.difficulty = addRow(rowTemplate, layout, FHUtil.text("fh_setting_difficulty"), FHUtil.text("fh_setting_difficulty_desc"),
+                "fieldHealth_difficulty", {})
+            self:bindDifficulty()
+        end
+        for _, setting in ipairs(FHSettings.OPTIONS) do
+            if setting.section == section then
+                local row = rowTemplate:clone(layout)
+                clearCopy(row)
+                local option = find(row, isOption)
+                local title = find(row, function(element) return element.name == "title" end)
+                if option ~= nil and title ~= nil then
+                    title:setText(FHUtil.text("fh_setting_" .. setting.name))
+                    option.id = "fieldHealth_" .. setting.name
+                    setDescription(option, FHUtil.text("fh_setting_" .. setting.name .. "_desc"))
+                    bind(option, setting.name)
+                    self.options[setting.name] = option
+                end
+            end
+        end
+    end
+end
+
+-- The level of difficulty. "Custom" is the first of the texts while the
+-- settings match no level. One click would replace the player's own mix, so it
+-- is remembered until the game is left and "Custom" brings it back.
+function FHSettingsPage:bindDifficulty()
+    self.customMix = nil
+    if self.difficulty ~= nil then
+        onChange(self.difficulty, function(state)
+            local index = state - (FHSettingsPage.isCustom and 1 or 0)
+            local isMix = FHSettings.getPreset() == nil
+            if FHSettings.PRESETS[index] ~= nil then
+                if isMix then
+                    FHSettingsPage.customMix = {}
+                    for name in pairs(FHSettings.PRESETS[index].values) do
+                        FHSettingsPage.customMix[name] = FHSettings.getIndex(name)
+                    end
+                end
+                FHSettings.select(FHSettings.PRESET_NAME, index)
+            elseif not isMix then
+                for name, selected in pairs(FHSettingsPage.customMix or {}) do
+                    FHSettings.select(name, selected)
+                end
+            end
+        end)
+    end
+end
+
+function FHSettingsPage:refreshDifficulty(editable)
+    local option = self.difficulty
+    if option == nil then
+        return
+    end
+    local preset, texts = FHSettings.getPreset(), FHTips.getLabels(FHSettings.PRESETS)
+    FHSettingsPage.isCustom = preset == nil or self.customMix ~= nil
+    if FHSettingsPage.isCustom then
+        table.insert(texts, 1, FHUtil.text("fh_set_diffCustom"))
+    end
+    option:setTexts(texts)
+    option:setState(preset == nil and 1 or preset + (FHSettingsPage.isCustom and 1 or 0))
+    if option.setDisabled ~= nil then
+        option:setDisabled(not editable)
+    end
+end
+
+-- Choices of each player, in this order: kept in the player's profile
+-- (FHTips), not in the savegame.
+FHSettingsPage.PLAYER_ROWS = {"tips", "tipsFrequency", "alertStyle", "hudStyle", "autoLayer", "tipsReset"}
+
+-- Sections after the game settings: crops of the map (admin) and the choices
+-- of the player (every player for himself, never locked).
 function FHSettingsPage:fillDynamic(layout)
     local templates = self.templates
     self.dynamic, self.cropOptions, self.tipOptions = {}, {}, {}
@@ -379,7 +436,7 @@ function FHSettingsPage:fillDynamic(layout)
         end
     end
     addHeader(templates.header, layout, "fh_settings_section_tips", self.dynamic)
-    for _, name in ipairs({"tips", "tipsFrequency", "alertStyle", "tipsReset"}) do
+    for _, name in ipairs(FHSettingsPage.PLAYER_ROWS) do
         local option = addRow(templates.row, layout, FHUtil.text("fh_setting_" .. name), FHUtil.text("fh_setting_" .. name .. "_desc"),
             "fieldHealth_" .. name, self.dynamic)
         if option ~= nil then
@@ -402,6 +459,12 @@ function FHSettingsPage:bindDynamic()
     end
     if tips.alertStyle ~= nil then
         onChange(tips.alertStyle, function(state) FHTips:setAlertStyle(state) end)
+    end
+    if tips.hudStyle ~= nil then
+        onChange(tips.hudStyle, function(state) FHTips:setHudStyle(state) end)
+    end
+    if tips.autoLayer ~= nil then
+        onChange(tips.autoLayer, function(state) FHTips:setAutoLayer(state == 1) end)
     end
     if tips.tipsReset ~= nil then
         onChange(tips.tipsReset, function()
@@ -463,6 +526,7 @@ function FHSettingsPage:refresh()
     end
     local editable = FHSettings.canEdit()
     self.editable = editable
+    self:refreshDifficulty(editable)
     for _, setting in ipairs(FHSettings.OPTIONS) do
         local option = self.options[setting.name]
         if option ~= nil then
@@ -487,12 +551,20 @@ function FHSettingsPage:refresh()
         tips.tips:setState(FHTips.enabled == false and 2 or 1)
     end
     if tips.tipsFrequency ~= nil then
-        tips.tipsFrequency:setTexts(FHTips:getFrequencyLabels())
+        tips.tipsFrequency:setTexts(FHTips.getLabels(FHTips.FREQUENCIES))
         tips.tipsFrequency:setState(FHTips.frequency or FHTips.DEFAULT_FREQUENCY)
     end
     if tips.alertStyle ~= nil then
-        tips.alertStyle:setTexts(FHTips:getAlertStyleLabels())
+        tips.alertStyle:setTexts(FHTips.getLabels(FHTips.ALERT_STYLES))
         tips.alertStyle:setState(FHTips.alertStyle or FHTips.DEFAULT_ALERT_STYLE)
+    end
+    if tips.hudStyle ~= nil then
+        tips.hudStyle:setTexts(FHTips.getLabels(FHTips.HUD_STYLES))
+        tips.hudStyle:setState(FHTips.hudStyle or FHTips.DEFAULT_HUD_STYLE)
+    end
+    if tips.autoLayer ~= nil then
+        tips.autoLayer:setTexts(onOff)
+        tips.autoLayer:setState(FHTips:isAutoLayerOn() and 1 or 2)
     end
     if tips.tipsReset ~= nil then
         -- two equal texts: either arrow is a click on the button

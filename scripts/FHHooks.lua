@@ -117,14 +117,14 @@ if FHFieldInfo.hasOwnBox then
     end
 else
     PlayerHUDUpdater.fieldAddFarmland = Utils.appendedFunction(PlayerHUDUpdater.fieldAddFarmland, function(updater, data, box)
-        if FHSettings.isOn("enabled") and FHSettings.isOn("fieldInfo") then
-            FHUtil.protect("field info", FHFieldInfo.addThreatLines, FHFieldInfo, box)
+        if FHFieldInfo.isShown() then
+            FHUtil.protect("field info", FHFieldInfo.addToGameBox, FHFieldInfo, box)
         end
     end)
 end
 
 PlayerHUDUpdater.fieldAddField = Utils.appendedFunction(PlayerHUDUpdater.fieldAddField, function(updater, fieldState, box)
-    if FHSettings.isOn("enabled") and FHSettings.isOn("fieldInfo") then
+    if FHFieldInfo.isShown() then
         FHUtil.protect("field info", FHFieldInfo.addCropLines, FHFieldInfo, fieldState, box)
     end
 end)

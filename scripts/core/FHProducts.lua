@@ -273,20 +273,38 @@ function FHProducts:applyRates()
     end
 end
 
+-- Shop items of the mod by file name. With many mods the shop holds thousands
+-- of items, and prices are set again after every change of a setting, so they
+-- are looked up only when the shop changed.
+local ownItems = {}
+
+local function findOwnItems()
+    local items = g_storeManager ~= nil and g_storeManager.getItems ~= nil and g_storeManager:getItems() or {}
+    if ownItems.source == items and ownItems.count == #items then
+        return ownItems.byName
+    end
+    ownItems = {source = items, count = #items, byName = {}}
+    for _, item in ipairs(items) do
+        if item.customEnvironment == nil or item.customEnvironment == FHUtil.MOD_NAME then
+            local name = string.match(string.lower(item.xmlFilename or ""), "([^/\\]+)$")
+            if name ~= nil then
+                ownItems.byName[name] = ownItems.byName[name] or {}
+                table.insert(ownItems.byName[name], item)
+            end
+        end
+    end
+    return ownItems.byName
+end
+
 -- Shop price of each container (also of each extra one bought at once) and
 -- the matching price per litre of mixture, which the game uses e.g. when the
 -- liquid is bought at a station.
 function FHProducts:applyPrices()
-    local items = g_storeManager ~= nil and g_storeManager.getItems ~= nil and g_storeManager:getItems() or {}
+    local itemsByName = findOwnItems()
     for _, container in ipairs(FHProducts.CONTAINERS) do
         local price = FHSettings.get(container.priceSetting)
-        local single = string.lower(container.file .. ".xml")
-        local multi = string.lower("multiPurchase_" .. container.file .. ".xml")
-        for _, item in ipairs(items) do
-            local filename = string.lower(string.gsub(item.xmlFilename or "", "\\", "/"))
-            local name = string.match(filename, "([^/]+)$")
-            local ownItem = item.customEnvironment == nil or item.customEnvironment == FHUtil.MOD_NAME
-            if ownItem and (name == single or name == multi) then
+        for _, name in ipairs({container.file .. ".xml", "multiPurchase_" .. container.file .. ".xml"}) do
+            for _, item in ipairs(itemsByName[string.lower(name)] or {}) do
                 item.price = price
                 local amounts = item.configurations ~= nil and item.configurations.multipleItemPurchaseAmount or nil
                 for amount, configuration in ipairs(amounts or {}) do

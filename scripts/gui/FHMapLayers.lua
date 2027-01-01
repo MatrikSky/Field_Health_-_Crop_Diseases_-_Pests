@@ -1,5 +1,7 @@
 -- Field Health: map layers. Each layer colours one part of FHDisplayMap and
--- has a legend; the in-game map shows all of them, the minimap the first three.
+-- has a legend; the in-game map shows all of them, the minimap the first
+-- three. The last one is an overview: a colour per field, and below the legend
+-- a row for every growing field of the farm.
 FHMapLayers = {}
 
 FHMapLayers.RESOLUTION = 1024
@@ -35,12 +37,86 @@ end
 -- Rows of the legend list in the map menu.
 function Layer:getLegendRows()
     if self.rows == nil then
-        self.rows = {}
-        for i, item in ipairs(self.legend) do
-            self.rows[i] = {colors = {[false] = {item.color}, [true] = {item.color}}, description = FHUtil.text(item.text)}
+        local rows, colors = {}, {}
+        local function add(color, text)
+            rows[#rows + 1] = {colors = {[false] = {color}, [true] = {color}}, description = text}
         end
+        for _, item in ipairs(self.legend) do
+            add(item.color, FHUtil.text(item.text))
+            colors[item.value] = item.color
+        end
+        for i = #self.filter, #self.legend + 1, -1 do
+            self.filter[i] = nil
+        end
+        for _, item in ipairs(self.fields or {}) do
+            add(colors[item.status], item.text)
+            self.filter[#rows] = true
+        end
+        self.rows = rows
     end
     return self.rows
+end
+
+-- "12: Septoria (medium)", or the crop of a field without threats.
+local function describeField(fieldId, entry)
+    local threats = {}
+    for _, category in ipairs(FHThreats.CATEGORIES) do
+        if FHSettings.isCategoryOn(category) then
+            threats[#threats + 1] = FHFieldInfo.threatText(entry, category)
+        end
+    end
+    return FHUtil.getFieldLabel(fieldId) .. ": " .. (threats[1] ~= nil and table.concat(threats, ", ") or FHUtil.getCropTitle(entry.cropFruitName))
+end
+
+-- The fields of the overview, those with threats first. Returns true when its
+-- rows changed.
+function Layer:updateFields()
+    if self.fields == nil then
+        return false
+    end
+    local items, texts = {}, {}
+    for _, field in ipairs(FHUtil.getFields()) do
+        if FHDisplayMap:getShownCrop(field) ~= nil then
+            local fieldId = FHUtil.getFieldId(field)
+            local entry = FHSimulation:getEntry(fieldId)
+            items[#items + 1] = {field = field, fieldId = fieldId, number = field.farmland ~= nil and field.farmland.id or fieldId,
+                status = FHSimulation:getFieldStatus(entry), text = describeField(fieldId, entry)}
+        end
+    end
+    table.sort(items, function(a, b)
+        if a.status ~= b.status then
+            return a.status > b.status
+        elseif a.number ~= b.number then
+            return a.number < b.number
+        end
+        return a.fieldId < b.fieldId
+    end)
+    for i, item in ipairs(items) do
+        texts[i] = item.status .. item.text
+    end
+    local key = table.concat(texts, "|")
+    -- equal rows may belong to a field that was found again
+    self.fields = items
+    if key == self.fieldsKey then
+        return false
+    end
+    self.fieldsKey, self.rows = key, nil
+    return true
+end
+
+-- A click on a row switches its entry off. The row of a field has nothing to
+-- switch: it is switched on again. Returns whether there was such a row and
+-- its field, which the map then shows (nil when all rows were switched off).
+function Layer:takeClickedField()
+    local clicked, count = nil, 0
+    for i, item in ipairs(self.fields or {}) do
+        local row = #self.legend + i
+        if not self.filter[row] then
+            self.filter[row] = true
+            clicked, count = item.field, count + 1
+        end
+    end
+    return count > 0, count == 1 and self:countVisible() > 0 and clicked or nil
 end
 
 function Layer:countVisible()
@@ -54,7 +130,8 @@ function Layer:countVisible()
 end
 
 -- Sets the colours of a density map visualization overlay for this layer.
-function Layer:paint(overlayId)
+-- The minimap shows all of them: the legend belongs to the map page.
+function Layer:paint(overlayId, allColours)
     if overlayId == nil or overlayId == 0 then
         return false
     end
@@ -65,7 +142,7 @@ function Layer:paint(overlayId)
         return false
     end
     for i, item in ipairs(self.legend) do
-        if self.filter[i] then
+        if allColours or self.filter[i] then
             setDensityMapVisualizationOverlayStateColor(overlayId, mapId, 0, 0, self.channel.first, self.channel.bits,
                 item.value, item.color[1], item.color[2], item.color[3])
         end
@@ -101,23 +178,35 @@ FHMapLayers.LIST = {
     newLayer("fh_map_layerDiseases", "disease", severityLegend()),
     newLayer("fh_map_layerPests", "pest", severityLegend()),
     newLayer("fh_map_layerDiseaseTypes", "threatType", typeLegend("disease")),
-    newLayer("fh_map_layerPestTypes", "threatType", typeLegend("pest"))
+    newLayer("fh_map_layerPestTypes", "threatType", typeLegend("pest")),
+    newLayer("fh_map_layerFields", "field", {
+        {value = FHSimulation.STATUS.threat, text = "fh_map_fieldThreat", color = FHMapLayers.COLORS.high},
+        {value = FHSimulation.STATUS.unprotected, text = "fh_map_fieldUnprotected", color = FHMapLayers.COLORS.low},
+        {value = FHSimulation.STATUS.fine, text = "fh_map_fieldFine", color = FHMapLayers.COLORS.bothProducts}
+    })
 }
+FHMapLayers.LIST[#FHMapLayers.LIST].fields = {}
 
--- An overlay drawn from the display map, regenerated when the map changes.
+-- An overlay drawn from the display map, generated again when the map changes.
+-- The game makes the picture over several frames; until it is finished the
+-- last one is shown, like the overlays of the game itself.
 local Overlay = {}
 Overlay.__index = Overlay
 
-function FHMapLayers.newOverlay(name)
-    return setmetatable({name = name, id = nil, layer = nil, ready = false, revision = -1}, Overlay)
+function FHMapLayers.newOverlay(name, allColours)
+    return setmetatable({name = name, allColours = allColours, id = nil, layer = nil, ready = false, revision = -1}, Overlay)
 end
 
 function Overlay:show(layer)
     if self.id == nil then
         self.id = createDensityMapVisualizationOverlay(self.name, FHMapLayers.RESOLUTION, FHMapLayers.RESOLUTION)
     end
+    if layer ~= self.layer then
+        -- the last picture belongs to another layer
+        self.ready = false
+    end
     self.layer = layer
-    if layer ~= nil and layer:paint(self.id) then
+    if layer ~= nil and layer:paint(self.id, self.allColours) then
         self:regenerate()
     end
 end
@@ -125,22 +214,25 @@ end
 function Overlay:regenerate()
     if self.id ~= nil and self.layer ~= nil then
         generateDensityMapVisualizationOverlay(self.id)
-        self.ready = false
         self.revision = FHDisplayMap.revision
     end
 end
 
--- Regenerates when the display map changed since the last time.
+function Overlay:isGenerated()
+    return self.id ~= nil and (getIsDensityMapVisualizationOverlayReady == nil or getIsDensityMapVisualizationOverlayReady(self.id))
+end
+
+-- Regenerates when the display map changed since the last time and that
+-- picture is finished (one started again and again would never be).
 function Overlay:refresh()
-    if self.layer ~= nil and FHDisplayMap.revision ~= self.revision then
+    if self.layer ~= nil and FHDisplayMap.revision ~= self.revision and self:isGenerated() then
         self:regenerate()
     end
 end
 
 function Overlay:isReady()
-    if not self.ready and self.id ~= nil then
-        local generated = getIsDensityMapVisualizationOverlayReady == nil or getIsDensityMapVisualizationOverlayReady(self.id)
-        self.ready = generated and (getIsOverlayReady == nil or getIsOverlayReady(self.id))
+    if not self.ready and self:isGenerated() then
+        self.ready = getIsOverlayReady == nil or getIsOverlayReady(self.id)
     end
     return self.ready
 end

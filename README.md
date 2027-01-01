@@ -53,11 +53,12 @@ Your fields finally come alive! Field Health adds crop diseases and pests to Far
 - 🦠 **44 real threats:** 24 diseases and 20 pests that farmers deal with across Europe, each with its own crops, months and growth stages.
 - 🌦️ **Risk that depends on you:** crop rotation, plowing, liming, mulching, fertilizing, weed control and the weather of the last days all change the infection pressure.
 - 🧩 **Natural outbreaks:** irregular patches that grow, send small new patches downwind and can jump to a touching field.
+- 🚜 **All your fields count:** the fields of the map, fields you make bigger in the game and fields you make from scratch.
 - 💧 **One spray cures it:** fungicide or insecticide removes the threat and protects the field until harvest. The AI helper only sprays where it's needed, and a crop ready to harvest is protected without spraying.
 - 🧴 **Real products:** 1 l bottles and 5 l and 20 l canisters with realistic labels from two brands, Opryskex and MST.
-- 🗺️ **A clear overview:** a map page with five layers, a minimap layer that turns on by itself when your sprayer is ready, a field info box of its own and notifications.
+- 🗺️ **A clear overview:** a map page with six layers, one of them an overview with a clickable list of your fields, a minimap layer that turns on by itself when your sprayer is ready, a field info box of its own and notifications.
 - 💡 **Tips:** short tips at the bottom of the screen explain what is special about the mod, describe each disease and pest when it first shows up on your fields and help at the right moment (a sprayer ready to go, spraying, the severe stage). A tip stays until you close it with the left mouse button. Every player can turn them off or start them over.
-- ⚙️ **34 settings:** switch the whole mod, diseases or pests off, a calm start, chances, speed, spread, damage, protection, usage and prices, all in a Field Health tab in the game menu. The admin can also switch off threats for chosen crops of the map.
+- ⚙️ **35 settings and three difficulty levels:** switch the whole mod, diseases or pests off, a calm start, chances, speed, spread, damage, protection, usage and prices, all in a Field Health tab in the game menu. The admin can also switch off threats for chosen crops of the map.
 - 🌍 **20 languages:** the game language is picked automatically.
 - 🔌 **Plays well with others:** Precision Farming, onions from the Highlands Fishing DLC, the Beans & Alpacas DLC, mod maps, multiplayer and safe savegames.
 
@@ -128,6 +129,14 @@ These are the default values. The admin can change each of them in the settings 
 ### Where threats come from
 
 Every player field with a growing crop can get **at most one disease and one kind of pest per season**. NPC fields, poplar and catch crops never get threats, and neither do bananas and coffee of the Beans & Alpacas DLC, which have diseases of their own there. Meadows, grass, clover and alfalfa only get them if you turn that on in the settings.
+
+### Which fields count
+
+- **Fields of the map.** A part you add next to a field in the game, on the same farmland, belongs to that field while a crop grows on it.
+- **Fields made from scratch**, away from the fields of the map: field ground on your farmland, at least 0.05 ha. The mod finds them by itself after a while and gives them the number of the farmland ("45", or "45b" when there are several fields on it). The season of such a field counts from the day the mod found it. The admin can switch them off with the setting *Fields made by players*.
+- Vineyards and olive groves, narrow strips (up to about 8 m) and places without field ground, like a farmyard built on a part of a field, don't count. There are no threats and no info box there, and spraying the rest is enough to protect the field.
+
+### What drives the pressure
 
 A threat doesn't appear on a random day. Every day the mod works out the infection pressure on the field and adds it to the days before. At the start of the season each field gets a random resistance threshold, and once the sum passes it, the field gets infected. That's why a threat can show up early in one season, late in another and not at all in a third.
 
@@ -461,7 +470,7 @@ A new threat is one or two irregular patches with a ragged edge and some healthy
 | Spreading | the edge of the patch grows unevenly, and now and then a small new patch appears nearby, mostly downwind | new patches appear 4 to 12 m away with a radius of 2 to 5 m. A threat covers at most 1.5% of the field in the low stage, 3% in the medium and 5% in the severe one. The setting “Threat spread” multiplies these values by 0.5, 1 or 2. |
 | Crop damage | only in the severe stage and only inside the infected area; destroyed crop yields nothing | 3 small patches a day, each with a radius of 1 to 2 m. The setting “Crop damage” switches it off or changes it to 1 or 6 patches a day. |
 | Moving to a neighbouring field | from the medium stage to a touching player field, if a crop the threat attacks grows there in the right time and stage and the field is not fully protected | up to 8 m from the field edge. In the severe stage a daily chance of 4% for pests and 2% for diseases, half of it in the medium stage. The setting “Spread to neighbouring fields” multiplies the chance by 0.5, 1 or 2. |
-| Notifications | about a new threat, about the severe stage and about a threat that came from a neighbouring field | they go to the players of the farm that owns the field; they can be switched off in the settings |
+| Notifications | about a new threat, about the severe stage, about a threat that came from a neighbouring field and about protection that ends before the harvest | they go to the players of the farm that owns the field; they can be switched off in the settings |
 
 Destroyed crop doesn't grow back and gives nothing at harvest, but only the severe stage destroys it, in small patches. Until then a sick crop looks normal. So you don't have to spray in advance: spraying after the notification is enough, because at the default pace the severe stage comes after about a game month or later. Spraying at any stage removes the threat completely from the sprayed spots.
 
@@ -503,7 +512,7 @@ You buy them in the shop in 1 l bottles and in 5 l and 20 l canisters. Put the c
 > - Fungicide doesn't protect against pests and insecticide doesn't protect against diseases. **For full protection you need both**, unless you turn on the setting *One spray for both*.
 > - Missed wedges and headlands count. Below 90% coverage a threat can appear on the strips you didn't spray.
 > - The products don't fertilize and don't kill weeds.
-> - With a shorter spray protection in the settings, the protection of the whole field ends that long after the last spraying.
+> - With a shorter spray protection in the settings, the protection of the whole field ends that long after the last spraying, and you get a notification.
 
 <p align="right"><a href="#-contents">⬆️ Back to contents</a></p>
 
@@ -519,9 +528,13 @@ While you're on a field, the mod shows its own **Diseases and pests** box at the
 - **Destroyed crop**: how much crop the severe stage destroyed this season (area and share of the field),
 - a hint which product deals with the threat.
 
+Every player chooses in the settings (*Size of the field box*) whether the box is full, short (only threats and protection) or off.
+
 ### Map
 
-In **ESC > Map** pick the page **Crop protection**. Right below its title there's a second selector with arrows that switches between five layers. Click a legend entry to hide it on the map. Only fields of your farm with a growing crop that can get threats are shown. Meadows, grass, catch crops and crops switched off in the settings stay hidden, and on a field split into several crops only the season's crop is drawn. Click a farmland to see the threats and the protection of its fields.
+In **ESC > Map** pick the page **Crop protection**. Right below its title there's a second selector with arrows that switches between six layers. Click a legend entry to hide it on the map. Only fields of your farm with a growing crop that can get threats are shown. Meadows, grass, catch crops and crops switched off in the settings stay hidden, and on a field split into several crops only the season's crop is drawn. Click a farmland to see the threats and the protection of its fields.
+
+The layer *Field overview* shows every field in one colour and lists your fields below the legend, the most urgent ones first. Click a field in that list and the map moves to it.
 
 | Map layer | Colour and meaning | What to do |
 |---|---|---|
@@ -533,6 +546,9 @@ In **ESC > Map** pick the page **Crop protection**. Right below its title there'
 |   | ![#f78c29](https://placehold.co/12x12/f78c29/f78c29.png) Medium stage | spray as soon as possible: the threat can move to a neighbouring field |
 |   | ![#d6211c](https://placehold.co/12x12/d6211c/d6211c.png) Severe stage | spray at once: the crop is already dying |
 | Disease types and Pest types | every threat has its own colour (table below) | see exactly what attacks the field |
+| Field overview | ![#d6211c](https://placehold.co/12x12/d6211c/d6211c.png) Threat | spray these fields first |
+|   | ![#fcdb4c](https://placehold.co/12x12/fcdb4c/fcdb4c.png) Not fully protected | spray if you want no worries until the harvest |
+|   | ![#33ad45](https://placehold.co/12x12/33ad45/33ad45.png) All fine | nothing: the field needs nothing right now |
 
 <details>
 <summary><b>🎨 Colours of the threat types</b></summary>
@@ -558,17 +574,28 @@ In **ESC > Map** pick the page **Crop protection**. Right below its title there'
 
 <kbd>Left Alt</kbd> + <kbd>&#92;</kbd> switches the minimap layer between protection, diseases, pests and no layer. You can change the keys during the game in **ESC > Settings > Controls**, look for the Field Health minimap layer. The main menu doesn't list mod keys, because mods are only loaded with the savegame.
 
-When you sit in a running tractor with a sprayer of fungicide or insecticide and the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you stop the motor or leave the tractor. Press the key in the meantime and your own choice stays. Each press of the key shows the name of the layer on the screen.
+When you sit in a running tractor with a sprayer of fungicide or insecticide and the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you stop the motor or leave the tractor. Press the key in the meantime and your own choice stays. Each press of the key shows the name of the layer on the screen. Every player can turn this off in the settings (*Automatic minimap layer*).
 
 ### Notifications
 
-You get an alert about a new threat, about the severe stage and about a threat that came over from a neighbouring field. It appears in the panel at the bottom of the screen, like the tips, and stays until you close it with the left mouse button. Several alerts are shown together. They go to the players of the farm that owns the field, each in their own language. Every player chooses in the *Tips* section of the settings how they want them: in the panel, as the small notification of the game, or not at all. The admin can also turn them off for everyone.
+You get an alert about a new threat, about the severe stage, about a threat that came over from a neighbouring field and about the end of the protection when spraying doesn't last until the harvest. It appears in the panel at the bottom of the screen, like the tips, and stays until you close it with the left mouse button. Several alerts are shown together. They go to the players of the farm that owns the field, each in their own language. Every player chooses in the *Player settings* section of the settings how they want them: in the panel, as the small notification of the game, or not at all. The admin can also turn them off for everyone.
 
 <p align="right"><a href="#-contents">⬆️ Back to contents</a></p>
 
 ## 🔧 Settings
 
-You find the mod settings in **ESC > Settings**, in their own **Field Health** tab, split into sections: general, chance of threats, development of threats, spraying and protection, prices, display, crops and tips. The first one switches the whole mod off, and diseases and pests can be switched off separately. The **Crops** section switches off threats for chosen crops of the map. The settings are saved with the savegame, except the **Tips** section: it belongs to each player (on, off, how often, start over) and is kept in the player's profile. Every player can see them, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Hover over an option in the game to see its description.
+You find the mod settings in **ESC > Settings**, in their own **Field Health** tab, split into sections: general, chance of threats, development of threats, spraying and protection, prices, display, crops and player settings. **Difficulty level** at the top sets eight options at once (first table), and *Custom* means that one of them has another value. The first setting below it switches the whole mod off, and diseases and pests can be switched off separately. The **Crops** section switches off threats for chosen crops of the map. The settings are saved with the savegame, except the **Player settings** section: it belongs to each player (tips, look of the notifications, size of the field box, automatic minimap layer) and is kept in the player's profile. Every player can see the other settings, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Hover over an option in the game to see its description.
+
+| Setting | Easy | Normal | Hard |
+|---|---|---|---|
+| Calm start | first year | off | off |
+| Disease chance per season | 5% | 15% | 30% |
+| Pest chance per season | 5% | 10% | 25% |
+| Threat progression | slow | normal | fast |
+| Threat spread | small | medium | large |
+| Spread to neighbouring fields | rarely | sometimes | often |
+| Crop damage | low | normal | high |
+| Coverage for full protection | 80% | 90% | 95% |
 
 | Setting | Values | Default | What it changes |
 |---|---|---|---|
@@ -577,6 +604,7 @@ You find the mod settings in **ESC > Settings**, in their own **Field Health** t
 | Pests | on or off | on | whether pests are active at all |
 | Calm start | off, first year or first two years | off | no new threats in the first year or the first two years of the game |
 | Threats on meadows and fodder crops | on or off | off | whether meadows, grass, clover and alfalfa can get threats |
+| Fields made by players | on or off | on | whether fields made from scratch by players can get threats |
 | Threat limit per farm | unlimited, 1, 2, 3, 5 or 10 | unlimited | how many new threats one farm can get per year |
 | Disease chance per season | 0% to 50% | 15% | disease chance per season on a well farmed field |
 | Pest chance per season | 0% to 50% | 10% | pest chance per season on a well farmed field |
@@ -603,7 +631,7 @@ You find the mod settings in **ESC > Settings**, in their own **Field Health** t
 | Insecticide 5 l canister price | 50 to 600 | 350 | shop price of the 5 l canister |
 | Fungicide 20 l canister price | 200 to 2,000 | 800 | shop price of the 20 l canister |
 | Insecticide 20 l canister price | 200 to 2,000 | 1,200 | shop price of the 20 l canister |
-| Threat notifications | on or off | on | notifications about new and severe threats |
+| Threat notifications | on or off | on | notifications about new and severe threats and about the end of protection |
 | Field info lines | on or off | on | whether the field info box shows the data of the mod |
 | Risk in the field info | on or off | on | whether the field info box shows the risk and its cause |
 
@@ -618,7 +646,7 @@ You find the mod settings in **ESC > Settings**, in their own **Field Health** t
 3. Check the *Protection* layer on the map. Green fields are protected against both kinds of threats.
 4. After a notification, spray the named field with the named product before the threat reaches the severe stage.
 5. An AI worker with fungicide or insecticide sprays unprotected fields completely, and protected ones only where there's a threat.
-6. Lots of fields? Set *Threat limit per farm* or turn on *One spray for both*, and switch off crops that should not get threats in the *Crops* section.
+6. Lots of fields? The layer *Field overview* on the map lists them, the most urgent ones first. You can also set *Threat limit per farm* or turn on *One spray for both*, and switch off crops that should not get threats in the *Crops* section.
 
 **Watch out**
 
@@ -652,7 +680,7 @@ The mod speaks English, Polish, French, German, Spanish (Spain and Latin America
 - **Maps and mod crops:** the mod works on any map. Crops it doesn't know can get grey mould and aphids.
 - **Multiplayer:** the simulation runs on the server and the players see the results. The settings and the commands `fhSet`, `fhClear` and `fhDailyTick` are for the admin only.
 - **Other mods:** every hook of Field Health calls the original game function, and an error in the mod is caught and written to the log, so it can't break the game. Sprayers and tanks from other mods accept the liquids, because they use the common names `FUNGICIDE` and `INSECTICIDE`.
-- **Performance:** most of the work runs once per in-game day and is spread over several frames.
+- **Performance:** the daily work and the counting of your fields after loading are spread over many frames, so the game doesn't freeze.
 - **Savegames:** the mod keeps its data in its own files. Removing it doesn't break your savegame, and updates keep your fields, settings and bought products.
 
 <details>
@@ -694,6 +722,7 @@ Then open the console in the game with the key below <kbd>Esc</kbd> and type a c
 | Command | What it does |
 |---|---|
 | `fhInfo [field number or here]` | shows field data: threats, risk, growth stage, month, weather and timing of every threat |
+| `fhInfo own` | lists the fields made from scratch by players |
 | `fhList` | lists the keys of all threats |
 | `fhSet <field number or here> <threat key> [stage 1-3]` | puts a threat on a field (admin only) |
 | `fhClear <field number or here>` | removes all threats of a field (admin only) |
@@ -802,7 +831,21 @@ Yes. It works on any map and in 20 languages. The diseases and pests are the com
 <details>
 <summary><b>Does it work on my map and with mod crops?</b></summary>
 
-Yes. All crops of the base game and the onions from the Highlands Fishing DLC have their own threats. Crops from maps and mods that the mod doesn't know can get grey mould and aphids. Bananas and coffee of the Beans & Alpacas DLC keep the diseases of the DLC. A field you made bigger in the game (forest mulcher, plough) counts as a whole once the new part is sown with it.
+Yes. All crops of the base game and the onions from the Highlands Fishing DLC have their own threats. Crops from maps and mods that the mod doesn't know can get grey mould and aphids. Bananas and coffee of the Beans & Alpacas DLC keep the diseases of the DLC.
+
+</details>
+
+<details>
+<summary><b>Does it work on fields I made myself?</b></summary>
+
+Yes. A field you made bigger in the game (forest mulcher, plough) counts as a whole once the new part is sown. A field made from scratch on your farmland is found by the mod after a while and gets the number of the farmland (see [Which fields count](#which-fields-count)).
+
+</details>
+
+<details>
+<summary><b>I built my farm on a part of a field. Does that part count?</b></summary>
+
+No. Only field ground counts. There are no threats and no info box on the farmyard, and spraying the rest of the field is enough for full protection.
 
 </details>
 
@@ -851,7 +894,7 @@ Yes. The game skips the two files of the mod in the savegame folder, and only th
 <details>
 <summary><b>Does the mod cost FPS?</b></summary>
 
-It shouldn't. Most of the work runs once per in-game day and is spread over several frames.
+It shouldn't. The daily work and the counting of your fields after loading are spread over many frames.
 
 </details>
 
@@ -885,6 +928,6 @@ And thanks to everyone who plays the mod, reports bugs and shares ideas.
 
 **Have fun and healthy fields!** 🌱
 
-<sub>Field Health 1.6.0.0 • made by MatrikSky</sub>
+<sub>Field Health 1.7.0.0 • made by MatrikSky</sub>
 
 </div>

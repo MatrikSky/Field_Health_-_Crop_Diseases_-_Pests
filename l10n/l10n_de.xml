@@ -236,7 +236,7 @@
         <text name="fh_setting_farmLimit" text="Befallslimit pro Betrieb" />
         <text name="fh_setting_farmLimit_desc" text="Wie oft pro Spieljahr höchstens neuer Befall auf allen Feldern deines Betriebs auftreten kann. Unbegrenzt – jedes Feld hat seine eigene Wahrscheinlichkeit. Stell zum Beispiel 1 oder 2 ein, wenn du viele Felder hast und Krankheiten und Schädlinge selten sein sollen." />
         <text name="fh_setting_notifications" text="Befallsmeldungen" />
-        <text name="fh_setting_notifications_desc" text="Zeigt eine Meldung, wenn auf deinem Feld eine Krankheit oder Schädlinge auftreten und wenn ein Befall stark wird und den Bestand zu zerstören beginnt. Die Meldung nennt das Feld, die Kultur, den Schaderreger und das Mittel, das gespritzt werden muss." />
+        <text name="fh_setting_notifications_desc" text="Zeigt eine Meldung, wenn auf deinem Feld eine Krankheit oder Schädlinge auftreten, wenn ein Befall stark wird und den Bestand zu zerstören beginnt und wenn der Schutz eines Feldes abläuft. Die Meldung nennt das Feld, die Kultur, den Schaderreger und das Mittel, das gespritzt werden muss." />
         <text name="fh_set_on" text="An" />
         <text name="fh_set_off" text="Aus" />
         <text name="fh_set_none" text="Keiner" />
@@ -299,26 +299,30 @@ Der Mod ist realistisch, aber nachsichtig für entspanntes Spielen: Befall erfas
         <text name="fh_help_intro_06" text="Standardwerte. Der Admin kann jeden davon in den Einstellungen ändern (letzte Spalte)." />
         <text name="fh_help_intro_08" text="Wo du deine Felder prüfst" />
         <text name="fh_help_intro_09" text="– Das Fenster „Krankheiten und Schädlinge“ unten rechts (wenn du auf einem Feld bist): Befall mit Stärke, Risiko und seine Hauptursache, Schutz des Feldes, zerstörter Bestand.
-– Karte (ESC &gt; Karte &gt; Pflanzenschutz): fünf Ebenen – Schutz, Krankheiten, Schädlinge, Krankheitsarten und Schädlingsarten.
+– Karte (ESC &gt; Karte &gt; Pflanzenschutz): sechs Ebenen – Schutz, Krankheiten, Schädlinge, Krankheitsarten, Schädlingsarten und Feldübersicht.
 – Minikarte: Ebene mit Alt links + \ umschalten.
-– Meldungen: über neuen Befall, über das starke Stadium und über Befall, der von einem Nachbarfeld übergegriffen hat. Sie erscheinen im Fenster unten am Bildschirm und bleiben, bis du sie mit der linken Maustaste schließt.
+– Meldungen: über neuen Befall, über das starke Stadium, über Befall, der von einem Nachbarfeld übergegriffen hat, und über das Ende des Schutzes, wenn eine Spritzung nicht bis zur Ernte wirkt. Sie erscheinen im Fenster unten am Bildschirm und bleiben, bis du sie mit der linken Maustaste schließt.
 Eine kranke Kultur sieht im Spiel normal aus, deshalb siehst du Befall nur an diesen Stellen und nicht an den Pflanzen. Kurze Tipps unten am Bildschirm führen dich Schritt für Schritt hindurch (du kannst sie in den Einstellungen ausschalten)." />
         <text name="fh_help_origin" text="Wie Befall entsteht" />
         <text name="fh_help_origin_01" text="Jedes Spielerfeld mit wachsender Kultur kann pro Saison höchstens eine Krankheit und eine Schädlingsart bekommen. NPC-Felder, Pappeln und Zwischenfrüchte bekommen nie Befall; Wiesen, Gras, Klee und Luzerne nur, wenn das in den Einstellungen aktiviert ist. Bananen und Kaffee aus dem DLC Beans &amp; Alpacas haben im DLC eigene Krankheiten, deshalb lässt der Mod sie aus.
 Befall tritt nicht an einem zufälligen Tag auf. Jeden Tag berechnet der Mod den Infektionsdruck auf dem Feld und addiert ihn zur Summe der Vortage. Zu Beginn der Saison bekommt das Feld eine zufällige Widerstandsschwelle – überschreitet die Summe des Drucks sie, wird das Feld infiziert. Deshalb tritt Befall in einer Saison früh auf, in einer anderen spät und in einer dritten gar nicht. Der Admin kann den Befall einzelner Kulturen auch im Abschnitt „Kulturen“ der Einstellungen ausschalten." />
-        <text name="fh_help_origin_02" text="Was den Druck bestimmt" />
-        <text name="fh_help_origin_03" text="1. Die Grundwahrscheinlichkeit aus den Einstellungen – standardmäßig 15 % für eine Krankheit und 10 % für Schädlinge pro Saison.
+        <text name="fh_help_origin_02" text="Welche Felder zählen" />
+        <text name="fh_help_origin_03" text="– Felder der Karte. Ein Stück, das im Spiel neben einem Feld auf demselben Grundstück dazukommt, gehört zu diesem Feld, solange darauf eine Kultur wächst.
+– Neu angelegte Felder abseits der Felder der Karte: Ackerboden auf deinem Grundstück, mindestens 0,05 ha. Der Mod findet sie nach einer Weile von selbst und gibt ihnen die Nummer des Grundstücks („45“ oder „45b“, wenn dort mehrere Felder sind). Die Saison eines solchen Feldes zählt ab dem Tag, an dem der Mod es gefunden hat. Der Admin kann sie mit der Einstellung „Von Spielern angelegte Felder“ ausschalten.
+– Weinberge und Olivenhaine, schmale Streifen (bis etwa 8 m) und Stellen ohne Ackerboden zählen nicht, z. B. ein Hof, der auf einem Teil eines Feldes gebaut wurde. Dort gibt es weder Befall noch Feldinfo, und für den Schutz des Feldes reicht es, den Rest zu spritzen." />
+        <text name="fh_help_origin_04" text="Was den Druck bestimmt" />
+        <text name="fh_help_origin_05" text="1. Die Grundwahrscheinlichkeit aus den Einstellungen – standardmäßig 15 % für eine Krankheit und 10 % für Schädlinge pro Saison.
 2. Das Risiko des Feldes, also wie du es bewirtschaftest: Düngung, Bodenbearbeitung, Fruchtfolge und Unkraut (Seite „Deine Bewirtschaftung“).
 3. Wie häufig der Schaderreger ist – häufige Krankheiten und Schädlinge treten viel öfter auf als seltene (Seiten „Krankheiten“ und „Schädlinge“).
 4. Jahreszeit und Wachstumsstadium – außerhalb seiner Zeit greift ein Schaderreger gar nicht an (Seite „Jahreszeiten und Wachstumsstadien“).
 5. Das Wetter der letzten Tage – Regen fördert Pilzkrankheiten, Wärme und Trockenheit die meisten Schädlinge (Seite „Wetter“)." />
-        <text name="fh_help_origin_04" text="Wahrscheinlichkeit pro Saison" />
-        <text name="fh_help_origin_05" text="So verändert das Risiko des Feldes die Befallswahrscheinlichkeit über die ganze Saison bei den Standardeinstellungen:" />
-        <text name="fh_help_origin_07" text="Die Tabelle gilt für eine Kultur mit einer durchschnittlichen Zahl an Schaderregern, die über deren gesamte Zeit wächst. Kulturen, die von vielen häufigen Krankheiten oder Schädlingen befallen werden, trifft es öfter (bis zum 1,4-Fachen), Kulturen mit wenigen Schaderregern seltener (bis zum 0,5-Fachen):" />
-        <text name="fh_help_origin_09" text="Welcher Schaderreger auftritt" />
-        <text name="fh_help_origin_10" text="Kommt es zu einer Infektion, wählt der Mod einen der Schaderreger, die die Kultur an diesem Tag befallen können. Die Wahrscheinlichkeit jedes einzelnen richtet sich nach seinem Tagesdruck: Häufigkeit mal Risiko des Feldes, Jahreszeit und Wetter. Beispiel: Auf Weizen treten im Mai bei Regenwetter am häufigsten Septoria oder Mehltau auf, während der seltene, wärmeliebende Schwarzrost fast nie vorkommt." />
-        <text name="fh_help_origin_11" text="Spritzen vor der Infektion" />
-        <text name="fh_help_origin_12" text="Ist das Feld zum Zeitpunkt der Infektion auf mindestens 90 % seiner Fläche mit dem richtigen Mittel gespritzt, schlägt die Infektion fehl, und das Feld bekommt in dieser Saison keinen Befall dieser Art. Bei geringerer Abdeckung kann Befall auftreten, aber nur auf den nicht gespritzten Teilen. Vorbeugend spritzen musst du aber nicht: Eine Spritzung nach der Meldung reicht auch, denn der Bestand stirbt erst im starken Stadium ab." />
+        <text name="fh_help_origin_06" text="Wahrscheinlichkeit pro Saison" />
+        <text name="fh_help_origin_07" text="So verändert das Risiko des Feldes die Befallswahrscheinlichkeit über die ganze Saison bei den Standardeinstellungen:" />
+        <text name="fh_help_origin_09" text="Die Tabelle gilt für eine Kultur mit einer durchschnittlichen Zahl an Schaderregern, die über deren gesamte Zeit wächst. Kulturen, die von vielen häufigen Krankheiten oder Schädlingen befallen werden, trifft es öfter (bis zum 1,4-Fachen), Kulturen mit wenigen Schaderregern seltener (bis zum 0,5-Fachen):" />
+        <text name="fh_help_origin_11" text="Welcher Schaderreger auftritt" />
+        <text name="fh_help_origin_12" text="Kommt es zu einer Infektion, wählt der Mod einen der Schaderreger, die die Kultur an diesem Tag befallen können. Die Wahrscheinlichkeit jedes einzelnen richtet sich nach seinem Tagesdruck: Häufigkeit mal Risiko des Feldes, Jahreszeit und Wetter. Beispiel: Auf Weizen treten im Mai bei Regenwetter am häufigsten Septoria oder Mehltau auf, während der seltene, wärmeliebende Schwarzrost fast nie vorkommt." />
+        <text name="fh_help_origin_13" text="Spritzen vor der Infektion" />
+        <text name="fh_help_origin_14" text="Ist das Feld zum Zeitpunkt der Infektion auf mindestens 90 % seiner Fläche mit dem richtigen Mittel gespritzt, schlägt die Infektion fehl, und das Feld bekommt in dieser Saison keinen Befall dieser Art. Bei geringerer Abdeckung kann Befall auftreten, aber nur auf den nicht gespritzten Teilen. Vorbeugend spritzen musst du aber nicht: Eine Spritzung nach der Meldung reicht auch, denn der Bestand stirbt erst im starken Stadium ab." />
         <text name="fh_help_timing" text="Jahreszeiten und Wachstumsstadien" />
         <text name="fh_help_timing_01" text="Jede Krankheit und jeder Schädling hat seine Zeit: Er greift nur in bestimmten Monaten und nur in bestimmten Wachstumsstadien der Kultur an. Innerhalb dieser Zeit gibt es einen Höhepunkt, an dem er am gefährlichsten ist. Außerhalb seiner Zeit tritt ein Schaderreger gar nicht auf – auch nicht von einem Nachbarfeld aus." />
         <text name="fh_help_timing_02" text="Wachstumsstadien" />
@@ -356,7 +360,7 @@ Befall tritt nicht an einem zufälligen Tag auf. Jeden Tag berechnet der Mod den
 – Fungizid schützt nicht vor Schädlingen und Insektizid nicht vor Krankheiten. Für vollen Schutz brauchst du beides. Mit der Einstellung „Eine Spritzung für alles“ reicht eines davon.
 – Ausgelassene Keile und Vorgewende zählen: Unter 90 % Abdeckung kann Befall auf nicht gespritzten Streifen auftreten.
 – Die Mittel düngen nicht und bekämpfen kein Unkraut.
-– Bei kürzerer Schutzdauer (Einstellung) endet der Schutz des ganzen Feldes so lange nach der letzten Spritzung." />
+– Bei kürzerer Schutzdauer (Einstellung) endet der Schutz des ganzen Feldes, sobald diese Zeit seit der letzten Spritzung abgelaufen ist. Du bekommst dann eine Meldung." />
         <text name="fh_help_map" text="Karte und Feldinfo" />
         <text name="fh_help_map_01" text="Feldinfo" />
         <text name="fh_help_map_02" text="Wenn du auf einem Feld bist, zeigt das Fenster „Krankheiten und Schädlinge“ unten rechts, neben der Feldinfo des Spiels:
@@ -364,17 +368,18 @@ Befall tritt nicht an einem zufälligen Tag auf. Jeden Tag berechnet der Mod den
 – Krankheitsrisiko und Schädlingsrisiko: gering, normal, erhöht oder hoch, ab erhöht auch die Hauptursache,
 – Krankheitsschutz und Schädlingsschutz: wie viel des Feldes gespritzt ist,
 – einen Hinweis, welches Mittel gegen den Befall hilft.
-– Zerstörter Bestand: wie viel Bestand das starke Stadium in dieser Saison zerstört hat (Fläche und Anteil des Feldes)." />
+– Zerstörter Bestand: wie viel Bestand das starke Stadium in dieser Saison zerstört hat (Fläche und Anteil des Feldes).
+Jeder Spieler wählt in den Einstellungen („Größe der Feldanzeige“), ob das Fenster vollständig, kurz (nur Befall und Schutz) oder aus ist." />
         <text name="fh_help_map_03" text="Karte" />
-        <text name="fh_help_map_04" text="Wähle unter ESC &gt; Karte die Seite „Pflanzenschutz“. Unter ihrem Titel schaltet eine zweite Auswahl mit Pfeilen zwischen fünf Ebenen um. Ein Klick auf einen Legendeneintrag blendet ihn auf der Karte aus. Angezeigt werden nur Felder deines Betriebs mit wachsender Kultur. Klicke auf ein Grundstück, um Befall und Schutz seiner Felder zu sehen. Felder mit einer Kultur, die keinen Befall bekommen kann (z. B. Wiesen, Gras und Zwischenfrüchte oder eine in den Einstellungen ausgeschaltete Kultur), werden nicht angezeigt, und auf einem Feld mit mehreren Kulturen siehst du nur den Teil mit der Kultur der Saison." />
+        <text name="fh_help_map_04" text="Wähle unter ESC &gt; Karte die Seite „Pflanzenschutz“. Unter ihrem Titel schaltet eine zweite Auswahl mit Pfeilen zwischen sechs Ebenen um. Ein Klick auf einen Legendeneintrag blendet ihn auf der Karte aus. Angezeigt werden nur Felder deines Betriebs mit wachsender Kultur. Klicke auf ein Grundstück, um Befall und Schutz seiner Felder zu sehen. Felder mit einer Kultur, die keinen Befall bekommen kann (z. B. Wiesen, Gras und Zwischenfrüchte oder eine in den Einstellungen ausgeschaltete Kultur), werden nicht angezeigt, und auf einem Feld mit mehreren Kulturen siehst du nur den Teil mit der Kultur der Saison. Die Ebene „Feldübersicht“ zeigt jedes Feld in einer Farbe und listet deine Felder unter der Legende auf, die dringendsten zuerst. Ein Klick auf ein Feld in dieser Liste bewegt die Karte dorthin." />
         <text name="fh_help_map_06" text="Farben der Befallsarten" />
         <text name="fh_help_map_08" text="Minikarte" />
-        <text name="fh_help_map_09" text="Alt links + \ schaltet die Ebene der Minikarte um: Schutz, Krankheiten, Schädlinge und keine Ebene. Die Tasten kannst du während des Spiels unter ESC &gt; Einstellungen &gt; Steuerung ändern, Eintrag „Field Health – Pflanzenschutz-Ebene auf der Minikarte“ (das Hauptmenü zeigt keine Mod-Tasten, weil Mods erst mit dem Spielstand geladen werden). Wenn du in einem laufenden Traktor mit einer Spritze voll Fungizid oder Insektizid sitzt und die Minikarten-Ebene aus ist, schaltet sich die Schutz-Ebene von selbst ein und geht einige Sekunden nach dem Abstellen des Motors oder dem Aussteigen wieder aus. Drückst du in der Zeit die Taste, bleibt deine Wahl. Jeder Tastendruck zeigt den Namen der Ebene auf dem Bildschirm." />
+        <text name="fh_help_map_09" text="Alt links + \ schaltet die Ebene der Minikarte um: Schutz, Krankheiten, Schädlinge und keine Ebene. Die Tasten kannst du während des Spiels unter ESC &gt; Einstellungen &gt; Steuerung ändern, Eintrag „Field Health – Pflanzenschutz-Ebene auf der Minikarte“ (das Hauptmenü zeigt keine Mod-Tasten, weil Mods erst mit dem Spielstand geladen werden). Wenn du in einem laufenden Traktor mit einer Spritze voll Fungizid oder Insektizid sitzt und die Minikarten-Ebene aus ist, schaltet sich die Schutz-Ebene von selbst ein und geht einige Sekunden nach dem Abstellen des Motors oder dem Aussteigen wieder aus. Drückst du in der Zeit die Taste, bleibt deine Wahl. Jeder Tastendruck zeigt den Namen der Ebene auf dem Bildschirm. Jeder Spieler kann dieses automatische Einschalten in den Einstellungen abstellen („Automatische Ebene auf der Minikarte“)." />
         <text name="fh_help_pf" text="Precision Farming" />
         <text name="fh_help_pf_01" text="Mit Precision Farming arbeitet Field Health als dessen Erweiterung und nutzt seine Bodenkarten. Statt der Düngung allgemein zählt der Stickstoff im Vergleich zum Sollwert und statt der Kalkung allgemein der pH-Wert des Bodens." />
         <text name="fh_help_pf_03" text="Der beste Schutz ist dieselbe Arbeit, die du für den Ertrag machst: Düngen auf den Sollwert, Kalken auf den optimalen pH-Wert und Zwischenfrüchte. Der Konsolenbefehl fhPrecisionFarming schreibt ins Log, wie der Mod die Daten von Precision Farming liest." />
         <text name="fh_help_settings" text="Einstellungen" />
-        <text name="fh_help_settings_01" text="Die Mod-Einstellungen findest du unter ESC &gt; Einstellungen in einem eigenen Reiter „Field Health“, der in Abschnitte gegliedert ist. Sie werden mit dem Spielstand gespeichert. Jeder Spieler sieht sie, im Mehrspielermodus kann sie aber nur der Admin ändern (auf einem dedizierten Server melde dich zuerst als Admin an). Fahre mit der Maus über eine Option, um ihre Beschreibung zu sehen. Der Abschnitt „Kulturen“ schaltet den Befall einzelner Kulturen der Karte aus. Der Abschnitt „Tipps“ gilt für jeden Spieler einzeln und wird nicht im Spielstand gespeichert: Er schaltet die kurzen Tipps unten am Bildschirm ein oder aus, legt fest, wie oft sie kommen, und startet sie auf Wunsch neu. Dort wählst du auch, wie Meldungen über Befall erscheinen: im Fenster unten am Bildschirm, als kleine Meldung des Spiels oder gar nicht. Tipps und Meldungen im Fenster schließt du mit der linken Maustaste." />
+        <text name="fh_help_settings_01" text="Die Mod-Einstellungen findest du unter ESC &gt; Einstellungen in einem eigenen Reiter „Field Health“, der in Abschnitte gegliedert ist. Sie werden mit dem Spielstand gespeichert. Jeder Spieler sieht sie, im Mehrspielermodus kann sie aber nur der Admin ändern (auf einem dedizierten Server melde dich zuerst als Admin an). Fahre mit der Maus über eine Option, um ihre Beschreibung zu sehen. „Schwierigkeitsgrad“ oben im Reiter stellt acht Optionen auf einmal ein (Tabelle unten), und „Benutzerdefiniert“ heißt, dass eine davon einen anderen Wert hat. Der Abschnitt „Kulturen“ schaltet den Befall einzelner Kulturen der Karte aus. Der Abschnitt „Einstellungen des Spielers“ gilt für jeden Spieler einzeln und wird nicht im Spielstand gespeichert: Er schaltet die kurzen Tipps unten am Bildschirm ein oder aus, legt fest, wie oft sie kommen, und startet sie auf Wunsch neu. Außerdem regelt er die Größe der Feldanzeige und die automatische Ebene der Minikarte. Dort wählst du auch, wie Meldungen über Befall erscheinen: im Fenster unten am Bildschirm, als kleine Meldung des Spiels oder gar nicht. Tipps und Meldungen im Fenster schließt du mit der linken Maustaste." />
         <text name="fh_help_tips" text="Tipps" />
         <text name="fh_help_tips_01" text="Ein Plan für gesunde Felder" />
         <text name="fh_help_tips_02" text="1. Dünge nach Bedarf, kalke und säe nicht zwei Jahre hintereinander dieselbe Kultur. Säe zwischen den Hauptkulturen eine Zwischenfrucht.
@@ -406,7 +411,7 @@ Der Tippverlauf jedes Spielers liegt in seinem Spielprofil (modSettings/FS25_Fie
         <!-- Crops section and tips (1.5) -->
         <text name="fh_settings_section_crops" text="Kulturen" />
         <text name="fh_setting_crop_desc" text="Aus: Diese Kultur bekommt keinen Befall. Vorhandener Befall verschwindet am nächsten Tag und ihre Felder werden auf der Schutzkarte nicht angezeigt." />
-        <text name="fh_settings_section_tips" text="Tipps" />
+        <text name="fh_settings_section_tips" text="Einstellungen des Spielers" />
         <text name="fh_setting_tips" text="Tipps auf dem Bildschirm" />
         <text name="fh_setting_tips_desc" text="Kurze Tipps für Einsteiger unten am Bildschirm. Diese Einstellung gilt nur für dich und für alle Spielstände." />
         <text name="fh_setting_tipsFrequency" text="Häufigkeit der Tipps" />
@@ -504,6 +509,32 @@ Der Tippverlauf jedes Spielers liegt in seinem Spielprofil (modSettings/FS25_Fie
         <text name="fh_set_alertPanel" text="Fenster" />
         <text name="fh_set_alertSmall" text="Kleine Meldung" />
         <text name="fh_hud_damage" text="Zerstörter Bestand" />
+        <!-- 1.7 -->
+        <text name="fh_setting_difficulty" text="Schwierigkeitsgrad" />
+        <text name="fh_setting_difficulty_desc" text="Stellt mehrere der Optionen unten auf einmal ein: den ruhigen Start, die Krankheits- und Schädlingschance, Entwicklung und Ausdehnung des Befalls, das Übergreifen auf Nachbarfelder, die Schäden am Bestand und die Abdeckung für vollen Schutz. Alle anderen Einstellungen bleiben, wie sie sind. Jede dieser Optionen kannst du danach einzeln ändern, dann steht hier Benutzerdefiniert." />
+        <text name="fh_set_diffEasy" text="Leicht" />
+        <text name="fh_set_diffNormal" text="Normal" />
+        <text name="fh_set_diffHard" text="Schwer" />
+        <text name="fh_set_diffCustom" text="Benutzerdefiniert" />
+        <text name="fh_setting_ownFields" text="Von Spielern angelegte Felder" />
+        <text name="fh_setting_ownFields_desc" text="Ob Felder, die Spieler abseits der Felder der Karte neu angelegt haben, von Krankheiten und Schädlingen befallen werden können. Ein solches Feld bekommt die Nummer des Grundstücks, auf dem es liegt (mit einem Buchstaben, wenn dort mehrere Felder sind), und seine Saison zählt ab dem Tag, an dem der Mod es findet. Aus: Bestände außerhalb der Felder der Karte bleiben gesund." />
+        <text name="fh_setting_hudStyle" text="Größe der Feldanzeige" />
+        <text name="fh_setting_hudStyle_desc" text="Wie viel dir das Fenster Krankheiten und Schädlinge zeigt, wenn du auf einem Feld bist. Vollständig: alles. Kurz: nur Befall, Schutz und das Mittel zum Spritzen, ohne Risiko und zerstörten Bestand. Aus: Die Fenster des Spiels sehen aus wie ohne Mod. Das gilt nur für dich und wird nicht im Spielstand gespeichert." />
+        <text name="fh_set_hudFull" text="Vollständig" />
+        <text name="fh_set_hudShort" text="Kurz" />
+        <text name="fh_setting_autoLayer" text="Automatische Ebene auf der Minikarte" />
+        <text name="fh_setting_autoLayer_desc" text="Ob die Schutzebene von selbst auf der Minikarte erscheint, wenn du in einem laufenden Traktor mit einer Spritze mit Fungizid oder Insektizid sitzt, und nach der Arbeit wieder verschwindet. Aus: Die Ebenen der Minikarte wechselst du nur mit der Taste. Das gilt nur für dich und wird nicht im Spielstand gespeichert." />
+        <text name="fh_alert_title_expired" text="Schutz abgelaufen" />
+        <text name="fh_alert_expiredDisease" text="Feld %s (%s): Der Schutz vor Krankheiten ist abgelaufen. Erneut spritzen: %s." />
+        <text name="fh_alert_expiredPest" text="Feld %s (%s): Der Schutz vor Schädlingen ist abgelaufen. Erneut spritzen: %s." />
+        <text name="fh_map_layerFields" text="Feldübersicht" />
+        <text name="fh_map_fieldThreat" text="Befall" />
+        <text name="fh_map_fieldUnprotected" text="Nicht voll geschützt" />
+        <text name="fh_map_fieldFine" text="Alles in Ordnung" />
+        <text name="fh_tip_overview_title" text="Alle Felder in einer Liste" />
+        <text name="fh_tip_overview" text="Bei vielen Feldern verliert man leicht den Überblick, deshalb hat die Kartenseite %s eine Ebene namens %s. Dort hat jedes Feld eine Farbe: Rot steht für Befall, Gelb für fehlenden vollen Schutz und Grün für ein Feld, das gerade nichts braucht. Unter der Legende stehen deine Felder mit ihrem Befall, die dringendsten zuerst. Klicke auf ein Feld in der Liste, und die Karte springt dorthin." />
+        <text name="fh_tip_ownField_title" text="Dein eigenes Feld" />
+        <text name="fh_tip_ownField" text="Field Health hat ein neu angelegtes Feld gefunden und ihm die Nummer %s gegeben, nach dem Grundstück, auf dem es liegt. Ab jetzt verhält es sich wie jedes andere Feld: Es kann Krankheiten und Schädlinge bekommen, hat seinen eigenen Schutz und ist auf der Karte und in Meldungen zu sehen. Seine Saison beginnt heute, was vorher war, zählt also nicht gegen das Feld. In den Einstellungen des Mods lassen sich solche Felder abschalten." />
 
 
 

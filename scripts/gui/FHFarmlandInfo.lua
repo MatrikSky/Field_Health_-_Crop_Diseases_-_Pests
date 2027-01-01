@@ -32,7 +32,7 @@ end
 -- Short name of the threat of a category on the farmland ("+n" for more kinds).
 local function threatOnFarmland(farmlandId, category)
     local names, count, first = {}, 0, nil
-    for _, field in ipairs(g_fieldManager:getFields() or {}) do
+    for _, field in ipairs(FHUtil.getFields()) do
         if field.farmland ~= nil and field.farmland.id == farmlandId then
             local entry = FHSimulation:getEntry(FHUtil.getFieldId(field))
             local threat = entry ~= nil and FHSimulation:getActiveThreat(entry, category) or nil
@@ -53,7 +53,7 @@ local function protectionText(share)
     if share >= FHSettings.get("protectionThreshold") then
         return FHUtil.text("fh_map_protectedUntilHarvest")
     end
-    return FHUtil.percent(share)
+    return FHUtil.coveragePercent(share)
 end
 
 -- {label, value} pairs for a farmland; empty without growing crops.

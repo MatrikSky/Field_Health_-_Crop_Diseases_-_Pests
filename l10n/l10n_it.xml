@@ -236,7 +236,7 @@
         <text name="fh_setting_farmLimit" text="Limite di avversità per azienda" />
         <text name="fh_setting_farmLimit_desc" text="Numero massimo di nuove avversità su tutti i campi della tua azienda per anno di gioco. Illimitato – ogni campo ha la sua probabilità. Imposta per esempio 1 o 2 se hai molti campi e vuoi che malattie e parassiti siano rari." />
         <text name="fh_setting_notifications" text="Avvisi delle avversità" />
-        <text name="fh_setting_notifications_desc" text="Mostra un messaggio quando una malattia o dei parassiti compaiono sul tuo campo e quando un'avversità diventa grave e inizia a distruggere la coltura. Il messaggio indica il campo, la coltura, l'avversità e il prodotto da usare." />
+        <text name="fh_setting_notifications_desc" text="Mostra un messaggio quando una malattia o dei parassiti compaiono sul tuo campo, quando un'avversità diventa grave e inizia a distruggere la coltura e quando termina la protezione di un campo. Il messaggio indica il campo, la coltura, l'avversità e il prodotto da usare." />
         <text name="fh_set_on" text="Attivato" />
         <text name="fh_set_off" text="Disattivato" />
         <text name="fh_set_none" text="Nessuna" />
@@ -299,26 +299,30 @@ La mod è realistica ma indulgente con chi gioca in modo rilassato: un'avversit�
         <text name="fh_help_intro_06" text="Valori predefiniti. L'amministratore può cambiarli tutti nelle impostazioni (ultima colonna)." />
         <text name="fh_help_intro_08" text="Dove controllare i tuoi campi" />
         <text name="fh_help_intro_09" text="– Il riquadro «Malattie e parassiti» in basso a destra (quando sei su un campo): avversità con la loro gravità, rischio e causa principale, protezione del campo, coltura distrutta.
-– Mappa (ESC &gt; Mappa &gt; Difesa delle colture): cinque livelli – protezione, malattie, parassiti, tipi di malattia e tipi di parassita.
+– Mappa (ESC &gt; Mappa &gt; Difesa delle colture): sei livelli – protezione, malattie, parassiti, tipi di malattia, tipi di parassita e panoramica dei campi.
 – Minimappa: cambia livello con Alt sinistro + \.
-– Avvisi: per una nuova avversità, per lo stadio grave e per un'avversità arrivata da un campo vicino. Compaiono nel riquadro in basso sullo schermo e restano finché non li chiudi con il tasto sinistro del mouse.
+– Avvisi: per una nuova avversità, per lo stadio grave, per un'avversità arrivata da un campo vicino e per la fine della protezione, se il trattamento non dura fino al raccolto. Compaiono nel riquadro in basso sullo schermo e restano finché non li chiudi con il tasto sinistro del mouse.
 Una coltura malata nel gioco sembra normale, quindi le avversità le vedi solo in questi punti, non sulle piante. Brevi suggerimenti in basso sullo schermo ti guidano passo per passo (puoi disattivarli nelle impostazioni)." />
         <text name="fh_help_origin" text="Da dove nascono le avversità" />
         <text name="fh_help_origin_01" text="Ogni campo di un giocatore con una coltura in crescita può avere al massimo una malattia e un tipo di parassita per stagione. I campi degli NPC, il pioppo e le colture intercalari non hanno mai avversità; prati, erba, trifoglio ed erba medica solo se attivato nelle impostazioni. Banane e caffè del DLC Beans &amp; Alpacas hanno malattie proprie nel DLC, quindi la mod non li tocca.
 Un'avversità non compare in un giorno a caso. Ogni giorno la mod calcola la pressione d'infezione sul campo e la somma a quella dei giorni precedenti. All'inizio della stagione il campo riceve una soglia di resistenza casuale: quando la somma della pressione la supera, il campo si infetta. Per questo un'avversità compare presto in una stagione, tardi in un'altra e in una terza per niente. L'admin può anche disattivare le avversità di alcune colture nella sezione «Colture» delle impostazioni." />
-        <text name="fh_help_origin_02" text="Che cosa fa salire la pressione" />
-        <text name="fh_help_origin_03" text="1. La probabilità di base delle impostazioni: di default 15% per una malattia e 10% per i parassiti in una stagione.
+        <text name="fh_help_origin_02" text="Quali campi contano" />
+        <text name="fh_help_origin_03" text="– I campi della mappa. Una parte aggiunta nel gioco accanto a un campo, sullo stesso terreno, appartiene a quel campo finché ci cresce una coltura.
+– I campi creati da zero, lontano dai campi della mappa: terra coltivata sul tuo terreno, almeno 0,05 ha. La mod li trova da sola dopo un po' e dà loro il numero del terreno («45», o «45b» se ci sono più campi). La stagione di un campo così conta dal giorno in cui la mod l'ha trovato. L'amministratore può disattivarli con l'impostazione «Campi creati dai giocatori».
+– Non contano i vigneti e gli oliveti, le strisce strette (fino a circa 8 m) e i punti senza terra coltivata, ad es. un'azienda costruita su una parte di un campo. Lì non ci sono né avversità né il riquadro informazioni, e per proteggere il campo basta trattare il resto." />
+        <text name="fh_help_origin_04" text="Che cosa fa salire la pressione" />
+        <text name="fh_help_origin_05" text="1. La probabilità di base delle impostazioni: di default 15% per una malattia e 10% per i parassiti in una stagione.
 2. Il rischio del campo, cioè come lo coltivi: concimazione, lavorazione del terreno, rotazione e infestanti (pagina «Come coltivi»).
 3. Quanto è diffusa l'avversità: malattie e parassiti comuni compaiono molto più spesso di quelli rari (pagine «Malattie» e «Parassiti»).
 4. Il periodo dell'anno e la fase di sviluppo: fuori dal suo periodo un'avversità non attacca affatto (pagina «Stagioni e fasi di sviluppo»).
 5. Il meteo degli ultimi giorni: la pioggia favorisce le malattie fungine, il caldo e la siccità la maggior parte dei parassiti (pagina «Meteo»)." />
-        <text name="fh_help_origin_04" text="Probabilità per stagione" />
-        <text name="fh_help_origin_05" text="Ecco come il rischio del campo cambia la probabilità di un'avversità nell'arco di tutta la stagione con le impostazioni predefinite:" />
-        <text name="fh_help_origin_07" text="La tabella vale per una coltura con un numero medio di avversità che cresce per tutto il loro periodo. Le colture attaccate da molte malattie o molti parassiti comuni ne soffrono più spesso (fino a 1,4 volte), quelle con poche avversità più di rado (fino a 0,5 volte):" />
-        <text name="fh_help_origin_09" text="Quale avversità compare" />
-        <text name="fh_help_origin_10" text="Quando avviene un'infezione, la mod sceglie una delle avversità che possono attaccare la coltura in quel giorno. La probabilità di ciascuna è proporzionale alla sua pressione del giorno: diffusione moltiplicata per il rischio del campo, il periodo dell'anno e il meteo. Esempio: sul frumento a maggio con tempo piovoso compaiono più spesso la septoriosi o l'oidio, mentre la ruggine nera, rara e amante del caldo, quasi mai." />
-        <text name="fh_help_origin_11" text="Trattare prima dell'infezione" />
-        <text name="fh_help_origin_12" text="Se al momento dell'infezione il campo è trattato con il prodotto giusto su almeno il 90% della superficie, l'infezione fallisce e il campo non avrà avversità di quel tipo in questa stagione. Con una copertura minore l'avversità può comparire, ma solo nelle parti non trattate. Non serve però trattare in anticipo: basta anche un trattamento dopo l'avviso, perché la coltura muore solo allo stadio grave." />
+        <text name="fh_help_origin_06" text="Probabilità per stagione" />
+        <text name="fh_help_origin_07" text="Ecco come il rischio del campo cambia la probabilità di un'avversità nell'arco di tutta la stagione con le impostazioni predefinite:" />
+        <text name="fh_help_origin_09" text="La tabella vale per una coltura con un numero medio di avversità che cresce per tutto il loro periodo. Le colture attaccate da molte malattie o molti parassiti comuni ne soffrono più spesso (fino a 1,4 volte), quelle con poche avversità più di rado (fino a 0,5 volte):" />
+        <text name="fh_help_origin_11" text="Quale avversità compare" />
+        <text name="fh_help_origin_12" text="Quando avviene un'infezione, la mod sceglie una delle avversità che possono attaccare la coltura in quel giorno. La probabilità di ciascuna è proporzionale alla sua pressione del giorno: diffusione moltiplicata per il rischio del campo, il periodo dell'anno e il meteo. Esempio: sul frumento a maggio con tempo piovoso compaiono più spesso la septoriosi o l'oidio, mentre la ruggine nera, rara e amante del caldo, quasi mai." />
+        <text name="fh_help_origin_13" text="Trattare prima dell'infezione" />
+        <text name="fh_help_origin_14" text="Se al momento dell'infezione il campo è trattato con il prodotto giusto su almeno il 90% della superficie, l'infezione fallisce e il campo non avrà avversità di quel tipo in questa stagione. Con una copertura minore l'avversità può comparire, ma solo nelle parti non trattate. Non serve però trattare in anticipo: basta anche un trattamento dopo l'avviso, perché la coltura muore solo allo stadio grave." />
         <text name="fh_help_timing" text="Stagioni e fasi di sviluppo" />
         <text name="fh_help_timing_01" text="Ogni malattia e ogni parassita ha il suo periodo: attacca solo in certi mesi e solo in certe fasi di sviluppo della coltura. Dentro questo periodo ha un picco in cui è più pericoloso. Fuori dal suo periodo un'avversità non compare affatto, e non può nemmeno arrivare da un campo vicino." />
         <text name="fh_help_timing_02" text="Fasi di sviluppo" />
@@ -356,7 +360,7 @@ Un'avversità non compare in un giorno a caso. Ogni giorno la mod calcola la pre
 – Il fungicida non protegge dai parassiti e l'insetticida non protegge dalle malattie. Per una protezione completa servono entrambi. Con l'impostazione «Un trattamento per tutto» ne basta uno.
 – Punte e capezzagne saltate contano: sotto il 90% di copertura un'avversità può comparire sulle strisce non trattate.
 – I prodotti non concimano e non eliminano le infestanti.
-– Con una protezione più breve (impostazione) la protezione di tutto il campo finisce dopo quel tempo dall'ultimo trattamento." />
+– Con una protezione più breve (impostazione) la protezione di tutto il campo finisce dopo quel tempo dall'ultimo trattamento. In quel momento ricevi un avviso." />
         <text name="fh_help_map" text="Mappa e informazioni campo" />
         <text name="fh_help_map_01" text="Riquadro informazioni del campo" />
         <text name="fh_help_map_02" text="Quando sei su un campo, il riquadro «Malattie e parassiti» in basso a destra, accanto alle informazioni del campo del gioco, mostra:
@@ -364,17 +368,18 @@ Un'avversità non compare in un giorno a caso. Ogni giorno la mod calcola la pre
 – Rischio malattie e Rischio parassiti: basso, normale, elevato o alto, e da elevato in su anche la causa principale,
 – Protezione – malattie e Protezione – parassiti: quanta parte del campo è trattata,
 – un'indicazione del prodotto che combatte l'avversità.
-– Coltura distrutta: quanta coltura ha distrutto lo stadio grave in questa stagione (superficie e quota del campo)." />
+– Coltura distrutta: quanta coltura ha distrutto lo stadio grave in questa stagione (superficie e quota del campo).
+Ogni giocatore sceglie nelle impostazioni («Dimensione del riquadro del campo») se il riquadro è completo, breve (solo avversità e protezione) o spento." />
         <text name="fh_help_map_03" text="Mappa" />
-        <text name="fh_help_map_04" text="In ESC &gt; Mappa scegli la pagina «Difesa delle colture». Sotto il titolo un secondo selettore con le frecce passa tra cinque livelli. Un clic su una voce della legenda la nasconde sulla mappa. Vengono mostrati solo i campi della tua azienda con una coltura in crescita. Clicca su un terreno per vedere le avversità e la protezione dei suoi campi. I campi con una coltura che non può avere avversità (ad es. prati, erba e colture intercalari, o una coltura disattivata nelle impostazioni) non vengono mostrati, e in un campo diviso tra più colture si vede solo la parte con la coltura della stagione." />
+        <text name="fh_help_map_04" text="In ESC &gt; Mappa scegli la pagina «Difesa delle colture». Sotto il titolo un secondo selettore con le frecce passa tra sei livelli. Un clic su una voce della legenda la nasconde sulla mappa. Vengono mostrati solo i campi della tua azienda con una coltura in crescita. Clicca su un terreno per vedere le avversità e la protezione dei suoi campi. I campi con una coltura che non può avere avversità (ad es. prati, erba e colture intercalari, o una coltura disattivata nelle impostazioni) non vengono mostrati, e in un campo diviso tra più colture si vede solo la parte con la coltura della stagione. Il livello «Panoramica dei campi» mostra ogni campo in un solo colore ed elenca i tuoi campi sotto la legenda, prima i più urgenti. Un clic su un campo dell'elenco sposta la mappa lì." />
         <text name="fh_help_map_06" text="Colori dei tipi di avversità" />
         <text name="fh_help_map_08" text="Minimappa" />
-        <text name="fh_help_map_09" text="Alt sinistro + \ cambia il livello della minimappa: protezione, malattie, parassiti e nessun livello. Puoi cambiare i tasti durante la partita in ESC &gt; Impostazioni &gt; Comandi, voce «Field Health – livello difesa delle colture sulla minimappa» (il menu principale non mostra i tasti delle mod, perché le mod vengono caricate con il salvataggio). Quando sei su un trattore acceso con un'irroratrice di fungicida o insetticida e il livello della minimappa è spento, il livello di protezione si accende da solo e sparisce alcuni secondi dopo che spegni il motore o scendi dal trattore. Se nel frattempo premi il tasto, resta la tua scelta. Ogni pressione del tasto mostra il nome del livello sullo schermo." />
+        <text name="fh_help_map_09" text="Alt sinistro + \ cambia il livello della minimappa: protezione, malattie, parassiti e nessun livello. Puoi cambiare i tasti durante la partita in ESC &gt; Impostazioni &gt; Comandi, voce «Field Health – livello difesa delle colture sulla minimappa» (il menu principale non mostra i tasti delle mod, perché le mod vengono caricate con il salvataggio). Quando sei su un trattore acceso con un'irroratrice di fungicida o insetticida e il livello della minimappa è spento, il livello di protezione si accende da solo e sparisce alcuni secondi dopo che spegni il motore o scendi dal trattore. Se nel frattempo premi il tasto, resta la tua scelta. Ogni pressione del tasto mostra il nome del livello sullo schermo. Ogni giocatore può disattivare questa accensione automatica nelle impostazioni («Livello automatico sulla minimappa»)." />
         <text name="fh_help_pf" text="Agricoltura di precisione" />
         <text name="fh_help_pf_01" text="Con Agricoltura di precisione, Field Health funziona come sua estensione e usa le sue mappe del suolo. Al posto della concimazione in generale conta l'azoto rispetto al valore obiettivo, e al posto della calcinazione in generale il pH del suolo." />
         <text name="fh_help_pf_03" text="La protezione migliore è lo stesso lavoro che fai per la resa: concimare fino all'obiettivo, calcinare fino al pH ottimale e seminare colture intercalari. Il comando da console fhPrecisionFarming scrive nel log come la mod legge i dati di Agricoltura di precisione." />
         <text name="fh_help_settings" text="Impostazioni" />
-        <text name="fh_help_settings_01" text="Le impostazioni della mod si trovano in ESC &gt; Impostazioni, in una scheda a sé chiamata «Field Health», divisa in sezioni. Vengono salvate con la partita. Tutti i giocatori le vedono, ma in multigiocatore solo l'amministratore può cambiarle (su un server dedicato, accedi prima come amministratore). Passa con il mouse su un'opzione per vederne la descrizione. La sezione «Colture» disattiva le avversità di alcune colture della mappa. La sezione «Suggerimenti» è di ogni singolo giocatore e non viene salvata nella partita: attiva o disattiva i brevi suggerimenti in basso sullo schermo, ne imposta la frequenza e permette di ricominciarli. Lì scegli anche come vengono mostrati gli avvisi sulle avversità: nel riquadro in basso sullo schermo, come piccola notifica del gioco, oppure spenti. Suggerimenti e avvisi del riquadro si chiudono con il tasto sinistro del mouse." />
+        <text name="fh_help_settings_01" text="Le impostazioni della mod si trovano in ESC &gt; Impostazioni, in una scheda a sé chiamata «Field Health», divisa in sezioni. Vengono salvate con la partita. Tutti i giocatori le vedono, ma in multigiocatore solo l'amministratore può cambiarle (su un server dedicato, accedi prima come amministratore). Passa con il mouse su un'opzione per vederne la descrizione. «Livello di difficoltà», in cima alla scheda, imposta otto opzioni in una volta (tabella qui sotto), e «Personalizzato» significa che una di esse ha un altro valore. La sezione «Colture» disattiva le avversità di alcune colture della mappa. La sezione «Impostazioni del giocatore» è di ogni singolo giocatore e non viene salvata nella partita: attiva o disattiva i brevi suggerimenti in basso sullo schermo, ne imposta la frequenza, permette di ricominciarli e regola anche la dimensione del riquadro del campo e il livello automatico della minimappa. Lì scegli anche come vengono mostrati gli avvisi sulle avversità: nel riquadro in basso sullo schermo, come piccola notifica del gioco, oppure spenti. Suggerimenti e avvisi del riquadro si chiudono con il tasto sinistro del mouse." />
         <text name="fh_help_tips" text="Consigli" />
         <text name="fh_help_tips_01" text="Un piano per campi sani" />
         <text name="fh_help_tips_02" text="1. Concima secondo il fabbisogno, correggi il pH con la calce e non seminare la stessa coltura due anni di fila. Tra le colture principali semina una coltura intercalare.
@@ -406,7 +411,7 @@ La cronologia dei suggerimenti di ogni giocatore è salvata nel suo profilo di g
         <!-- Crops section and tips (1.5) -->
         <text name="fh_settings_section_crops" text="Colture" />
         <text name="fh_setting_crop_desc" text="Disattivato: questa coltura non ha mai avversità. Quelle già presenti spariscono il giorno dopo e i suoi campi non compaiono sulla mappa della protezione." />
-        <text name="fh_settings_section_tips" text="Suggerimenti" />
+        <text name="fh_settings_section_tips" text="Impostazioni del giocatore" />
         <text name="fh_setting_tips" text="Suggerimenti a schermo" />
         <text name="fh_setting_tips_desc" text="Brevi suggerimenti per principianti in basso sullo schermo. Questa impostazione riguarda solo te e vale per tutti i salvataggi." />
         <text name="fh_setting_tipsFrequency" text="Frequenza dei suggerimenti" />
@@ -504,6 +509,32 @@ La cronologia dei suggerimenti di ogni giocatore è salvata nel suo profilo di g
         <text name="fh_set_alertPanel" text="Riquadro" />
         <text name="fh_set_alertSmall" text="Piccola notifica" />
         <text name="fh_hud_damage" text="Coltura distrutta" />
+        <!-- 1.7 -->
+        <text name="fh_setting_difficulty" text="Livello di difficoltà" />
+        <text name="fh_setting_difficulty_desc" text="Imposta in una volta sola diverse delle opzioni qui sotto: l'avvio tranquillo, la probabilità di malattie e parassiti, l'evoluzione e l'estensione delle avversità, la propagazione ai campi vicini, i danni alla coltura e la copertura per la protezione completa. Le altre impostazioni restano come sono. Poi puoi cambiare ognuna di queste opzioni da sola, e allora qui compare Personalizzato." />
+        <text name="fh_set_diffEasy" text="Facile" />
+        <text name="fh_set_diffNormal" text="Normale" />
+        <text name="fh_set_diffHard" text="Difficile" />
+        <text name="fh_set_diffCustom" text="Personalizzato" />
+        <text name="fh_setting_ownFields" text="Campi creati dai giocatori" />
+        <text name="fh_setting_ownFields_desc" text="Se i campi creati da zero dai giocatori, fuori dai campi della mappa, possono avere malattie e parassiti. Un campo di questo tipo prende il numero del terreno su cui si trova (con una lettera se ci sono più campi), e la sua stagione conta dal giorno in cui la mod lo trova. Se disattivato, le colture fuori dai campi della mappa restano sane." />
+        <text name="fh_setting_hudStyle" text="Dimensione del riquadro del campo" />
+        <text name="fh_setting_hudStyle_desc" text="Quanto ti mostra il riquadro Malattie e parassiti quando sei su un campo. Completo: tutto. Breve: solo le avversità, la protezione e il prodotto da usare, senza il rischio e la coltura distrutta. Disattivato: i riquadri del gioco sono come senza la mod. Vale solo per te e non viene salvato nel salvataggio." />
+        <text name="fh_set_hudFull" text="Completo" />
+        <text name="fh_set_hudShort" text="Breve" />
+        <text name="fh_setting_autoLayer" text="Livello automatico sulla minimappa" />
+        <text name="fh_setting_autoLayer_desc" text="Se il livello protezione compare da solo sulla minimappa quando sei in un trattore acceso con un'irroratrice di fungicida o insetticida, e sparisce dopo il lavoro. Se disattivato, cambi i livelli della minimappa solo con il tasto. Vale solo per te e non viene salvato nel salvataggio." />
+        <text name="fh_alert_title_expired" text="Protezione terminata" />
+        <text name="fh_alert_expiredDisease" text="Campo %s (%s): la protezione dalle malattie è terminata. Nuovo trattamento: %s." />
+        <text name="fh_alert_expiredPest" text="Campo %s (%s): la protezione dai parassiti è terminata. Nuovo trattamento: %s." />
+        <text name="fh_map_layerFields" text="Panoramica dei campi" />
+        <text name="fh_map_fieldThreat" text="Avversità" />
+        <text name="fh_map_fieldUnprotected" text="Protezione incompleta" />
+        <text name="fh_map_fieldFine" text="Tutto a posto" />
+        <text name="fh_tip_overview_title" text="Tutti i campi in un elenco" />
+        <text name="fh_tip_overview" text="Con molti campi è facile perdere il filo, perciò la pagina della mappa %s ha un livello chiamato %s. Lì ogni campo ha un solo colore: rosso per un'avversità, giallo per una protezione incompleta e verde per un campo che ora non ha bisogno di nulla. Sotto la legenda trovi l'elenco dei tuoi campi con le loro avversità, prima i più urgenti. Clicca su un campo dell'elenco e la mappa si sposta lì." />
+        <text name="fh_tip_ownField_title" text="Un campo tutto tuo" />
+        <text name="fh_tip_ownField" text="Field Health ha trovato un campo creato da zero e gli ha dato il numero %s, quello del terreno su cui si trova. Da ora funziona come tutti gli altri: può avere malattie e parassiti, ha la sua protezione e lo vedi sulla mappa e negli avvisi. La sua stagione inizia oggi, quindi niente di ciò che è successo prima conta a suo sfavore. Questi campi si possono disattivare nelle impostazioni della mod." />
 
 
 

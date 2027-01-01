@@ -2,7 +2,7 @@
 -- in a fixed order and forwards the frame updates.
 FieldHealth = {}
 
-FieldHealth.VERSION = "1.6.0.0"
+FieldHealth.VERSION = "1.7.0.0"
 -- other mods that do the same job and would spray, colour and save twice
 FieldHealth.OVERLAPPING_MODS = {"FS25_CropDiseases_BMP", "FS25_CropDiseases"}
 
@@ -15,8 +15,10 @@ function FieldHealth:loadMap()
 
     self.failed = false
     FHUtil.resetFieldCache()
-    FHSettings.reset()
+    FHUtil.protect("settings", FHSettings.reset)
     FHUtil.protect("crop detection", FieldHealth.detectCrops)
+    -- the settings tab shows the choices of the player even when the core fails
+    FHUtil.protect("tips", FHTips.load, FHTips)
 
     -- Without its core the mod stays off for this game session. It then
     -- saves nothing, so its data in the savegame stays as it was.
@@ -30,10 +32,10 @@ function FieldHealth:loadMap()
     end
 
     FHUtil.protect("minimap", FHMiniMap.load, FHMiniMap)
-    FHUtil.protect("tips", FHTips.load, FHTips)
     FHUtil.protect("console", FHConsole.register, FHConsole)
     FHUtil.protect("settings page", FHSettingsPage.install, FHSettingsPage)
     self.gameStartPending = true
+    self.effort = {frames = 0, seconds = 0, longest = 0, time = 0}
     FHUtil.log("Version %s loaded", FieldHealth.VERSION)
 end
 
@@ -44,6 +46,7 @@ function FieldHealth.start()
         FHSavegame.checkVersion(directory)
     end
     local mapFromFile = FHFieldMap:load(directory)
+    FHFieldAreas:load()
     FHDisplayMap:load()
     FHSimulation:load()
     FHProducts:load()
@@ -61,6 +64,7 @@ function FieldHealth.stop()
     FHUtil.protect("stopping the products", FHProducts.unload, FHProducts)
     FHUtil.protect("stopping the simulation", FHSimulation.unload, FHSimulation)
     FHUtil.protect("stopping the display map", FHDisplayMap.unload, FHDisplayMap)
+    FHUtil.protect("stopping the field areas", FHFieldAreas.unload, FHFieldAreas)
     FHUtil.protect("stopping the field map", FHFieldMap.unload, FHFieldMap)
 end
 
@@ -100,12 +104,34 @@ function FieldHealth:update(dt)
         FHUtil.protect("help", FHHelp.onGameStarted)
         FHUtil.protect("spray effects", FHProducts.checkSprayEffects, FHProducts)
     end
-    FHUtil.protect("field areas", FHFieldMap.updateExtensions, FHFieldMap, dt)
+    local started = getTimeSec ~= nil and getTimeSec() or nil
+    -- one budget per frame for all background work, in this order
+    FHUtil.startFrameWork()
+    FHUtil.protect("field areas", FHFieldAreas.update, FHFieldAreas, dt)
+    FHUtil.protect("display map", FHDisplayMap.update, FHDisplayMap, dt)
     FHUtil.protect("simulation", FHSimulation.update, FHSimulation, dt)
     FHUtil.protect("network", FHNetwork.update, FHNetwork, dt)
-    FHUtil.protect("display map", FHDisplayMap.update, FHDisplayMap, dt)
     FHUtil.protect("minimap", FHMiniMap.update, FHMiniMap, dt)
     FHUtil.protect("tips", FHTips.update, FHTips, dt)
+    if started ~= nil and self.effort ~= nil then
+        self:measure(getTimeSec() - started, dt)
+    end
+end
+
+-- Time the mod needed in the first minute of the game, once in the log: most
+-- of the background work is done then, and reports about lags can be checked.
+FieldHealth.MEASURE_TIME = 60000
+
+function FieldHealth:measure(seconds, dt)
+    local effort = self.effort
+    effort.frames = effort.frames + 1
+    effort.seconds = effort.seconds + seconds
+    effort.longest = math.max(effort.longest, seconds)
+    effort.time = effort.time + dt
+    if effort.time >= FieldHealth.MEASURE_TIME then
+        self.effort = nil
+        FHUtil.log("First minute: %.2f ms per frame on average, at most %.1f ms", effort.seconds / effort.frames * 1000, effort.longest * 1000)
+    end
 end
 
 function FieldHealth:draw()

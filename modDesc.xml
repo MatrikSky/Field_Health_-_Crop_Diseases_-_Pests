@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="104">
     <author>MatrikSky</author>
-    <version>1.6.0.0</version>
+    <version>1.7.0.0</version>
     <title>
         <en>Field Health: Crop Diseases &amp; Pests</en>
         <pl>Zdrowie pól: choroby i szkodniki upraw</pl>
@@ -31,11 +31,11 @@
 
 Even a well farmed field can get a threat (by default 15% diseases and 10% pests per season), so fungicide and insecticide are needed. The weather of the last days matters: fungal diseases love rain, most pests warm and dry days. How you farm changes the risk: manure and catch crops lower it; slurry and liquid nitrogen favour mildew, rust and aphids; maize before wheat raises fusarium, grassland before potatoes raises wireworms; missing plowing, liming, stubble mulching, crop rotation or weed control raise it too. With Precision Farming the mod uses nitrogen, pH and soil type from its maps.
 
-Threats appear in irregular patches, grow unevenly, destroy crop only when severe and can rarely move to a touching neighbour field. Spraying removes them and protects the field until harvest. Fungicide and insecticide are sold in 1 l bottles and 5 l and 20 l canisters. The map page "Crop protection" (five layers) and the minimap (LAlt + \) show protection, diseases and pests of your fields; the field info box shows threats, risk and its cause.
+Threats appear in irregular patches, grow unevenly, destroy crop only when severe and can rarely move to a touching neighbour field. Spraying removes them and protects the field until harvest. Fungicide and insecticide are sold in 1 l bottles and 5 l and 20 l canisters. The map page "Crop protection" (six layers) and the minimap (LAlt + \) show protection, diseases and pests of your fields; the field info box shows threats, risk and its cause.
 
-34 settings (chances, influence of farming, weather and stubble, meadows and fodder crops, progression, patch size, crop damage, spray duration and rates, prices...), multiplayer support, a detailed guide in the in-game help (ESC > Help). The mod only adds its own files to the savegame, so it can be removed at any time.
+Three difficulty levels and 35 settings (chances, influence of farming, weather and stubble, meadows and fodder crops, progression, patch size, crop damage, spray duration and rates, prices...), multiplayer support, a detailed guide in the in-game help (ESC > Help). The mod only adds its own files to the savegame, so it can be removed at any time.
 
-Short tips at the bottom of the screen guide beginners step by step, and the admin can switch off threats for chosen crops.
+Short tips at the bottom of the screen guide beginners step by step, and the admin can switch off threats for chosen crops. Fields you make from scratch in the game count too.
 
 Idea inspired by the mod "Crop Diseases" by BMP. Bottle model based on "fertilizer Bottle" by shabanimate, canister model based on "#6 Plastic Canister" by hoxsvl (both CC BY 4.0, sketchfab.com).]]></en>
         <pl><![CDATA[Field Health przenosi na Twoje pola choroby i szkodniki typowe dla Polski – realistycznie, ale przyjaźnie dla swobodnej gry.
@@ -44,11 +44,11 @@ Idea inspired by the mod "Crop Diseases" by BMP. Bottle model based on "fertiliz
 
 Nawet dobrze prowadzone pole może zachorować (domyślnie 15% choroby i 10% szkodniki na sezon), więc fungicyd i insektycyd są potrzebne. Liczy się pogoda z ostatnich dni: choroby grzybowe lubią deszcz, a większość szkodników ciepłe i suche dni. Sposób uprawy zmienia ryzyko: obornik i poplon je obniżają, gnojowica i płynny azot sprzyjają mączniakowi, rdzy i mszycom, kukurydza przed pszenicą zwiększa ryzyko fuzariozy, a łąka przed ziemniakami – drutowców. Ryzyko podnoszą też brak orki, wapnowania, rozdrobnienia ścierniska, płodozmianu i walki z chwastami. Z Precision Farming mod korzysta z azotu, pH i typu gleby z jego map.
 
-Zagrożenia pojawiają się w nieregularnych plamach, rosną nierówno, niszczą uprawę dopiero w silnym stadium i rzadko przechodzą na stykające się sąsiednie pole. Oprysk je usuwa i chroni pole do zbioru. Fungicyd i insektycyd kupisz w butelkach 1 l oraz bańkach 5 l i 20 l. Strona mapy „Ochrona roślin” (pięć warstw) i minimapa (LAlt + \) pokazują ochronę, choroby i szkodniki na Twoich polach, a panel informacji o polu – zagrożenia, ryzyko i jego przyczynę.
+Zagrożenia pojawiają się w nieregularnych plamach, rosną nierówno, niszczą uprawę dopiero w silnym stadium i rzadko przechodzą na stykające się sąsiednie pole. Oprysk je usuwa i chroni pole do zbioru. Fungicyd i insektycyd kupisz w butelkach 1 l oraz bańkach 5 l i 20 l. Strona mapy „Ochrona roślin” (sześć warstw) i minimapa (LAlt + \) pokazują ochronę, choroby i szkodniki na Twoich polach, a panel informacji o polu – zagrożenia, ryzyko i jego przyczynę.
 
-34 ustawienia (szanse, wpływ uprawy, pogody i ścierniska, łąki i uprawy pastewne, tempo, wielkość ognisk, niszczenie uprawy, czas działania i dawki oprysków, ceny...), gra wieloosobowa, szczegółowy poradnik w pomocy w grze (ESC > Pomoc). Mod zapisuje w zapisie gry tylko własne pliki, więc można go w każdej chwili usunąć.
+Trzy poziomy trudności i 35 ustawień (szanse, wpływ uprawy, pogody i ścierniska, łąki i uprawy pastewne, tempo, wielkość ognisk, niszczenie uprawy, czas działania i dawki oprysków, ceny...), gra wieloosobowa, szczegółowy poradnik w pomocy w grze (ESC > Pomoc). Mod zapisuje w zapisie gry tylko własne pliki, więc można go w każdej chwili usunąć.
 
-Krótkie podpowiedzi na dole ekranu prowadzą początkujących krok po kroku, a administrator może wyłączyć zagrożenia wybranych upraw.
+Krótkie podpowiedzi na dole ekranu prowadzą początkujących krok po kroku, a administrator może wyłączyć zagrożenia wybranych upraw. Pola założone w grze od zera też się liczą.
 
 Pomysł zaczerpnięty z moda „Crop Diseases” autorstwa BMP. Model butelki na podstawie „fertilizer Bottle” autorstwa shabanimate, model baniek na podstawie „#6 Plastic Canister” autorstwa hoxsvl (oba CC BY 4.0, sketchfab.com).]]></pl>
         <fr><![CDATA[Field Health amène sur vos champs les maladies et les ravageurs courants des cultures – de façon réaliste, mais adaptée à une partie détendue.
@@ -57,11 +57,11 @@ Pomysł zaczerpnięty z moda „Crop Diseases” autorstwa BMP. Model butelki na
 
 Même un champ bien cultivé peut être touché (par défaut 15 % pour les maladies et 10 % pour les ravageurs par saison) : le fongicide et l'insecticide sont donc indispensables. La météo des derniers jours compte : les maladies fongiques adorent la pluie, la plupart des ravageurs les journées chaudes et sèches. Vos pratiques modifient le risque : le fumier et les cultures intermédiaires le réduisent ; le lisier et l'azote liquide favorisent l'oïdium, la rouille et les pucerons ; le maïs avant le blé augmente la fusariose, la prairie avant les pommes de terre les taupins ; l'absence de labour, de chaulage, de broyage des chaumes, de rotation ou de désherbage l'augmente aussi. Avec Precision Farming, le mod utilise l'azote, le pH et le type de sol de ses cartes.
 
-Les menaces apparaissent en foyers irréguliers, s'étendent de façon inégale, ne détruisent la culture qu'au stade grave et peuvent rarement passer sur un champ voisin contigu. Un traitement les élimine et protège le champ jusqu'à la récolte. Le fongicide et l'insecticide sont vendus en flacons de 1 l et en bidons de 5 l et 20 l. La page de carte « Protection des cultures » (cinq couches) et la mini-carte (LAlt + \) montrent la protection, les maladies et les ravageurs de vos champs ; le panneau d'infos du champ affiche les menaces, le risque et sa cause.
+Les menaces apparaissent en foyers irréguliers, s'étendent de façon inégale, ne détruisent la culture qu'au stade grave et peuvent rarement passer sur un champ voisin contigu. Un traitement les élimine et protège le champ jusqu'à la récolte. Le fongicide et l'insecticide sont vendus en flacons de 1 l et en bidons de 5 l et 20 l. La page de carte « Protection des cultures » (six couches) et la mini-carte (LAlt + \) montrent la protection, les maladies et les ravageurs de vos champs ; le panneau d'infos du champ affiche les menaces, le risque et sa cause.
 
-34 paramètres (probabilités, influence des pratiques, de la météo et des chaumes, prairies et fourrages, évolution, taille des foyers, dégâts aux cultures, durée et doses des traitements, prix...), prise en charge du multijoueur, guide détaillé dans l'aide du jeu (ESC > Aide). Le mod n'ajoute que ses propres fichiers à la sauvegarde : vous pouvez donc le retirer à tout moment.
+Trois niveaux de difficulté et 35 paramètres (probabilités, influence des pratiques, de la météo et des chaumes, prairies et fourrages, évolution, taille des foyers, dégâts aux cultures, durée et doses des traitements, prix...), prise en charge du multijoueur, guide détaillé dans l'aide du jeu (ESC > Aide). Le mod n'ajoute que ses propres fichiers à la sauvegarde : vous pouvez donc le retirer à tout moment.
 
-De courtes astuces en bas de l'écran guident les débutants pas à pas, et l'admin peut désactiver les menaces de certaines cultures.
+De courtes astuces en bas de l'écran guident les débutants pas à pas, et l'admin peut désactiver les menaces de certaines cultures. Les champs créés de zéro en jeu comptent aussi.
 
 Idée reprise du mod « Crop Diseases » de BMP. Modèle du flacon basé sur « fertilizer Bottle » de shabanimate, modèle du bidon basé sur « #6 Plastic Canister » de hoxsvl (tous deux CC BY 4.0, sketchfab.com).]]></fr>
         <de><![CDATA[Field Health bringt verbreitete Pflanzenkrankheiten und Schädlinge auf deine Felder – realistisch, aber freundlich für entspanntes Spielen.
@@ -70,11 +70,11 @@ Idée reprise du mod « Crop Diseases » de BMP. Modèle du flacon basé sur « 
 
 Auch ein gut bewirtschaftetes Feld kann befallen werden (standardmäßig 15 % Krankheiten und 10 % Schädlinge pro Saison), deshalb werden Fungizid und Insektizid gebraucht. Das Wetter der letzten Tage zählt: Pilzkrankheiten lieben Regen, die meisten Schädlinge warme, trockene Tage. Deine Bewirtschaftung verändert das Risiko: Mist und Zwischenfrüchte senken es; Gülle und flüssiger Stickstoff fördern Mehltau, Rost und Blattläuse; Mais vor Weizen erhöht das Fusariumrisiko, Grünland vor Kartoffeln das Risiko für Drahtwürmer; fehlendes Pflügen, Kalken, Stoppelmulchen, fehlende Fruchtfolge oder Unkrautbekämpfung erhöhen es ebenfalls. Mit Precision Farming nutzt der Mod Stickstoff, pH-Wert und Bodenart aus dessen Karten.
 
-Befall tritt in unregelmäßigen Herden auf, wächst ungleichmäßig, zerstört den Bestand erst im starken Stadium und kann selten auf ein angrenzendes Nachbarfeld übergreifen. Spritzen beseitigt ihn und schützt das Feld bis zur Ernte. Fungizid und Insektizid gibt es in 1-l-Flaschen sowie 5-l- und 20-l-Kanistern. Die Kartenseite „Pflanzenschutz“ (fünf Ebenen) und die Minikarte (LAlt + \) zeigen Schutz, Krankheiten und Schädlinge deiner Felder; die Feldinfo zeigt Befall, Risiko und dessen Ursache.
+Befall tritt in unregelmäßigen Herden auf, wächst ungleichmäßig, zerstört den Bestand erst im starken Stadium und kann selten auf ein angrenzendes Nachbarfeld übergreifen. Spritzen beseitigt ihn und schützt das Feld bis zur Ernte. Fungizid und Insektizid gibt es in 1-l-Flaschen sowie 5-l- und 20-l-Kanistern. Die Kartenseite „Pflanzenschutz“ (sechs Ebenen) und die Minikarte (LAlt + \) zeigen Schutz, Krankheiten und Schädlinge deiner Felder; die Feldinfo zeigt Befall, Risiko und dessen Ursache.
 
-34 Einstellungen (Wahrscheinlichkeiten, Einfluss von Bewirtschaftung, Wetter und Stoppeln, Wiesen und Futterpflanzen, Befallsentwicklung, Herdgröße, Schäden am Bestand, Schutzdauer und Aufwandmengen, Preise...), Mehrspieler-Unterstützung, ausführliche Anleitung in der Spielhilfe (ESC > Hilfe). Der Mod legt nur eigene Dateien im Spielstand ab und kann daher jederzeit entfernt werden.
+Drei Schwierigkeitsgrade und 35 Einstellungen (Wahrscheinlichkeiten, Einfluss von Bewirtschaftung, Wetter und Stoppeln, Wiesen und Futterpflanzen, Befallsentwicklung, Herdgröße, Schäden am Bestand, Schutzdauer und Aufwandmengen, Preise...), Mehrspieler-Unterstützung, ausführliche Anleitung in der Spielhilfe (ESC > Hilfe). Der Mod legt nur eigene Dateien im Spielstand ab und kann daher jederzeit entfernt werden.
 
-Kurze Tipps unten am Bildschirm führen Einsteiger Schritt für Schritt, und der Admin kann den Befall einzelner Kulturen ausschalten.
+Kurze Tipps unten am Bildschirm führen Einsteiger Schritt für Schritt, und der Admin kann den Befall einzelner Kulturen ausschalten. Im Spiel neu angelegte Felder zählen ebenfalls.
 
 Die Idee stammt aus dem Mod „Crop Diseases“ von BMP. Flaschenmodell basierend auf „fertilizer Bottle“ von shabanimate, Kanistermodell basierend auf „#6 Plastic Canister“ von hoxsvl (beide CC BY 4.0, sketchfab.com).]]></de>
         <es><![CDATA[Field Health lleva a tus campos las enfermedades y plagas habituales de los cultivos: realista, pero pensado para jugar con tranquilidad.
@@ -83,11 +83,11 @@ Die Idee stammt aus dem Mod „Crop Diseases“ von BMP. Flaschenmodell basieren
 
 Incluso un campo bien cuidado puede enfermar (por defecto, 15 % de enfermedades y 10 % de plagas por temporada), así que el fungicida y el insecticida son necesarios. Cuenta el tiempo de los últimos días: las enfermedades fúngicas adoran la lluvia, y la mayoría de las plagas, los días cálidos y secos. Tu forma de cultivar cambia el riesgo: el estiércol y los cultivos intermedios lo reducen; el purín y el nitrógeno líquido favorecen el oídio, la roya y los pulgones; el maíz antes del trigo aumenta la fusariosis, y un prado antes de las patatas, los gusanos de alambre; no arar, no encalar, no triturar el rastrojo, no rotar o no controlar las malas hierbas también lo aumenta. Con Precision Farming, el mod usa el nitrógeno, el pH y el tipo de suelo de sus mapas.
 
-Las amenazas aparecen en focos irregulares, crecen de forma desigual, solo destruyen el cultivo en la fase grave y, rara vez, pasan a un campo vecino colindante. La pulverización las elimina y protege el campo hasta la cosecha. El fungicida y el insecticida se venden en botellas de 1 l y garrafas de 5 l y 20 l. La página del mapa «Protección de cultivos» (cinco capas) y el minimapa (LAlt + \) muestran la protección, las enfermedades y las plagas de tus campos; el recuadro de información del campo muestra las amenazas, el riesgo y su causa.
+Las amenazas aparecen en focos irregulares, crecen de forma desigual, solo destruyen el cultivo en la fase grave y, rara vez, pasan a un campo vecino colindante. La pulverización las elimina y protege el campo hasta la cosecha. El fungicida y el insecticida se venden en botellas de 1 l y garrafas de 5 l y 20 l. La página del mapa «Protección de cultivos» (seis capas) y el minimapa (LAlt + \) muestran la protección, las enfermedades y las plagas de tus campos; el recuadro de información del campo muestra las amenazas, el riesgo y su causa.
 
-34 ajustes (probabilidades, influencia del manejo, del tiempo y del rastrojo, prados y cultivos forrajeros, evolución, tamaño de los focos, daños al cultivo, duración y dosis de los tratamientos, precios...), compatible con multijugador y con una guía detallada en la ayuda del juego (ESC > Ayuda). El mod solo añade sus propios archivos a la partida guardada, así que puedes quitarlo cuando quieras.
+Tres niveles de dificultad y 35 ajustes (probabilidades, influencia del manejo, del tiempo y del rastrojo, prados y cultivos forrajeros, evolución, tamaño de los focos, daños al cultivo, duración y dosis de los tratamientos, precios...), compatible con multijugador y con una guía detallada en la ayuda del juego (ESC > Ayuda). El mod solo añade sus propios archivos a la partida guardada, así que puedes quitarlo cuando quieras.
 
-Unos consejos breves en la parte inferior de la pantalla guían paso a paso a los principiantes, y el administrador puede desactivar las amenazas de algunos cultivos.
+Unos consejos breves en la parte inferior de la pantalla guían paso a paso a los principiantes, y el administrador puede desactivar las amenazas de algunos cultivos. Los campos creados desde cero en el juego también cuentan.
 
 Idea tomada del mod «Crop Diseases» de BMP. Modelo de la botella basado en «fertilizer Bottle» de shabanimate, modelo de la garrafa basado en «#6 Plastic Canister» de hoxsvl (ambos CC BY 4.0, sketchfab.com).]]></es>
         <ea><![CDATA[Field Health lleva a tus campos las enfermedades y plagas habituales de los cultivos: realista, pero pensado para jugar con tranquilidad.
@@ -96,11 +96,11 @@ Idea tomada del mod «Crop Diseases» de BMP. Modelo de la botella basado en «f
 
 Incluso un campo bien manejado puede enfermarse (por defecto, 15 % de enfermedades y 10 % de plagas por temporada), así que el fungicida y el insecticida son necesarios. Cuenta el clima de los últimos días: las enfermedades fúngicas aman la lluvia, y la mayoría de las plagas, los días cálidos y secos. Tu manejo cambia el riesgo: el estiércol y los cultivos de cobertura lo reducen; el estiércol líquido y el nitrógeno líquido favorecen el oídio, la roya y los pulgones; el maíz antes del trigo aumenta la fusariosis, y una pradera antes de las papas, los gusanos alambre; no arar, no encalar, no triturar el rastrojo, no rotar o no controlar las malezas también lo aumenta. Con Precision Farming, el mod usa el nitrógeno, el pH y el tipo de suelo de sus mapas.
 
-Las amenazas aparecen en focos irregulares, crecen de forma desigual, solo destruyen el cultivo en la etapa grave y, rara vez, pasan a un campo vecino colindante. La pulverización las elimina y protege el campo hasta la cosecha. El fungicida y el insecticida se venden en botellas de 1 l y bidones de 5 l y 20 l. La página del mapa “Protección de cultivos” (cinco capas) y el minimapa (LAlt + \) muestran la protección, las enfermedades y las plagas de tus campos; el recuadro de información del campo muestra las amenazas, el riesgo y su causa.
+Las amenazas aparecen en focos irregulares, crecen de forma desigual, solo destruyen el cultivo en la etapa grave y, rara vez, pasan a un campo vecino colindante. La pulverización las elimina y protege el campo hasta la cosecha. El fungicida y el insecticida se venden en botellas de 1 l y bidones de 5 l y 20 l. La página del mapa “Protección de cultivos” (seis capas) y el minimapa (LAlt + \) muestran la protección, las enfermedades y las plagas de tus campos; el recuadro de información del campo muestra las amenazas, el riesgo y su causa.
 
-34 opciones de configuración (probabilidades, influencia del manejo, del clima y del rastrojo, praderas y forrajes, evolución, tamaño de los focos, daños al cultivo, duración y dosis de las aplicaciones, precios...), compatible con multijugador y con una guía detallada en la ayuda del juego (ESC > Ayuda). El mod solo agrega sus propios archivos a la partida guardada, así que puedes quitarlo cuando quieras.
+Tres niveles de dificultad y 35 opciones de configuración (probabilidades, influencia del manejo, del clima y del rastrojo, praderas y forrajes, evolución, tamaño de los focos, daños al cultivo, duración y dosis de las aplicaciones, precios...), compatible con multijugador y con una guía detallada en la ayuda del juego (ESC > Ayuda). El mod solo agrega sus propios archivos a la partida guardada, así que puedes quitarlo cuando quieras.
 
-Unos consejos breves en la parte inferior de la pantalla guían paso a paso a los principiantes, y el administrador puede desactivar las amenazas de algunos cultivos.
+Unos consejos breves en la parte inferior de la pantalla guían paso a paso a los principiantes, y el administrador puede desactivar las amenazas de algunos cultivos. Los campos creados desde cero en el juego también cuentan.
 
 Idea tomada del mod “Crop Diseases” de BMP. Modelo de la botella basado en “fertilizer Bottle” de shabanimate, modelo del bidón basado en “#6 Plastic Canister” de hoxsvl (ambos CC BY 4.0, sketchfab.com).]]></ea>
         <pt><![CDATA[O Field Health traz para os teus campos as doenças e pragas mais comuns das culturas – de forma realista, mas pensada para jogar descontraído.
@@ -109,11 +109,11 @@ Idea tomada del mod “Crop Diseases” de BMP. Modelo de la botella basado en �
 
 Até um campo bem cultivado pode ser atacado (por predefinição 15% de doenças e 10% de pragas por época), por isso o fungicida e o inseticida são necessários. Conta o tempo dos últimos dias: as doenças fúngicas adoram chuva, a maioria das pragas dias quentes e secos. A forma como cultivas muda o risco: o estrume e as culturas de cobertura baixam-no; o chorume e o azoto líquido favorecem o oídio, a ferrugem e os afídeos; o milho antes do trigo aumenta a fusariose, o prado antes da batata os alfinetes; a falta de lavoura, calagem, trituração do restolho, rotação ou controlo de infestantes também o aumenta. Com o Precision Farming o mod usa o azoto, o pH e o tipo de solo dos seus mapas.
 
-As ameaças aparecem em focos irregulares, crescem de forma desigual, só destroem a cultura na fase grave e raramente passam para um campo vizinho que faça fronteira. A pulverização elimina-as e protege o campo até à colheita. O fungicida e o inseticida vendem-se em frascos de 1 l e bidões de 5 l e 20 l. A página do mapa «Proteção das culturas» (cinco camadas) e o minimapa (LAlt + \) mostram a proteção, as doenças e as pragas dos teus campos; o painel de informações do campo mostra as ameaças, o risco e a sua causa.
+As ameaças aparecem em focos irregulares, crescem de forma desigual, só destroem a cultura na fase grave e raramente passam para um campo vizinho que faça fronteira. A pulverização elimina-as e protege o campo até à colheita. O fungicida e o inseticida vendem-se em frascos de 1 l e bidões de 5 l e 20 l. A página do mapa «Proteção das culturas» (seis camadas) e o minimapa (LAlt + \) mostram a proteção, as doenças e as pragas dos teus campos; o painel de informações do campo mostra as ameaças, o risco e a sua causa.
 
-34 definições (probabilidades, influência da gestão, do tempo e do restolho, prados e forragens, evolução, tamanho dos focos, danos na cultura, duração e doses da pulverização, preços...), multijogador, um guia detalhado na ajuda do jogo (ESC > Ajuda). O mod só acrescenta ficheiros próprios ao jogo guardado, por isso pode ser removido a qualquer momento.
+Três níveis de dificuldade e 35 definições (probabilidades, influência da gestão, do tempo e do restolho, prados e forragens, evolução, tamanho dos focos, danos na cultura, duração e doses da pulverização, preços...), multijogador, um guia detalhado na ajuda do jogo (ESC > Ajuda). O mod só acrescenta ficheiros próprios ao jogo guardado, por isso pode ser removido a qualquer momento.
 
-Dicas curtas na parte de baixo do ecrã guiam os principiantes passo a passo, e o administrador pode desligar as ameaças de algumas culturas.
+Dicas curtas na parte de baixo do ecrã guiam os principiantes passo a passo, e o administrador pode desligar as ameaças de algumas culturas. Os campos criados de raiz no jogo também contam.
 
 Ideia retirada do mod «Crop Diseases» de BMP. Modelo do frasco baseado em «fertilizer Bottle» de shabanimate, modelo do bidão baseado em «#6 Plastic Canister» de hoxsvl (ambos CC BY 4.0, sketchfab.com).]]></pt>
         <br><![CDATA[O Field Health traz para os seus campos as doenças e pragas mais comuns das lavouras – de um jeito realista, mas tranquilo para quem joga de forma casual.
@@ -122,11 +122,11 @@ Ideia retirada do mod «Crop Diseases» de BMP. Modelo do frasco baseado em «fe
 
 Até um campo bem conduzido pode ser atacado (por padrão 15% de doenças e 10% de pragas por safra), por isso o fungicida e o inseticida são necessários. O clima dos últimos dias conta: doenças fúngicas adoram chuva, a maioria das pragas dias quentes e secos. O seu manejo muda o risco: esterco e plantas de cobertura diminuem; chorume e nitrogênio líquido favorecem oídio, ferrugem e pulgões; milho antes do trigo aumenta a fusariose, pastagem antes da batata a larva-arame; falta de aração, calagem, trituração da palhada, rotação ou controle de plantas daninhas também aumentam. Com o Cultivo de Precisão o mod usa o nitrogênio, o pH e o tipo de solo dos mapas dele.
 
-As ameaças aparecem em reboleiras irregulares, crescem de forma desigual, só destroem a lavoura no estágio grave e raramente passam para um campo vizinho que encosta no seu. A pulverização elimina as ameaças e protege o campo até a colheita. O fungicida e o inseticida são vendidos em frascos de 1 l e galões de 5 l e 20 l. A página do mapa “Proteção de cultivos” (cinco camadas) e o minimapa (LAlt + \) mostram a proteção, as doenças e as pragas dos seus campos; o painel de informações do campo mostra as ameaças, o risco e a causa dele.
+As ameaças aparecem em reboleiras irregulares, crescem de forma desigual, só destroem a lavoura no estágio grave e raramente passam para um campo vizinho que encosta no seu. A pulverização elimina as ameaças e protege o campo até a colheita. O fungicida e o inseticida são vendidos em frascos de 1 l e galões de 5 l e 20 l. A página do mapa “Proteção de cultivos” (seis camadas) e o minimapa (LAlt + \) mostram a proteção, as doenças e as pragas dos seus campos; o painel de informações do campo mostra as ameaças, o risco e a causa dele.
 
-34 configurações (chances, influência do manejo, do clima e da palhada, pastagens e forrageiras, evolução, tamanho das reboleiras, danos à lavoura, duração e doses da pulverização, preços...), multijogador e um guia detalhado na ajuda do jogo (ESC > Ajuda). O mod só adiciona arquivos próprios ao jogo salvo, então pode ser removido a qualquer momento.
+Três níveis de dificuldade e 35 configurações (chances, influência do manejo, do clima e da palhada, pastagens e forrageiras, evolução, tamanho das reboleiras, danos à lavoura, duração e doses da pulverização, preços...), multijogador e um guia detalhado na ajuda do jogo (ESC > Ajuda). O mod só adiciona arquivos próprios ao jogo salvo, então pode ser removido a qualquer momento.
 
-Dicas curtas na parte de baixo da tela guiam os iniciantes passo a passo, e o administrador pode desligar as ameaças de algumas culturas.
+Dicas curtas na parte de baixo da tela guiam os iniciantes passo a passo, e o administrador pode desligar as ameaças de algumas culturas. Os campos criados do zero no jogo também contam.
 
 Ideia tirada do mod “Crop Diseases” de BMP. Modelo do frasco baseado em “fertilizer Bottle” de shabanimate, modelo do galão baseado em “#6 Plastic Canister” de hoxsvl (ambos CC BY 4.0, sketchfab.com).]]></br>
         <it><![CDATA[Field Health porta sui tuoi campi le malattie e i parassiti più diffusi delle colture: realistico, ma pensato anche per chi gioca in modo rilassato.
@@ -135,11 +135,11 @@ Ideia tirada do mod “Crop Diseases” de BMP. Modelo do frasco baseado em “f
 
 Anche un campo ben coltivato può ammalarsi (di default 15% malattie e 10% parassiti per stagione), quindi fungicida e insetticida servono. Conta il meteo degli ultimi giorni: le malattie fungine amano la pioggia, la maggior parte dei parassiti le giornate calde e asciutte. Il modo in cui coltivi cambia il rischio: letame e colture intercalari lo abbassano; liquame e azoto liquido favoriscono oidio, ruggini e afidi; il mais prima del frumento aumenta la fusariosi, il prato prima delle patate gli elateridi; anche la mancanza di aratura, calcinazione, trinciatura delle stoppie, rotazione o diserbo lo alza. Con Agricoltura di precisione la mod usa azoto, pH e tipo di suolo dalle sue mappe.
 
-Le avversità compaiono in focolai irregolari, crescono in modo disomogeneo, distruggono la coltura solo quando sono gravi e raramente passano a un campo vicino confinante. Il trattamento le elimina e protegge il campo fino al raccolto. Fungicida e insetticida si vendono in flaconi da 1 l e taniche da 5 l e 20 l. La pagina della mappa «Difesa delle colture» (cinque livelli) e la minimappa (LAlt + \) mostrano protezione, malattie e parassiti dei tuoi campi; il riquadro informazioni del campo mostra avversità, rischio e causa.
+Le avversità compaiono in focolai irregolari, crescono in modo disomogeneo, distruggono la coltura solo quando sono gravi e raramente passano a un campo vicino confinante. Il trattamento le elimina e protegge il campo fino al raccolto. Fungicida e insetticida si vendono in flaconi da 1 l e taniche da 5 l e 20 l. La pagina della mappa «Difesa delle colture» (sei livelli) e la minimappa (LAlt + \) mostrano protezione, malattie e parassiti dei tuoi campi; il riquadro informazioni del campo mostra avversità, rischio e causa.
 
-34 impostazioni (probabilità, influenza di gestione, meteo e stoppie, prati e foraggere, evoluzione, dimensione dei focolai, danni alla coltura, durata e dosi dei trattamenti, prezzi...), supporto al multigiocatore, una guida dettagliata nell'aiuto del gioco (ESC > Aiuto). La mod aggiunge al salvataggio solo i propri file, quindi si può rimuovere in qualsiasi momento.
+Tre livelli di difficoltà e 35 impostazioni (probabilità, influenza di gestione, meteo e stoppie, prati e foraggere, evoluzione, dimensione dei focolai, danni alla coltura, durata e dosi dei trattamenti, prezzi...), supporto al multigiocatore, una guida dettagliata nell'aiuto del gioco (ESC > Aiuto). La mod aggiunge al salvataggio solo i propri file, quindi si può rimuovere in qualsiasi momento.
 
-Brevi suggerimenti in basso sullo schermo guidano i principianti passo per passo, e l'admin può disattivare le avversità di alcune colture.
+Brevi suggerimenti in basso sullo schermo guidano i principianti passo per passo, e l'admin può disattivare le avversità di alcune colture. Contano anche i campi creati da zero nel gioco.
 
 Idea presa dalla mod «Crop Diseases» di BMP. Modello del flacone basato su «fertilizer Bottle» di shabanimate, modello della tanica basato su «#6 Plastic Canister» di hoxsvl (entrambi CC BY 4.0, sketchfab.com).]]></it>
         <ru><![CDATA[Field Health приносит на ваши поля распространённые болезни и вредителей культур – реалистично, но с оглядкой на спокойную игру.
@@ -148,11 +148,11 @@ Idea presa dalla mod «Crop Diseases» di BMP. Modello del flacone basato su «f
 
 Даже ухоженное поле может заболеть (по умолчанию 15 % болезни и 10 % вредители за сезон), поэтому фунгицид и инсектицид нужны. Важна погода последних дней: грибные болезни любят дождь, большинство вредителей – тёплые сухие дни. Ваша агротехника меняет риск: навоз и промежуточные культуры его снижают; навозная жижа и жидкий азот способствуют мучнистой росе, ржавчине и тле; кукуруза перед пшеницей повышает риск фузариоза, луг перед картофелем – проволочников; отсутствие вспашки, известкования, измельчения стерни, севооборота или борьбы с сорняками тоже его повышает. С «Точным земледелием» мод использует азот, pH и тип почвы с его карт.
 
-Угрозы появляются неровными очагами, разрастаются неравномерно, уничтожают посевы только в сильной степени и изредка переходят на соприкасающееся соседнее поле. Опрыскивание уничтожает их и защищает поле до уборки. Фунгицид и инсектицид продаются в бутылках по 1 л и канистрах по 5 и 20 л. Страница карты «Защита растений» (пять слоёв) и мини-карта (LAlt + \) показывают защиту, болезни и вредителей на ваших полях; панель сведений о поле – угрозы, риск и его причину.
+Угрозы появляются неровными очагами, разрастаются неравномерно, уничтожают посевы только в сильной степени и изредка переходят на соприкасающееся соседнее поле. Опрыскивание уничтожает их и защищает поле до уборки. Фунгицид и инсектицид продаются в бутылках по 1 л и канистрах по 5 и 20 л. Страница карты «Защита растений» (шесть слоёв) и мини-карта (LAlt + \) показывают защиту, болезни и вредителей на ваших полях; панель сведений о поле – угрозы, риск и его причину.
 
-34 настройки (вероятности, влияние агротехники, погоды и стерни, луга и кормовые культуры, развитие, размер очагов, ущерб посевам, срок защиты и нормы расхода, цены...), сетевая игра, подробное руководство во встроенной помощи (ESC > Помощь). Мод добавляет в сохранение только собственные файлы, поэтому его можно удалить в любой момент.
+Три уровня сложности и 35 настроек (вероятности, влияние агротехники, погоды и стерни, луга и кормовые культуры, развитие, размер очагов, ущерб посевам, срок защиты и нормы расхода, цены...), сетевая игра, подробное руководство во встроенной помощи (ESC > Помощь). Мод добавляет в сохранение только собственные файлы, поэтому его можно удалить в любой момент.
 
-Короткие подсказки внизу экрана шаг за шагом помогают новичкам, а админ может отключить угрозы для отдельных культур.
+Короткие подсказки внизу экрана шаг за шагом помогают новичкам, а админ может отключить угрозы для отдельных культур. Поля, созданные в игре с нуля, тоже учитываются.
 
 Идея взята из мода «Crop Diseases» от BMP. Модель бутылки основана на «fertilizer Bottle» от shabanimate, модель канистры – на «#6 Plastic Canister» от hoxsvl (обе CC BY 4.0, sketchfab.com).]]></ru>
         <cz><![CDATA[Field Health přináší na tvá pole běžné choroby a škůdce plodin – realisticky, ale přátelsky k pohodovému hraní.
@@ -161,11 +161,11 @@ Idea presa dalla mod «Crop Diseases» di BMP. Modello del flacone basato su «f
 
 I dobře vedené pole může onemocnět (výchozí 15 % choroby a 10 % škůdci za sezónu), takže fungicid a insekticid se hodí. Počítá se počasí posledních dnů: houbové choroby milují déšť, většina škůdců teplé a suché dny. Tvá agrotechnika mění riziko: hnůj a meziplodiny ho snižují; kejda a kapalný dusík podporují padlí, rzi a mšice; kukuřice před pšenicí zvyšuje riziko fuzariózy, louka před bramborami drátovců; chybějící orba, vápnění, mulčování strniště, osevní postup nebo hubení plevelů ho také zvyšují. S Přesným farmařením mod využívá dusík, pH a typ půdy z jeho map.
 
-Napadení se objevuje v nepravidelných ohniscích, roste nerovnoměrně, porost ničí až v silném stupni a jen zřídka se přenese na sousední pole, které se dotýká. Postřik ho odstraní a chrání pole až do sklizně. Fungicid a insekticid se prodávají v lahvích 1 l a v kanystrech 5 l a 20 l. Stránka mapy „Ochrana rostlin“ (pět vrstev) a minimapa (LAlt + \) ukazují ochranu, choroby a škůdce na tvých polích; panel informací o poli ukazuje napadení, riziko a jeho příčinu.
+Napadení se objevuje v nepravidelných ohniscích, roste nerovnoměrně, porost ničí až v silném stupni a jen zřídka se přenese na sousední pole, které se dotýká. Postřik ho odstraní a chrání pole až do sklizně. Fungicid a insekticid se prodávají v lahvích 1 l a v kanystrech 5 l a 20 l. Stránka mapy „Ochrana rostlin“ (šest vrstev) a minimapa (LAlt + \) ukazují ochranu, choroby a škůdce na tvých polích; panel informací o poli ukazuje napadení, riziko a jeho příčinu.
 
-34 nastavení (šance, vliv agrotechniky, počasí a strniště, louky a pícniny, průběh, velikost ohnisek, škody na porostu, délka ochrany a dávky postřiku, ceny...), hra více hráčů, podrobný návod v nápovědě hry (ESC > Nápověda). Mod do uložené hry přidává jen vlastní soubory, takže ho lze kdykoli odebrat.
+Tři úrovně obtížnosti a 35 nastavení (šance, vliv agrotechniky, počasí a strniště, louky a pícniny, průběh, velikost ohnisek, škody na porostu, délka ochrany a dávky postřiku, ceny...), hra více hráčů, podrobný návod v nápovědě hry (ESC > Nápověda). Mod do uložené hry přidává jen vlastní soubory, takže ho lze kdykoli odebrat.
 
-Krátké tipy dole na obrazovce provedou začátečníky krok za krokem a admin může vypnout napadení vybraných plodin.
+Krátké tipy dole na obrazovce provedou začátečníky krok za krokem a admin může vypnout napadení vybraných plodin. Počítají se i pole založená ve hře od nuly.
 
 Nápad převzat z modu „Crop Diseases“ od BMP. Model láhve vychází z „fertilizer Bottle“ od shabanimate, model kanystru z „#6 Plastic Canister“ od hoxsvl (oba CC BY 4.0, sketchfab.com).]]></cz>
         <ro><![CDATA[Field Health aduce pe parcelele tale bolile și dăunătorii obișnuiți ai culturilor – realist, dar prietenos cu jocul relaxat.
@@ -174,11 +174,11 @@ Nápad převzat z modu „Crop Diseases“ od BMP. Model láhve vychází z „f
 
 Chiar și o parcelă bine lucrată se poate îmbolnăvi (implicit 15% boli și 10% dăunători pe sezon), așa că fungicidul și insecticidul sunt necesare. Contează vremea din ultimele zile: bolile fungice iubesc ploaia, majoritatea dăunătorilor zilele calde și uscate. Felul în care lucrezi schimbă riscul: gunoiul de grajd și culturile intermediare îl scad; îngrășământul semilichid și azotul lichid favorizează făinarea, rugina și afidele; porumbul înaintea grâului crește fuzarioza, pajiștea înaintea cartofului viermii sârmă; lipsa arăturii, a varului, a mărunțirii miriștii, a rotației sau a combaterii buruienilor îl crește și ea. Cu Agricultură de precizie modul folosește azotul, pH-ul și tipul de sol din hărțile lui.
 
-Amenințările apar în focare neregulate, cresc inegal, distrug cultura doar în stadiul grav și rareori trec pe o parcelă vecină lipită de a ta. Stropirea le elimină și protejează parcela până la recoltare. Fungicidul și insecticidul se vând în sticle de 1 l și canistre de 5 l și 20 l. Pagina hărții „Protecția plantelor” (cinci straturi) și miniharta (LAlt + \) arată protecția, bolile și dăunătorii de pe parcelele tale; panoul de informații al parcelei arată amenințările, riscul și cauza lui.
+Amenințările apar în focare neregulate, cresc inegal, distrug cultura doar în stadiul grav și rareori trec pe o parcelă vecină lipită de a ta. Stropirea le elimină și protejează parcela până la recoltare. Fungicidul și insecticidul se vând în sticle de 1 l și canistre de 5 l și 20 l. Pagina hărții „Protecția plantelor” (șase straturi) și miniharta (LAlt + \) arată protecția, bolile și dăunătorii de pe parcelele tale; panoul de informații al parcelei arată amenințările, riscul și cauza lui.
 
-34 de setări (șanse, influența tehnologiei, a vremii și a miriștii, pajiști și furaje, evoluție, mărimea focarelor, pagube la cultură, durata și dozele stropirii, prețuri...), multiplayer, un ghid detaliat în ajutorul din joc (ESC > Ajutor). Modul adaugă în jocul salvat doar fișierele lui, așa că poate fi eliminat oricând.
+Trei niveluri de dificultate și 35 de setări (șanse, influența tehnologiei, a vremii și a miriștii, pajiști și furaje, evoluție, mărimea focarelor, pagube la cultură, durata și dozele stropirii, prețuri...), multiplayer, un ghid detaliat în ajutorul din joc (ESC > Ajutor). Modul adaugă în jocul salvat doar fișierele lui, așa că poate fi eliminat oricând.
 
-Sfaturi scurte în partea de jos a ecranului îi ghidează pas cu pas pe începători, iar adminul poate opri amenințările unor culturi.
+Sfaturi scurte în partea de jos a ecranului îi ghidează pas cu pas pe începători, iar adminul poate opri amenințările unor culturi. Contează și parcelele create în joc de la zero.
 
 Ideea preluată din modul „Crop Diseases” de BMP. Modelul sticlei are la bază „fertilizer Bottle” de shabanimate, modelul canistrei „#6 Plastic Canister” de hoxsvl (ambele CC BY 4.0, sketchfab.com).]]></ro>
         <hu><![CDATA[A Field Health a gyakori növénybetegségeket és kártevőket hozza el a tábláidra – valósághűen, de a nyugodt játékot sem feledve.
@@ -187,11 +187,11 @@ Ideea preluată din modul „Crop Diseases” de BMP. Modelul sticlei are la baz
 
 Még a jól művelt tábla is megfertőződhet (alapértelmezés szerint szezononként 15% betegség és 10% kártevő), ezért a gombaölő és a rovarölő szer is kell. Számít az elmúlt napok időjárása: a gombás betegségek imádják az esőt, a legtöbb kártevő a meleg, száraz napokat. Ahogyan gazdálkodsz, az változtat a kockázaton: az istállótrágya és a másodvetés csökkenti; a hígtrágya és a folyékony nitrogén a lisztharmatnak, a rozsdának és a levéltetveknek kedvez; a kukorica a búza előtt a fuzáriózist, a gyep a burgonya előtt a drótférgeket növeli; a szántás, a meszezés, a tarlóaprítás, a vetésforgó vagy a gyomirtás hiánya szintén növeli. A Precíziós gazdálkodással a mod a térképeiről veszi a nitrogént, a pH-t és a talajtípust.
 
-A károsítók szabálytalan gócokban jelennek meg, egyenetlenül terjednek, csak súlyos fokozatban pusztítják az állományt, és ritkán átterjednek egy érintkező szomszéd táblára. A permetezés megszünteti őket, és betakarításig védi a táblát. A gombaölő és a rovarölő szer 1 literes flakonban, valamint 5 és 20 literes kannában kapható. A „Növényvédelem” térképoldal (öt réteg) és a minitérkép (LAlt + \) mutatja a tábláid védelmét, betegségeit és kártevőit; a tábla információs panelje a károsítókat, a kockázatot és annak okát.
+A károsítók szabálytalan gócokban jelennek meg, egyenetlenül terjednek, csak súlyos fokozatban pusztítják az állományt, és ritkán átterjednek egy érintkező szomszéd táblára. A permetezés megszünteti őket, és betakarításig védi a táblát. A gombaölő és a rovarölő szer 1 literes flakonban, valamint 5 és 20 literes kannában kapható. A „Növényvédelem” térképoldal (hat réteg) és a minitérkép (LAlt + \) mutatja a tábláid védelmét, betegségeit és kártevőit; a tábla információs panelje a károsítókat, a kockázatot és annak okát.
 
-34 beállítás (esélyek, a gazdálkodás, az időjárás és a tarló hatása, rétek és takarmánynövények, lefolyás, gócméret, kár az állományban, a védelem időtartama és a dózisok, árak...), többjátékos támogatás, részletes útmutató a játék súgójában (ESC > Súgó). A mod csak saját fájlokat tesz a mentésbe, ezért bármikor eltávolítható.
+Három nehézségi szint és 35 beállítás (esélyek, a gazdálkodás, az időjárás és a tarló hatása, rétek és takarmánynövények, lefolyás, gócméret, kár az állományban, a védelem időtartama és a dózisok, árak...), többjátékos támogatás, részletes útmutató a játék súgójában (ESC > Súgó). A mod csak saját fájlokat tesz a mentésbe, ezért bármikor eltávolítható.
 
-A képernyő alján megjelenő rövid tippek lépésről lépésre segítik a kezdőket, az admin pedig egyes növények károsítóit kikapcsolhatja.
+A képernyő alján megjelenő rövid tippek lépésről lépésre segítik a kezdőket, az admin pedig egyes növények károsítóit kikapcsolhatja. A játékban a semmiből létrehozott táblák is számítanak.
 
 Az ötlet a BMP „Crop Diseases” nevű modjából származik. A flakon modellje shabanimate „fertilizer Bottle” modelljén, a kannáé hoxsvl „#6 Plastic Canister” modelljén alapul (mindkettő CC BY 4.0, sketchfab.com).]]></hu>
         <uk><![CDATA[Field Health додає на ваші поля поширені хвороби та шкідників посівів – реалістично, але дружньо до спокійної гри.
@@ -200,11 +200,11 @@ Az ötlet a BMP „Crop Diseases” nevű modjából származik. A flakon modell
 
 Навіть добре доглянуте поле може захворіти (типово 15 % для хвороб і 10 % для шкідників за сезон), тож фунгіцид та інсектицид потрібні. Має значення погода останніх днів: грибкові хвороби люблять дощ, більшість шкідників – теплі й сухі дні. Спосіб господарювання змінює ризик: гній і проміжні культури його знижують; гнойова жижа та рідкий азот сприяють борошнистій росі, іржі та попелицям; кукурудза перед пшеницею підвищує ризик фузаріозу, луки перед картоплею – дротяників; відсутність оранки, вапнування, подрібнення стерні, сівозміни чи боротьби з бур’янами теж його підвищують. З Precision Farming мод використовує азот, pH і тип ґрунту з його мап.
 
-Загрози з’являються нерівними осередками, ростуть нерівномірно, нищать посіви лише в сильній стадії й зрідка переходять на суміжне сусіднє поле. Обприскування прибирає їх і захищає поле до збирання. Фунгіцид та інсектицид продаються в пляшках 1 л і каністрах 5 л та 20 л. Сторінка мапи «Захист рослин» (п’ять шарів) і мінімапа (LAlt + \) показують захист, хвороби та шкідників на ваших полях, а панель інформації про поле – загрози, ризик і його причину.
+Загрози з’являються нерівними осередками, ростуть нерівномірно, нищать посіви лише в сильній стадії й зрідка переходять на суміжне сусіднє поле. Обприскування прибирає їх і захищає поле до збирання. Фунгіцид та інсектицид продаються в пляшках 1 л і каністрах 5 л та 20 л. Сторінка мапи «Захист рослин» (шість шарів) і мінімапа (LAlt + \) показують захист, хвороби та шкідників на ваших полях, а панель інформації про поле – загрози, ризик і його причину.
 
-34 налаштування (шанси, вплив догляду, погоди й стерні, луки та кормові культури, темп розвитку, розмір осередків, пошкодження посівів, тривалість захисту й норми, ціни...), підтримка мережевої гри, докладний посібник у довідці гри (ESC > Довідка). Мод додає до збереження лише власні файли, тож його можна будь-коли видалити.
+Три рівні складності та 35 налаштувань (шанси, вплив догляду, погоди й стерні, луки та кормові культури, темп розвитку, розмір осередків, пошкодження посівів, тривалість захисту й норми, ціни...), підтримка мережевої гри, докладний посібник у довідці гри (ESC > Довідка). Мод додає до збереження лише власні файли, тож його можна будь-коли видалити.
 
-Короткі підказки внизу екрана крок за кроком допомагають новачкам, а адмін може вимкнути загрози для окремих культур.
+Короткі підказки внизу екрана крок за кроком допомагають новачкам, а адмін може вимкнути загрози для окремих культур. Поля, створені в грі з нуля, теж враховуються.
 
 Ідея натхненна модом «Crop Diseases» від BMP. Модель пляшки створено на основі «fertilizer Bottle» від shabanimate, модель каністри – на основі «#6 Plastic Canister» від hoxsvl (обидві CC BY 4.0, sketchfab.com).]]></uk>
         <tr><![CDATA[Field Health, yaygın ürün hastalıklarını ve zararlılarını tarlalarına getirir – gerçekçi ama rahat oyuna uygun şekilde.
@@ -213,11 +213,11 @@ Az ötlet a BMP „Crop Diseases” nevű modjából származik. A flakon modell
 
 İyi bakılan bir tarla bile tehdit alabilir (varsayılan olarak sezon başına hastalıklar için %15, zararlılar için %10), bu yüzden fungisit ve insektisit gereklidir. Son günlerin havası önemlidir: mantar hastalıkları yağmuru, çoğu zararlı sıcak ve kuru günleri sever. Tarımı nasıl yaptığın riski değiştirir: doğal gübre ve ara ürünler onu düşürür; bulamaç ve sıvı azot külleme, pas ve yaprak bitlerine yardım eder; buğdaydan önce mısır fusaryumu, patatesten önce çayır tel kurtlarını artırır; sürüm, kireçleme, anız parçalama, ekim nöbeti veya yabani ot mücadelesinin eksikliği de riski artırır. Hassas Tarım ile mod, onun haritalarındaki nitrojeni, pH'ı ve toprak tipini kullanır.
 
-Tehditler düzensiz odaklarda çıkar, eşit olmayan şekilde büyür, ürünü yalnızca şiddetli aşamada yok eder ve nadiren bitişik bir komşu tarlaya geçer. İlaçlama onları yok eder ve tarlayı hasada kadar korur. Fungisit ve insektisit 1 l şişelerde ve 5 l ile 20 l bidonlarda satılır. “Bitki koruma” harita sayfası (beş katman) ve mini harita (LAlt + \) tarlalarının korumasını, hastalıklarını ve zararlılarını gösterir; tarla bilgisi paneli ise tehditleri, riski ve nedenini gösterir.
+Tehditler düzensiz odaklarda çıkar, eşit olmayan şekilde büyür, ürünü yalnızca şiddetli aşamada yok eder ve nadiren bitişik bir komşu tarlaya geçer. İlaçlama onları yok eder ve tarlayı hasada kadar korur. Fungisit ve insektisit 1 l şişelerde ve 5 l ile 20 l bidonlarda satılır. “Bitki koruma” harita sayfası (altı katman) ve mini harita (LAlt + \) tarlalarının korumasını, hastalıklarını ve zararlılarını gösterir; tarla bilgisi paneli ise tehditleri, riski ve nedenini gösterir.
 
-34 ayar (şanslar, bakımın, havanın ve anızın etkisi, çayırlar ve yem bitkileri, ilerleme, odak boyutu, ürün hasarı, ilaçlama süresi ve dozları, fiyatlar...), çok oyunculu destek, oyun içi yardımda ayrıntılı bir rehber (ESC > Yardım). Mod kayda yalnızca kendi dosyalarını ekler, bu yüzden istediğin zaman kaldırılabilir.
+Üç zorluk seviyesi ve 35 ayar (şanslar, bakımın, havanın ve anızın etkisi, çayırlar ve yem bitkileri, ilerleme, odak boyutu, ürün hasarı, ilaçlama süresi ve dozları, fiyatlar...), çok oyunculu destek, oyun içi yardımda ayrıntılı bir rehber (ESC > Yardım). Mod kayda yalnızca kendi dosyalarını ekler, bu yüzden istediğin zaman kaldırılabilir.
 
-Ekranın altındaki kısa ipuçları yeni başlayanlara adım adım yol gösterir, yönetici de bazı ürünlerin tehditlerini kapatabilir.
+Ekranın altındaki kısa ipuçları yeni başlayanlara adım adım yol gösterir, yönetici de bazı ürünlerin tehditlerini kapatabilir. Oyunda sıfırdan açılan tarlalar da sayılır.
 
 Fikir, BMP'nin “Crop Diseases” modundan esinlenmiştir. Şişe modeli shabanimate'in “fertilizer Bottle” modeline, bidon modeli hoxsvl'nin “#6 Plastic Canister” modeline dayanır (ikisi de CC BY 4.0, sketchfab.com).]]></tr>
         <nl><![CDATA[Field Health brengt veelvoorkomende gewasziekten en plagen naar je velden – realistisch, maar vriendelijk voor ontspannen spelen.
@@ -226,11 +226,11 @@ Fikir, BMP'nin “Crop Diseases” modundan esinlenmiştir. Şişe modeli shaban
 
 Zelfs een goed bewerkt veld kan een bedreiging krijgen (standaard 15% voor ziekten en 10% voor plagen per seizoen), dus fungicide en insecticide zijn nodig. Het weer van de laatste dagen telt mee: schimmelziekten houden van regen, de meeste plagen van warme, droge dagen. Hoe je boert verandert het risico: mest en groenbemesters verlagen het; drijfmest en vloeibare stikstof helpen meeldauw, roest en bladluizen; maïs vóór tarwe verhoogt fusarium, grasland vóór aardappelen ritnaalden; niet ploegen, niet bekalken, geen stoppelbewerking, geen vruchtwisseling of geen onkruidbestrijding verhogen het ook. Met Precisielandbouw gebruikt de mod stikstof, pH en bodemsoort van de kaarten ervan.
 
-Bedreigingen verschijnen in onregelmatige haarden, groeien ongelijkmatig, vernietigen gewas pas in het ernstige stadium en slaan soms over naar een aangrenzend veld. Spuiten verwijdert ze en beschermt het veld tot de oogst. Fungicide en insecticide worden verkocht in flessen van 1 l en jerrycans van 5 l en 20 l. De kaartpagina “Gewasbescherming” (vijf lagen) en de minikaart (LAlt + \) tonen de bescherming, ziekten en plagen van je velden; het veldinfovenster toont bedreigingen, het risico en de oorzaak.
+Bedreigingen verschijnen in onregelmatige haarden, groeien ongelijkmatig, vernietigen gewas pas in het ernstige stadium en slaan soms over naar een aangrenzend veld. Spuiten verwijdert ze en beschermt het veld tot de oogst. Fungicide en insecticide worden verkocht in flessen van 1 l en jerrycans van 5 l en 20 l. De kaartpagina “Gewasbescherming” (zes lagen) en de minikaart (LAlt + \) tonen de bescherming, ziekten en plagen van je velden; het veldinfovenster toont bedreigingen, het risico en de oorzaak.
 
-34 instellingen (kansen, invloed van de bewerking, het weer en stoppel, weiden en voedergewassen, verloop, grootte van de haarden, gewasschade, duur en dosering van de bespuiting, prijzen...), ondersteuning voor multiplayer, een uitgebreide gids in de help van het spel (ESC > Help). De mod voegt alleen eigen bestanden aan de savegame toe, dus je kunt hem altijd verwijderen.
+Drie moeilijkheidsgraden en 35 instellingen (kansen, invloed van de bewerking, het weer en stoppel, weiden en voedergewassen, verloop, grootte van de haarden, gewasschade, duur en dosering van de bespuiting, prijzen...), ondersteuning voor multiplayer, een uitgebreide gids in de help van het spel (ESC > Help). De mod voegt alleen eigen bestanden aan de savegame toe, dus je kunt hem altijd verwijderen.
 
-Korte tips onder in beeld helpen beginners stap voor stap op weg, en de admin kan bedreigingen voor bepaalde gewassen uitzetten.
+Korte tips onder in beeld helpen beginners stap voor stap op weg, en de admin kan bedreigingen voor bepaalde gewassen uitzetten. Velden die je in het spel vanaf nul aanlegt, tellen ook mee.
 
 Idee geïnspireerd door de mod “Crop Diseases” van BMP. Model van de fles gebaseerd op “fertilizer Bottle” van shabanimate, model van de jerrycan op “#6 Plastic Canister” van hoxsvl (beide CC BY 4.0, sketchfab.com).]]></nl>
         <da><![CDATA[Field Health bringer almindelige plantesygdomme og skadedyr ud på dine marker – realistisk, men venligt over for afslappet spil.
@@ -239,11 +239,11 @@ Idee geïnspireerd door de mod “Crop Diseases” van BMP. Model van de fles ge
 
 Selv en veldyrket mark kan få en trussel (som standard 15 % for sygdomme og 10 % for skadedyr pr. sæson), så svampemiddel og insektmiddel er nødvendige. Vejret de seneste dage betyder noget: svampesygdomme elsker regn, de fleste skadedyr varme og tørre dage. Måden, du dyrker på, ændrer risikoen: møg og efterafgrøder sænker den; gylle og flydende kvælstof fremmer meldug, rust og bladlus; majs før hvede øger fusarium, græsmark før kartofler smælderlarver; manglende pløjning, kalkning, findeling af stub, sædskifte eller ukrudtsbekæmpelse øger den også. Med Præcisionslandbrug bruger modden kvælstof, pH og jordtype fra dets kort.
 
-Truslerne viser sig i uregelmæssige pletter, vokser ujævnt, ødelægger først afgrøden i det alvorlige stadie og kan i sjældne tilfælde flytte over på en tilstødende nabomark. Sprøjtning fjerner dem og beskytter marken indtil høst. Svampemiddel og insektmiddel sælges i flasker på 1 l og dunke på 5 l og 20 l. Kortsiden “Plantebeskyttelse” (fem lag) og minikortet (LAlt + \) viser dine markers beskyttelse, sygdomme og skadedyr; markinfoboksen viser trusler, risiko og årsagen til den.
+Truslerne viser sig i uregelmæssige pletter, vokser ujævnt, ødelægger først afgrøden i det alvorlige stadie og kan i sjældne tilfælde flytte over på en tilstødende nabomark. Sprøjtning fjerner dem og beskytter marken indtil høst. Svampemiddel og insektmiddel sælges i flasker på 1 l og dunke på 5 l og 20 l. Kortsiden “Plantebeskyttelse” (seks lag) og minikortet (LAlt + \) viser dine markers beskyttelse, sygdomme og skadedyr; markinfoboksen viser trusler, risiko og årsagen til den.
 
-34 indstillinger (chancer, dyrkningens, vejrets og stubbens indflydelse, enge og foderafgrøder, udvikling, pletternes størrelse, skade på afgrøden, sprøjtebeskyttelsens varighed og doser, priser...), understøttelse af multiplayer og en detaljeret vejledning i spillets hjælp (ESC > Hjælp). Modden tilføjer kun sine egne filer til det gemte spil, så den kan fjernes når som helst.
+Tre sværhedsgrader og 35 indstillinger (chancer, dyrkningens, vejrets og stubbens indflydelse, enge og foderafgrøder, udvikling, pletternes størrelse, skade på afgrøden, sprøjtebeskyttelsens varighed og doser, priser...), understøttelse af multiplayer og en detaljeret vejledning i spillets hjælp (ESC > Hjælp). Modden tilføjer kun sine egne filer til det gemte spil, så den kan fjernes når som helst.
 
-Korte tips nederst på skærmen guider begyndere trin for trin, og admin kan slå trusler fra for udvalgte afgrøder.
+Korte tips nederst på skærmen guider begyndere trin for trin, og admin kan slå trusler fra for udvalgte afgrøder. Marker, der er anlagt fra bunden i spillet, tæller også med.
 
 Ideen er inspireret af modden “Crop Diseases” af BMP. Flaskemodellen er baseret på “fertilizer Bottle” af shabanimate, dunkmodellen på “#6 Plastic Canister” af hoxsvl (begge CC BY 4.0, sketchfab.com).]]></da>
         <sv><![CDATA[Field Health tar med vanliga växtsjukdomar och skadedjur ut på dina fält – realistiskt, men vänligt för avslappnat spelande.
@@ -252,11 +252,11 @@ Ideen er inspireret af modden “Crop Diseases” af BMP. Flaskemodellen er base
 
 Även ett välskött fält kan få ett hot (som standard 15 % för sjukdomar och 10 % för skadedjur per säsong), så svampmedel och insektsmedel behövs. Vädret de senaste dagarna spelar roll: svampsjukdomar älskar regn, de flesta skadedjur varma och torra dagar. Hur du brukar jorden ändrar risken: naturgödsel och fånggrödor sänker den; flytgödsel och flytande kväve gynnar mjöldagg, rost och bladlöss; majs före vete höjer fusarium, vall före potatis knäpparlarver; utebliven plöjning, kalkning, stubbearbetning, växtföljd eller ogräsbekämpning höjer den också. Med Precision Farming använder modden kväve, pH och jordart från dess kartor.
 
-Hoten dyker upp i oregelbundna härdar, växer ojämnt, förstör grödan först i det svåra stadiet och kan i sällsynta fall flytta över till ett angränsande grannfält. Besprutning tar bort dem och skyddar fältet fram till skörd. Svampmedel och insektsmedel säljs i flaskor på 1 l och dunkar på 5 l och 20 l. Kartsidan ”Växtskydd” (fem lager) och minikartan (LAlt + \) visar dina fälts skydd, sjukdomar och skadedjur; fältinforutan visar hot, risk och dess orsak.
+Hoten dyker upp i oregelbundna härdar, växer ojämnt, förstör grödan först i det svåra stadiet och kan i sällsynta fall flytta över till ett angränsande grannfält. Besprutning tar bort dem och skyddar fältet fram till skörd. Svampmedel och insektsmedel säljs i flaskor på 1 l och dunkar på 5 l och 20 l. Kartsidan ”Växtskydd” (sex lager) och minikartan (LAlt + \) visar dina fälts skydd, sjukdomar och skadedjur; fältinforutan visar hot, risk och dess orsak.
 
-34 inställningar (chanser, inverkan av skötsel, väder och stubb, ängar och fodergrödor, utveckling, härdarnas storlek, skador på grödan, skyddets längd och doser, priser...), stöd för flerspelarläge och en utförlig guide i spelets hjälp (ESC > Hjälp). Modden lägger bara till sina egna filer i sparfilen, så den kan tas bort när som helst.
+Tre svårighetsgrader och 35 inställningar (chanser, inverkan av skötsel, väder och stubb, ängar och fodergrödor, utveckling, härdarnas storlek, skador på grödan, skyddets längd och doser, priser...), stöd för flerspelarläge och en utförlig guide i spelets hjälp (ESC > Hjälp). Modden lägger bara till sina egna filer i sparfilen, så den kan tas bort när som helst.
 
-Korta tips längst ned på skärmen guidar nybörjare steg för steg, och admin kan stänga av hot för valda grödor.
+Korta tips längst ned på skärmen guidar nybörjare steg för steg, och admin kan stänga av hot för valda grödor. Fält som anlagts från grunden i spelet räknas också.
 
 Idén är inspirerad av modden ”Crop Diseases” av BMP. Flaskmodellen bygger på ”fertilizer Bottle” av shabanimate, dunkmodellen på ”#6 Plastic Canister” av hoxsvl (båda CC BY 4.0, sketchfab.com).]]></sv>
         <no><![CDATA[Field Health tar vanlige plantesykdommer og skadedyr ut på åkrene dine – realistisk, men vennlig for avslappet spilling.
@@ -265,11 +265,11 @@ Idén är inspirerad av modden ”Crop Diseases” av BMP. Flaskmodellen bygger 
 
 Selv en godt stelt åker kan få en trussel (som standard 15 % for sykdommer og 10 % for skadedyr per sesong), så soppmiddel og insektmiddel trengs. Været de siste dagene betyr noe: soppsykdommer elsker regn, de fleste skadedyr varme og tørre dager. Måten du driver på, endrer risikoen: møkk og fangvekster senker den; slurry og flytende nitrogen fremmer mjøldogg, rust og bladlus; mais før hvete øker fusarium, eng før poteter smellerlarver; manglende pløying, kalking, stubbkutting, vekstskifte eller ugressbekjempelse øker den også. Med Presisjonsgårdbruk bruker modden nitrogen, pH og jordtype fra kartene der.
 
-Truslene dukker opp i uregelmessige flekker, vokser ujevnt, ødelegger avlingen først i det alvorlige stadiet og kan i sjeldne tilfeller flytte over til en tilgrensende naboåker. Sprøyting fjerner dem og verner åkeren fram til innhøsting. Soppmiddel og insektmiddel selges i flasker på 1 l og kanner på 5 l og 20 l. Kartsiden «Plantevern» (fem lag) og minikartet (LAlt + \) viser vern, sykdommer og skadedyr på åkrene dine; åkerinfoboksen viser trusler, risiko og årsaken til den.
+Truslene dukker opp i uregelmessige flekker, vokser ujevnt, ødelegger avlingen først i det alvorlige stadiet og kan i sjeldne tilfeller flytte over til en tilgrensende naboåker. Sprøyting fjerner dem og verner åkeren fram til innhøsting. Soppmiddel og insektmiddel selges i flasker på 1 l og kanner på 5 l og 20 l. Kartsiden «Plantevern» (seks lag) og minikartet (LAlt + \) viser vern, sykdommer og skadedyr på åkrene dine; åkerinfoboksen viser trusler, risiko og årsaken til den.
 
-34 innstillinger (sjanser, innvirkning fra stell, vær og stubb, eng og fôrvekster, utvikling, flekkenes størrelse, skade på avlingen, vernets varighet og doser, priser...), støtte for flerspiller og en detaljert veiledning i spillets hjelp (ESC > Hjelp). Modden legger bare til egne filer i lagringen, så den kan fjernes når som helst.
+Tre vanskelighetsgrader og 35 innstillinger (sjanser, innvirkning fra stell, vær og stubb, eng og fôrvekster, utvikling, flekkenes størrelse, skade på avlingen, vernets varighet og doser, priser...), støtte for flerspiller og en detaljert veiledning i spillets hjelp (ESC > Hjelp). Modden legger bare til egne filer i lagringen, så den kan fjernes når som helst.
 
-Korte tips nederst på skjermen viser nybegynnere vei steg for steg, og admin kan slå av trusler for utvalgte vekster.
+Korte tips nederst på skjermen viser nybegynnere vei steg for steg, og admin kan slå av trusler for utvalgte vekster. Åkrer som er anlagt fra bunnen av i spillet, teller også.
 
 Ideen er inspirert av modden «Crop Diseases» av BMP. Flaskemodellen bygger på «fertilizer Bottle» av shabanimate, kannemodellen på «#6 Plastic Canister» av hoxsvl (begge CC BY 4.0, sketchfab.com).]]></no>
         <fi><![CDATA[Field Health tuo pelloillesi yleiset kasvitaudit ja tuholaiset – realistisesti, mutta rennolle pelaamiselle sopivasti.
@@ -278,11 +278,11 @@ Ideen er inspirert av modden «Crop Diseases» av BMP. Flaskemodellen bygger på
 
 Hyvinkin hoidettu pelto voi saada uhan (oletuksena 15 % taudeille ja 10 % tuholaisille kaudessa), joten fungisidia ja insektisidiä tarvitaan. Viime päivien sää vaikuttaa: sienitaudit rakastavat sadetta, useimmat tuholaiset lämpimiä ja kuivia päiviä. Viljelytapasi muuttaa riskiä: lanta ja kerääjäkasvit laskevat sitä; liete ja nestemäinen typpi suosivat härmää, ruostetta ja kirvoja; maissi ennen vehnää lisää fusarioosia, nurmi ennen perunaa lankamatoja; kynnön, kalkituksen, sängen silppuamisen, viljelykierron tai rikkakasvien torjunnan puuttuminen nostaa sitä myös. Täsmäviljelyn kanssa modi käyttää sen karttojen typpeä, pH:ta ja maalajia.
 
-Uhat ilmaantuvat epäsäännöllisinä pesäkkeinä, kasvavat epätasaisesti, tuhoavat kasvustoa vasta vakavassa asteessa ja voivat harvoin siirtyä viereiselle naapuripellolle. Ruiskutus poistaa ne ja suojaa peltoa korjuuseen asti. Fungisidia ja insektisidiä myydään 1 l:n pulloissa sekä 5 l:n ja 20 l:n kanistereissa. Karttasivu ”Kasvinsuojelu” (viisi tasoa) ja minikartta (LAlt + \) näyttävät peltojesi suojauksen, taudit ja tuholaiset; peltotietoruutu näyttää uhat, riskin ja sen syyn.
+Uhat ilmaantuvat epäsäännöllisinä pesäkkeinä, kasvavat epätasaisesti, tuhoavat kasvustoa vasta vakavassa asteessa ja voivat harvoin siirtyä viereiselle naapuripellolle. Ruiskutus poistaa ne ja suojaa peltoa korjuuseen asti. Fungisidia ja insektisidiä myydään 1 l:n pulloissa sekä 5 l:n ja 20 l:n kanistereissa. Karttasivu ”Kasvinsuojelu” (kuusi tasoa) ja minikartta (LAlt + \) näyttävät peltojesi suojauksen, taudit ja tuholaiset; peltotietoruutu näyttää uhat, riskin ja sen syyn.
 
-34 asetusta (todennäköisyydet, hoidon, sään ja sängen vaikutus, niityt ja rehukasvit, eteneminen, pesäkkeiden koko, kasvustovahingot, suojan kesto ja annokset, hinnat...), moninpelituki ja yksityiskohtainen opas pelin ohjeissa (ESC > Ohje). Modi lisää tallennukseen vain omia tiedostojaan, joten sen voi poistaa milloin tahansa.
+Kolme vaikeustasoa ja 35 asetusta (todennäköisyydet, hoidon, sään ja sängen vaikutus, niityt ja rehukasvit, eteneminen, pesäkkeiden koko, kasvustovahingot, suojan kesto ja annokset, hinnat...), moninpelituki ja yksityiskohtainen opas pelin ohjeissa (ESC > Ohje). Modi lisää tallennukseen vain omia tiedostojaan, joten sen voi poistaa milloin tahansa.
 
-Lyhyet vinkit näytön alareunassa opastavat aloittelijoita askel askeleelta, ja ylläpitäjä voi poistaa uhat käytöstä valituilta kasveilta.
+Lyhyet vinkit näytön alareunassa opastavat aloittelijoita askel askeleelta, ja ylläpitäjä voi poistaa uhat käytöstä valituilta kasveilta. Myös pelissä alusta asti perustetut pellot lasketaan.
 
 Idea on saanut innoituksensa BMP:n modista ”Crop Diseases”. Pullon malli perustuu shabanimaten malliin ”fertilizer Bottle”, kanisterin malli hoxsvl:n malliin ”#6 Plastic Canister” (molemmat CC BY 4.0, sketchfab.com).]]></fi>
     </description>
@@ -313,12 +313,14 @@ Idea on saanut innoituksensa BMP:n modista ”Crop Diseases”. Pullon malli per
 
     <extraSourceFiles>
         <sourceFile filename="scripts/core/FHUtil.lua"/>
+        <sourceFile filename="scripts/core/FHSpans.lua"/>
         <sourceFile filename="scripts/core/FHThreats.lua"/>
         <sourceFile filename="scripts/core/FHSettings.lua"/>
         <sourceFile filename="scripts/core/FHPrecisionFarming.lua"/>
         <sourceFile filename="scripts/core/FHRisk.lua"/>
         <sourceFile filename="scripts/core/FHWeather.lua"/>
         <sourceFile filename="scripts/core/FHFieldMap.lua"/>
+        <sourceFile filename="scripts/core/FHFieldAreas.lua"/>
         <sourceFile filename="scripts/core/FHDisplayMap.lua"/>
         <sourceFile filename="scripts/core/FHCropDamage.lua"/>
         <sourceFile filename="scripts/core/FHSimulation.lua"/>
@@ -376,21 +378,25 @@ Idea on saanut innoituksensa BMP:n modista ”Crop Diseases”. Pullon malli per
                     <text text="$l10n_fh_help_origin_05" />
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_fh_help_origin_06" />
+                    <text text="$l10n_fh_help_origin_07" />
+                </paragraph>
+                <paragraph>
                     <image filename="help/fieldHealthHelp_seasonChance_pl.png" uvs="0px 0px 2048px 744px" size="2048 1024" aspectRatio="0.36328" />
                 </paragraph>
                 <paragraph>
-                    <text text="$l10n_fh_help_origin_07" />
+                    <text text="$l10n_fh_help_origin_09" />
                 </paragraph>
                 <paragraph>
                     <image filename="help/fieldHealthHelp_cropPressure_pl.png" uvs="0px 0px 2048px 1234px" size="2048 2048" aspectRatio="0.60254" />
                 </paragraph>
                 <paragraph>
-                    <title text="$l10n_fh_help_origin_09" />
-                    <text text="$l10n_fh_help_origin_10" />
-                </paragraph>
-                <paragraph>
                     <title text="$l10n_fh_help_origin_11" />
                     <text text="$l10n_fh_help_origin_12" />
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_fh_help_origin_13" />
+                    <text text="$l10n_fh_help_origin_14" />
                 </paragraph>
             </page>
             <page title="$l10n_fh_help_timing" iconSliceId="fieldHealthHelp.calendar">
@@ -542,7 +548,7 @@ Idea on saanut innoituksensa BMP:n modista ”Crop Diseases”. Pullon malli per
                     <text text="$l10n_fh_help_map_04" />
                 </paragraph>
                 <paragraph>
-                    <image filename="help/fieldHealthHelp_legend_pl.png" uvs="0px 0px 2048px 762px" size="2048 1024" aspectRatio="0.37207" />
+                    <image filename="help/fieldHealthHelp_legend_pl.png" uvs="0px 0px 2048px 972px" size="2048 1024" aspectRatio="0.47461" />
                 </paragraph>
                 <paragraph>
                     <title text="$l10n_fh_help_map_06" />
@@ -571,7 +577,13 @@ Idea on saanut innoituksensa BMP:n modista ”Crop Diseases”. Pullon malli per
                     <text text="$l10n_fh_help_settings_01" />
                 </paragraph>
                 <paragraph>
-                    <image filename="help/fieldHealthHelp_settings_pl.png" uvs="0px 0px 2048px 4034px" size="2048 4096" aspectRatio="1.96973" />
+                    <image filename="help/fieldHealthHelp_difficulty_pl.png" uvs="0px 0px 2048px 630px" size="2048 1024" aspectRatio="0.30762" />
+                </paragraph>
+                <paragraph>
+                    <image filename="help/fieldHealthHelp_settings1_pl.png" uvs="0px 0px 2048px 2096px" size="2048 4096" aspectRatio="1.02344" />
+                </paragraph>
+                <paragraph>
+                    <image filename="help/fieldHealthHelp_settings2_pl.png" uvs="0px 0px 2048px 2166px" size="2048 4096" aspectRatio="1.05762" />
                 </paragraph>
             </page>
             <page title="$l10n_fh_help_tips" iconSliceId="fieldHealthHelp.tips">
@@ -589,7 +601,7 @@ Idea on saanut innoituksensa BMP:n modista ”Crop Diseases”. Pullon malli per
                     <title text="$l10n_fh_help_admin_01" />
                 </paragraph>
                 <paragraph>
-                    <image filename="help/fieldHealthHelp_commands_pl.png" uvs="0px 0px 2048px 718px" size="2048 1024" aspectRatio="0.35059" />
+                    <image filename="help/fieldHealthHelp_commands_pl.png" uvs="0px 0px 2048px 788px" size="2048 1024" aspectRatio="0.38477" />
                 </paragraph>
                 <paragraph>
                     <title text="$l10n_fh_help_admin_03" />

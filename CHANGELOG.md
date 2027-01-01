@@ -16,6 +16,43 @@ Versions have four numbers, **A.B.C.D**:
 Raising a number sets the numbers after it to 0: 1.2.3.4 → 1.3.0.0. When a version brings several kinds of changes, the highest one counts.
 **Every version loads the savegames of all earlier versions**, so nothing you own or set in the game is lost by an update.
 
+## [1.7.0.0] - 2027-01-01
+
+### Added
+
+- **Fields made from scratch:** field ground you make away from the fields of the map, for example with a forest mulcher and a plough, now works like every other field. It can get diseases and pests, has its own protection and alerts and shows on the map. The mod finds such a field by itself after a while, from 0.05 ha up, and gives it the number of its farmland ("45", or "45b" when there are several fields on it). Its season counts from the day it is found, so nothing suddenly appears after the update. The new setting *Fields made by players* switches them off; it is on by default, also in older savegames.
+- **Difficulty level** at the top of the settings: *Easy*, *Normal* and *Hard* set eight options at once (calm start, chances, progression, spread, neighbouring fields, crop damage and the coverage for full protection). When you change one of them yourself it says *Custom*. Your settings stay as they are until you pick a level, and *Custom* brings your own mix back until you leave the game.
+- **Field overview**, a new layer on the *Crop protection* map page. Every field has one colour (threat, not fully protected, all fine), and below the legend there is a list of your fields, the most urgent ones first. Click a field in the list and the map moves to it.
+- **Alert at the end of the protection:** when you shortened the spray protection in the settings, you now get an alert once it runs out on a field that can still get a threat this season. It names the product to spray.
+- **Size of the field box** for every player: full as before, short (only threats and protection) or off.
+- **Automatic minimap layer** for every player: you can switch off the protection layer that turns on by itself when your sprayer is ready.
+- Two new tips, about the field overview and about the first field you made yourself.
+- The console command `fhInfo own` lists the fields made by players.
+
+### Changed
+
+- The *Tips* section of the settings is now called *Player settings*, because it holds everything you choose only for yourself.
+- The *Diseases and pests* box no longer appears on grass and other crops that can't get threats.
+- In multiplayer the server sends the map of the fields in a more compact form, and large amounts of data are split into smaller parts, so joining a server and spraying wide areas put less load on the connection.
+- The log shows how long the mod worked during the first minute of the game, so reports about lags can be checked.
+- The in-game help describes the new functions, has a table of the difficulty levels and explains which fields count.
+
+### Fixed
+
+- **Lags after loading a savegame:** in the first seconds of the game the mod looked at whole fields at once, which could freeze the game for a moment again and again, above all on big maps and with many fields. All of this work is now split into small parts over many frames. The daily check of the fields, the map layers and the counting after spraying work the same way.
+- **A farmyard built on a part of a field** no longer counts as field. The info box stays away from the yard, threats don't start there, and the yard no longer keeps the field from reaching full protection. The area in the field info leaves it out too.
+- The weather of the last days was forgotten at every loading, and the weather of that moment took its place. It is now kept in the savegame.
+- A field could keep showing protection that had already ended, or a wrong share of it, when it was being counted exactly at midnight or at harvest.
+- The protection share was rounded up, so a field could show 90% and still not be fully protected. It is now rounded down.
+- The map and minimap layers no longer disappear for a moment while they are updated.
+- The area in the field info left out the part you added to a field in the game.
+- With many mods installed, changing a setting of the mod searched the whole shop several times. It now remembers its own products.
+- Crops that only get pests (cotton for example) or nothing at all (meadows) no longer count as unprotected against diseases: in the field info, in the farmland box, on the map and for AI helpers.
+- The part you added to a field keeps its protection and threats when you harvest it starting next to the old field, and very large added parts (over 16 ha on a normal map) now count too.
+- In multiplayer, a player who has not joined a farm no longer sees the fields of nobody on the map layers.
+- The layer name under the minimap disappears when the mod is switched off, and the filter of the map page no longer hides colours on the minimap.
+- More parts of the mod are protected against errors, so a conflict with another mod can't break the map, the minimap or the settings page.
+
 ## [1.6.0.0] - 2026-12-03
 
 ### Added
@@ -169,6 +206,7 @@ The first public release.
 - A map page "Crop protection" with five layers, a minimap layer (Left Alt + \\), field info lines, farmland info and notifications.
 - 25 settings in the game menu, Precision Farming support, onions of the Highlands Fishing DLC, full in-game help, English and Polish, multiplayer.
 
+[1.7.0.0]: https://github.com/MatrikSky/Field_Health_-_Crop_Diseases_-_Pests/releases/tag/v1.7.0.0
 [1.6.0.0]: https://github.com/MatrikSky/Field_Health_-_Crop_Diseases_-_Pests/releases/tag/v1.6.0.0
 [1.5.0.0]: https://github.com/MatrikSky/Field_Health_-_Crop_Diseases_-_Pests/releases/tag/v1.5.0.0
 [1.4.1.0]: https://github.com/MatrikSky/Field_Health_-_Crop_Diseases_-_Pests/releases/tag/v1.4.1.0

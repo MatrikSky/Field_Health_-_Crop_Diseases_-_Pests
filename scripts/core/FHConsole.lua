@@ -3,7 +3,7 @@
 FHConsole = {}
 
 FHConsole.COMMANDS = {
-    {name = "fhInfo", method = "cmdInfo", help = "Field Health data of a field: fhInfo [fieldId|here]"},
+    {name = "fhInfo", method = "cmdInfo", help = "Field Health data of a field: fhInfo [field|here], fields made by players: fhInfo own"},
     {name = "fhList", method = "cmdList", help = "List all threat keys"},
     {name = "fhSet", method = "cmdSet", help = "Put a threat on a field: fhSet <fieldId|here> <threatKey> [severity 1-3]"},
     {name = "fhClear", method = "cmdClear", help = "Remove all threats of a field: fhClear <fieldId|here>"},
@@ -28,12 +28,31 @@ function FHConsole:unregister()
     end
 end
 
--- "here" or nothing means the field under the player.
+-- "here" or nothing means the field under the player. Fields made by players
+-- are found by the number shown to players, e.g. "45b".
 local function fieldIdOf(argument)
     if argument == nil or argument == "" or argument == "here" then
         return FHUtil.getFieldId(FHUtil.getFieldAtPlayer())
     end
-    return tonumber(argument)
+    local fieldId = tonumber(argument)
+    if fieldId == nil or FHUtil.getField(fieldId) == nil then
+        for _, field in ipairs(FHFieldAreas:getOwnFields() or {}) do
+            if FHUtil.getFieldLabel(field.fieldId) == string.lower(argument) then
+                return field.fieldId
+            end
+        end
+    end
+    return fieldId
+end
+
+local function listOwnFields()
+    local lines = {}
+    for _, field in ipairs(FHFieldAreas:getOwnFields() or {}) do
+        local entry = FHSimulation:getEntry(field.fieldId)
+        lines[#lines + 1] = string.format("  %s (id %d): %.2f ha at %.0f, %.0f, crop=%s", FHUtil.getFieldLabel(field.fieldId), field.fieldId,
+            field.areaHa or 0, field.posX or 0, field.posZ or 0, tostring(entry ~= nil and entry.cropActive and entry.cropFruitName or nil))
+    end
+    return "Fields made by players: " .. #lines .. (#lines > 0 and "\n" .. table.concat(lines, "\n") or "")
 end
 
 local function serverOrForward(name, ...)
@@ -57,6 +76,9 @@ function FHConsole:runOnServer(name, a, b, c)
 end
 
 function FHConsole:cmdInfo(fieldArg)
+    if fieldArg == "own" then
+        return listOwnFields()
+    end
     local fieldId = fieldIdOf(fieldArg)
     local entry = FHSimulation:getEntry(fieldId)
     if entry == nil then
@@ -72,7 +94,7 @@ function FHConsole:cmdInfo(fieldArg)
     table.sort(fertilizers)
 
     local lines = {
-        string.format("Field %s: crop=%s (active=%s, %d days), previous crop=%s, catch crop before=%s", tostring(fieldId),
+        string.format("Field %s: crop=%s (active=%s, %d days), previous crop=%s, catch crop before=%s", FHUtil.getFieldLabel(fieldId),
             tostring(entry.cropFruitName), tostring(entry.cropActive), entry.activeDays or 0, tostring(entry.previousCropFruitName), tostring(entry.catchCropBefore)),
         "  fertilizers since harvest: " .. (#fertilizers > 0 and table.concat(fertilizers, ", ") or "none")
     }

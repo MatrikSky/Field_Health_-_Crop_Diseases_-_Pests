@@ -8,10 +8,12 @@ FHSyncEvent.FIELDS = 1     -- field entries
 FHSyncEvent.CELLS = 2      -- changed cells of the field map
 FHSyncEvent.MAP_PART = 3   -- part of the whole field map for a joining player
 FHSyncEvent.SETTINGS = 4   -- all settings
-FHSyncEvent.ALERT = 5      -- a threat appeared, became severe or came from a neighbour
+FHSyncEvent.ALERT = 5      -- a threat appeared, became severe or came from a neighbour; a protection ended
+FHSyncEvent.OWN_FIELD = 6  -- a field made by a player, or a part of its cells
 FHSyncEvent.KIND_BITS = 3
 
-local ALERT_KINDS = {"new", "severe", "neighbour"}
+local ALERT_KINDS = {"new", "severe", "neighbour", "expiredDisease", "expiredPest"}
+local ALERT_KIND_BITS = 3
 
 function FHSyncEvent.emptyNew()
     return Event.new(FHSyncEvent_mt)
@@ -34,21 +36,56 @@ local function readText(streamId)
     return streamReadBool(streamId) and streamReadString(streamId) or nil
 end
 
-local function writeCells(streamId, cells)
-    streamWriteUInt16(streamId, #cells)
-    for _, cell in ipairs(cells) do
-        streamWriteUInt16(streamId, cell.x)
-        streamWriteUInt16(streamId, cell.z)
-        streamWriteUIntN(streamId, cell.value, FHFieldMap.BITS)
+-- runs of equal cells along a row: {x, z, count, value}
+local function writeRuns(streamId, runs)
+    streamWriteUInt16(streamId, #runs)
+    for _, run in ipairs(runs) do
+        streamWriteUInt16(streamId, run.x)
+        streamWriteUInt16(streamId, run.z)
+        streamWriteUInt16(streamId, run.count)
+        streamWriteUIntN(streamId, run.value, FHFieldMap.BITS)
     end
 end
 
-local function readCells(streamId)
-    local cells = {}
+local function readRuns(streamId)
+    local runs = {}
     for i = 1, streamReadUInt16(streamId) do
-        cells[i] = {x = streamReadUInt16(streamId), z = streamReadUInt16(streamId), value = streamReadUIntN(streamId, FHFieldMap.BITS)}
+        runs[i] = {x = streamReadUInt16(streamId), z = streamReadUInt16(streamId), count = streamReadUInt16(streamId),
+            value = streamReadUIntN(streamId, FHFieldMap.BITS)}
     end
-    return cells
+    return runs
+end
+
+local function writeOwnField(streamId, data)
+    streamWriteUInt16(streamId, data.fieldId)
+    if streamWriteBool(streamId, data.isRemoved == true) then
+        return
+    end
+    streamWriteInt32(streamId, data.farmlandId)
+    streamWriteUInt16(streamId, data.x)
+    streamWriteUInt16(streamId, data.z)
+    streamWriteBool(streamId, data.isFirst == true)
+    streamWriteBool(streamId, data.isLast == true)
+    streamWriteUInt16(streamId, #data.runs)
+    for _, number in ipairs(data.runs) do
+        streamWriteUInt16(streamId, number)
+    end
+end
+
+local function readOwnField(streamId)
+    local data = {fieldId = streamReadUInt16(streamId), isRemoved = streamReadBool(streamId)}
+    if not data.isRemoved then
+        data.farmlandId = streamReadInt32(streamId)
+        data.x = streamReadUInt16(streamId)
+        data.z = streamReadUInt16(streamId)
+        data.isFirst = streamReadBool(streamId)
+        data.isLast = streamReadBool(streamId)
+        data.runs = {}
+        for i = 1, streamReadUInt16(streamId) do
+            data.runs[i] = streamReadUInt16(streamId)
+        end
+    end
+    return data
 end
 
 function FHSyncEvent:writeStream(streamId, connection)
@@ -63,11 +100,13 @@ function FHSyncEvent:writeStream(streamId, connection)
             FHNetwork.writeEntry(streamId, item.entry)
         end
     elseif self.kind == FHSyncEvent.CELLS then
-        writeCells(streamId, payload.cells)
+        writeRuns(streamId, payload.runs)
     elseif self.kind == FHSyncEvent.MAP_PART then
         streamWriteBool(streamId, payload.first == true)
         streamWriteBool(streamId, payload.last == true)
-        writeCells(streamId, payload.cells)
+        writeRuns(streamId, payload.runs)
+    elseif self.kind == FHSyncEvent.OWN_FIELD then
+        writeOwnField(streamId, payload)
     elseif self.kind == FHSyncEvent.SETTINGS then
         FHSettings.writeStream(streamId)
     elseif self.kind == FHSyncEvent.ALERT then
@@ -77,7 +116,7 @@ function FHSyncEvent:writeStream(streamId, connection)
                 kindIndex = i
             end
         end
-        streamWriteUIntN(streamId, kindIndex, 2)
+        streamWriteUIntN(streamId, kindIndex, ALERT_KIND_BITS)
         streamWriteUInt16(streamId, payload.fieldId or 0)
         writeText(streamId, payload.threatKey)
         writeText(streamId, payload.fruitName)
@@ -99,15 +138,17 @@ function FHSyncEvent:readStream(streamId, connection)
             payload.entries[i] = {fieldId = fieldId, entry = FHNetwork.readEntry(streamId)}
         end
     elseif self.kind == FHSyncEvent.CELLS then
-        payload.cells = readCells(streamId)
+        payload.runs = readRuns(streamId)
     elseif self.kind == FHSyncEvent.MAP_PART then
         payload.first = streamReadBool(streamId)
         payload.last = streamReadBool(streamId)
-        payload.cells = readCells(streamId)
+        payload.runs = readRuns(streamId)
+    elseif self.kind == FHSyncEvent.OWN_FIELD then
+        payload = readOwnField(streamId)
     elseif self.kind == FHSyncEvent.SETTINGS then
         payload.indices = FHSettings.readStream(streamId)
     elseif self.kind == FHSyncEvent.ALERT then
-        payload.kind = ALERT_KINDS[streamReadUIntN(streamId, 2)] or "new"
+        payload.kind = ALERT_KINDS[streamReadUIntN(streamId, ALERT_KIND_BITS)] or "new"
         payload.fieldId = streamReadUInt16(streamId)
         payload.threatKey = readText(streamId)
         payload.fruitName = readText(streamId)
@@ -133,9 +174,11 @@ function FHSyncEvent:apply()
     if self.kind == FHSyncEvent.FIELDS then
         FHNetwork:receiveFields(payload.entries, payload.replaceAll)
     elseif self.kind == FHSyncEvent.CELLS then
-        FHFieldMap:applyRemote(payload.cells, false)
+        FHFieldMap:applyRemote(payload.runs, false)
     elseif self.kind == FHSyncEvent.MAP_PART then
-        FHNetwork:receiveMapPart(payload.cells, payload.first, payload.last)
+        FHNetwork:receiveMapPart(payload.runs, payload.first, payload.last)
+    elseif self.kind == FHSyncEvent.OWN_FIELD then
+        FHFieldAreas:receiveOwnField(payload)
     elseif self.kind == FHSyncEvent.SETTINGS then
         FHSettings.applyAll(payload.indices)
     elseif self.kind == FHSyncEvent.ALERT then
@@ -151,12 +194,22 @@ function FHSyncEvent.sendFields(connection, entries, replaceAll)
     connection:sendEvent(FHSyncEvent.new(FHSyncEvent.FIELDS, {entries = entries, replaceAll = replaceAll}))
 end
 
-function FHSyncEvent.broadcastCells(cells)
-    g_server:broadcastEvent(FHSyncEvent.new(FHSyncEvent.CELLS, {cells = cells}), false)
+function FHSyncEvent.broadcastCells(runs)
+    g_server:broadcastEvent(FHSyncEvent.new(FHSyncEvent.CELLS, {runs = runs}), false)
 end
 
-function FHSyncEvent.sendMapPart(connection, cells, first, last)
-    connection:sendEvent(FHSyncEvent.new(FHSyncEvent.MAP_PART, {cells = cells, first = first, last = last}))
+function FHSyncEvent.sendMapPart(connection, runs, first, last)
+    connection:sendEvent(FHSyncEvent.new(FHSyncEvent.MAP_PART, {runs = runs, first = first, last = last}))
+end
+
+-- To one client, or to all without a connection.
+function FHSyncEvent.sendOwnField(connection, data)
+    local event = FHSyncEvent.new(FHSyncEvent.OWN_FIELD, data)
+    if connection ~= nil then
+        connection:sendEvent(event)
+    else
+        g_server:broadcastEvent(event, false)
+    end
 end
 
 function FHSyncEvent.broadcastSettings()

@@ -21,16 +21,27 @@ FHFieldInfo.LABELS = {
     pest = {threat = "fh_hud_pest", risk = "fh_hud_pestRisk", protection = "fh_hud_pestProtection", hint = "fh_hint_insecticide"}
 }
 
+-- Whether anything of the mod is shown in the info boxes: a setting of the
+-- admin, and a choice of each player.
+function FHFieldInfo.isShown()
+    return FHSettings.isOn("enabled") and FHSettings.isOn("fieldInfo") and FHTips:getHudStyle() ~= "off"
+end
+
+-- Entry and field at a point (without one where the player is). The outline
+-- of a field stays when a player builds on a part of it, so there must be
+-- field ground as well: on the farmyard there is nothing to tell.
 local function entryAtPlayer(x, z)
     if FHSimulation.fields == nil then
         return nil, nil
     end
-    local field = nil
-    if x ~= nil and z ~= nil then
-        field = FHUtil.getFieldAt(x, z)
-    else
-        field = FHUtil.getFieldAtPlayer()
+    if x == nil or z == nil then
+        local _
+        x, _, z = FHUtil.getPlayerPosition()
     end
+    if FHUtil.isFieldGround(x, z) == false then
+        return nil, nil
+    end
+    local field = FHUtil.getFieldAt(x, z)
     return FHSimulation:getEntry(FHUtil.getFieldId(field)), field
 end
 
@@ -53,17 +64,18 @@ function FHFieldInfo.threatText(entry, category)
     return string.format("%s (%s)", FHThreats.shortName(threat), FHUtil.text(FHFieldInfo.SEVERITY[state]))
 end
 
--- Threats, risks and protection.
-function FHFieldInfo:addThreatLines(box, x, z)
-    local entry, field = entryAtPlayer(x, z)
-    if entry == nil or not entry.cropActive then
+-- Threats, risks and protection. style: FHTips:getHudStyle(), the short box
+-- leaves out the risks and the destroyed crop.
+function FHFieldInfo:addThreatLines(box, entry, field, style)
+    -- nothing to tell about grass and other crops without threats
+    if entry == nil or not entry.cropActive or not FHThreats.canGetThreats(entry.cropFruitName) then
         return
     end
 
-    -- kinds of threats switched off in the settings are left out
+    -- kinds of threats switched off in the settings or unknown to the crop are left out
     local categories = {}
     for _, category in ipairs(FHThreats.CATEGORIES) do
-        if FHSettings.isCategoryOn(category) then
+        if FHSimulation.needsProtection(entry, category) then
             categories[#categories + 1] = category
         end
     end
@@ -82,9 +94,11 @@ function FHFieldInfo:addThreatLines(box, x, z)
     if not anyThreat then
         box:addLine(FHUtil.text("fh_hud_threats"), FHUtil.text("fh_hud_none"))
     end
-    self:addDamageLine(box, entry, field)
+    if style ~= "short" then
+        self:addDamageLine(box, entry, field)
+    end
 
-    if FHSettings.isOn("fieldInfoRisk") then
+    if style ~= "short" and FHSettings.isOn("fieldInfoRisk") then
         for _, category in ipairs(categories) do
             local slot = FHSimulation.SLOT[category]
             local risk = entry[slot.risk] or 1
@@ -110,39 +124,64 @@ function FHFieldInfo:addThreatLines(box, x, z)
         if entry.stageProtected or share >= FHSettings.get("protectionThreshold") then
             text = FHUtil.text("fh_hud_protected")
         elseif share > 0 then
-            text = FHUtil.percent(share)
+            text = FHUtil.coveragePercent(share)
         end
         box:addLine(FHUtil.text(FHFieldInfo.LABELS[category].protection), text)
     end
 end
 
+-- Area of the field as the map has it, with the land added to it.
 local function areaHa(field)
-    return field ~= nil and (field.areaHa or (field.getAreaHa ~= nil and field:getAreaHa())) or 0
+    local area = field ~= nil and (field.areaHa or (field.getAreaHa ~= nil and field:getAreaHa())) or 0
+    local outline = FHUtil.getOutline(field)
+    if outline ~= nil and outline.extraCount ~= nil and not field.isOwn then
+        local cellSize = FHFieldMap:getCellSize()
+        area = area + outline.extraCount * cellSize * cellSize / 10000
+    end
+    return area
 end
 
--- Share of the field with the crop, for fields split into several crops.
--- The box is refreshed often, so the grid is read at most every few seconds.
+-- Shares of the field with field ground (less than 1 with a farmyard on a
+-- part of it) and with the crop (fields split into several crops). The box is
+-- refreshed often, so the grid is read at most every few seconds.
 FHFieldInfo.SHARE_REFRESH = 5000
+FHFieldInfo.SHARE_SAMPLES = 14
+-- the edge of a field seldom has ground everywhere: up to here it is whole
+FHFieldInfo.WHOLE_FROM = 0.9
 local shareCache = setmetatable({}, {__mode = "k"})
 
-function FHFieldInfo.getCropShare(field, fruitIndex)
-    local now = g_time or 0
-    local cached = shareCache[field]
-    if cached ~= nil and cached.fruitIndex == fruitIndex and now - cached.time < FHFieldInfo.SHARE_REFRESH then
-        return cached.share
+local function getShares(field, fruitIndex)
+    local now, key = g_time or 0, fruitIndex or 0
+    local ofField = shareCache[field] or {}
+    local cached = ofField[key]
+    if cached ~= nil and now >= cached.time and now - cached.time < FHFieldInfo.SHARE_REFRESH then
+        return cached
     end
-    local points, onCrop = 0, 0
-    for _, point in ipairs(FHUtil.getSamplePoints(field, FHRisk.CROP_SAMPLES)) do
-        local index = FHRisk.readCropAt(point.x, point.z)
+    local points, onGround, onCrop = 0, 0, 0
+    for _, point in ipairs(FHUtil.getSamplePoints(field, FHFieldInfo.SHARE_SAMPLES)) do
         points = points + 1
-        if index == fruitIndex then
+        if FHUtil.isFieldGround(point.x, point.z) ~= false then
+            onGround = onGround + 1
+        end
+        if FHRisk.readCropAt(point.x, point.z) == fruitIndex then
             onCrop = onCrop + 1
         end
     end
     -- unreadable grid or a crop between the grid points: the whole field
-    local share = (points > 0 and onCrop > 0) and onCrop / points or 1
-    shareCache[field] = {fruitIndex = fruitIndex, time = now, share = share}
-    return share
+    local shares = {time = now, ground = onGround > 0 and onGround / points or 1, crop = onCrop > 0 and onCrop / points or 1}
+    ofField[key] = shares
+    shareCache[field] = ofField
+    return shares
+end
+
+function FHFieldInfo.getCropShare(field, fruitIndex)
+    return getShares(field, fruitIndex).crop
+end
+
+-- Area of the field, without the part a player built on.
+function FHFieldInfo.getFieldArea(field, fruitIndex)
+    local ground = getShares(field, fruitIndex).ground
+    return areaHa(field) * (ground < FHFieldInfo.WHOLE_FROM and ground or 1)
 end
 
 -- Expected harvest of a ripe field: litres and tons per area unit.
@@ -188,8 +227,7 @@ function FHFieldInfo:addDamageLine(box, entry, field)
 end
 
 -- What to spray against the threats of the field.
-function FHFieldInfo:addHintLines(box, x, z)
-    local entry = entryAtPlayer(x, z)
+function FHFieldInfo:addHintLines(box, entry)
     if entry == nil or not entry.cropActive then
         return
     end
@@ -200,22 +238,35 @@ function FHFieldInfo:addHintLines(box, x, z)
     end
 end
 
+-- The box is drawn every frame, its lines are collected this often (ms).
+FHFieldInfo.LINES_REFRESH = 200
+
+function FHFieldInfo:getLines(x, z, style)
+    local now, kept = g_time or 0, self.keptLines
+    if kept ~= nil and kept.style == style and now >= kept.time and now - kept.time < FHFieldInfo.LINES_REFRESH then
+        return kept.lines
+    end
+    local lines = {}
+    local collector = {addLine = function(_, title, text, accentuate)
+        lines[#lines + 1] = {title, text, accentuate}
+    end}
+    local entry, field = entryAtPlayer(x, z)
+    self:addThreatLines(collector, entry, field, style)
+    self:addHintLines(collector, entry)
+    self.keptLines = {lines = lines, time = now, style = style}
+    return lines
+end
+
 -- The box of the mod while the player stands on a field (PlayerHUDUpdater.
 -- showFieldInfo). Each mod keeps its own box, so boxes of other mods stay as
 -- they are; nothing is shown when there is nothing to tell.
 function FHFieldInfo:showBox(updater, x, z)
     local mission = g_currentMission
     local display = mission ~= nil and mission.hud ~= nil and mission.hud.infoDisplay or nil
-    if updater == nil or display == nil or display.createBox == nil or InfoDisplayKeyValueBox == nil
-        or not FHSettings.isOn("enabled") or not FHSettings.isOn("fieldInfo") then
+    if updater == nil or display == nil or display.createBox == nil or InfoDisplayKeyValueBox == nil or not FHFieldInfo.isShown() then
         return
     end
-    local lines = {}
-    local collector = {addLine = function(_, title, text, accentuate)
-        lines[#lines + 1] = {title, text, accentuate}
-    end}
-    self:addThreatLines(collector, x, z)
-    self:addHintLines(collector, x, z)
+    local lines = self:getLines(x, z, FHTips:getHudStyle())
     if #lines == 0 then
         return
     end
@@ -252,7 +303,7 @@ function FHFieldInfo:addCropLines(fieldState, box)
     if field == nil then
         return
     end
-    box:addLine(FHUtil.text("fh_field_area"), g_i18n:formatArea(areaHa(field), 2))
+    box:addLine(FHUtil.text("fh_field_area"), g_i18n:formatArea(FHFieldInfo.getFieldArea(field, fieldState ~= nil and fieldState.fruitTypeIndex or nil), 2))
 
     local litres, tonsPerUnit = expectedHarvest(fieldState, field)
     if litres ~= nil then
@@ -260,7 +311,13 @@ function FHFieldInfo:addCropLines(fieldState, box)
         box:addLine(FHUtil.text("fh_potential_yield"), string.format("%1.2f t/%s", tonsPerUnit, g_i18n:getAreaUnit()))
     end
 
-    if entry ~= nil and not FHFieldInfo.hasOwnBox then
-        self:addHintLines(box)
+    if not FHFieldInfo.hasOwnBox then
+        self:addHintLines(box, entry)
     end
+end
+
+-- Threat lines in the field info box of the game (without a box of its own).
+function FHFieldInfo:addToGameBox(box)
+    local entry, field = entryAtPlayer()
+    self:addThreatLines(box, entry, field, FHTips:getHudStyle())
 end

@@ -236,7 +236,7 @@
         <text name="fh_setting_farmLimit" text="Limit zagrożeń w gospodarstwie" />
         <text name="fh_setting_farmLimit_desc" text="Największa liczba nowych zagrożeń na wszystkich polach Twojego gospodarstwa w ciągu roku gry. Bez limitu – każde pole ma własną szansę. Ustaw na przykład 1 lub 2, jeśli masz dużo pól i chcesz, żeby choroby i szkodniki pojawiały się rzadko." />
         <text name="fh_setting_notifications" text="Powiadomienia o zagrożeniach" />
-        <text name="fh_setting_notifications_desc" text="Pokazuje komunikat, gdy na Twoim polu pojawi się choroba lub szkodnik oraz gdy zagrożenie stanie się silne i zacznie niszczyć uprawę. Komunikat podaje numer pola, uprawę, zagrożenie i środek, którym trzeba pryskać." />
+        <text name="fh_setting_notifications_desc" text="Pokazuje komunikat, gdy na Twoim polu pojawi się choroba lub szkodnik, gdy zagrożenie stanie się silne i zacznie niszczyć uprawę oraz gdy skończy się ochrona pola. Komunikat podaje numer pola, uprawę, zagrożenie i środek, którym trzeba pryskać." />
         <text name="fh_set_on" text="Wł." />
         <text name="fh_set_off" text="Wył." />
         <text name="fh_set_none" text="Brak" />
@@ -299,26 +299,30 @@ Mod jest realistyczny, ale wyrozumiały dla swobodnej gry: zagrożenie nigdy nie
         <text name="fh_help_intro_06" text="Wartości domyślne. Każdą z nich administrator może zmienić w ustawieniach (ostatnia kolumna)." />
         <text name="fh_help_intro_08" text="Gdzie sprawdzić stan pól" />
         <text name="fh_help_intro_09" text="– Sekcja „Choroby i szkodniki” w prawym dolnym rogu (gdy jesteś na polu): zagrożenia z ich nasileniem, ryzyko i jego główna przyczyna, ochrona pola, zniszczona uprawa.
-– Mapa (ESC &gt; Mapa &gt; Ochrona roślin): pięć warstw – ochrona, choroby, szkodniki oraz rodzaje chorób i szkodników.
+– Mapa (ESC &gt; Mapa &gt; Ochrona roślin): sześć warstw – ochrona, choroby, szkodniki, rodzaje chorób i szkodników oraz przegląd pól.
 – Minimapa: warstwę przełączasz klawiszami Lewy Alt + \.
-– Powiadomienia: o nowym zagrożeniu, o stadium silnym i o zagrożeniu, które przeszło z sąsiedniego pola. Pojawiają się w panelu na dole ekranu i zostają, dopóki nie zamkniesz ich lewym przyciskiem myszy.
+– Powiadomienia: o nowym zagrożeniu, o stadium silnym, o zagrożeniu, które przeszło z sąsiedniego pola, i o końcu ochrony, gdy oprysk działa krócej niż do zbioru. Pojawiają się w panelu na dole ekranu i zostają, dopóki nie zamkniesz ich lewym przyciskiem myszy.
 Chora uprawa wygląda w grze zwyczajnie, dlatego zagrożenia zobaczysz tylko w tych miejscach, a nie na roślinach. Krótkie podpowiedzi na dole ekranu poprowadzą Cię przez to krok po kroku (wyłączysz je w ustawieniach)." />
         <text name="fh_help_origin" text="Skąd się biorą zagrożenia" />
         <text name="fh_help_origin_01" text="Każde pole gracza z rosnącą uprawą może w jednym sezonie dostać najwyżej jedną chorobę i jeden rodzaj szkodników. Pola NPC, topola i poplony nie chorują, a łąki, trawy, koniczyna i lucerna – tylko po włączeniu tego w ustawieniach. Banany i kawa z DLC Beans &amp; Alpacas mają w DLC własne choroby, więc mod ich nie rusza.
 Zagrożenie nie pojawia się w przypadkowym dniu. Każdego dnia mod liczy dla pola presję zakażenia i dodaje ją do sumy z poprzednich dni. Na początku sezonu pole dostaje losowy próg odporności – gdy suma presji go przekroczy, dochodzi do zakażenia. Dlatego w jednym sezonie zagrożenie pojawi się wcześnie, w innym późno, a w jeszcze innym wcale. Administrator może też wyłączyć zagrożenia wybranych upraw w sekcji „Uprawy” ustawień." />
-        <text name="fh_help_origin_02" text="Co decyduje o presji" />
-        <text name="fh_help_origin_03" text="1. Szansa bazowa z ustawień – domyślnie 15% na chorobę i 10% na szkodniki w ciągu sezonu.
+        <text name="fh_help_origin_02" text="Które pola się liczą" />
+        <text name="fh_help_origin_03" text="– Pola mapy. Kawałek dorobiony w grze przy polu, na tej samej działce, należy do tego pola, gdy rośnie na nim uprawa.
+– Pola założone od zera, z dala od pól mapy: ziemia uprawna na Twojej działce, co najmniej 0,05 ha. Mod sam je po chwili znajduje i nadaje im numer działki („45”, a przy kilku polach na działce „45b”). Sezon takiego pola liczy się od dnia, w którym mod je znalazł. Administrator wyłączy je ustawieniem „Pola założone przez graczy”.
+– Nie liczą się winnice i gaje oliwne, wąskie pasy (do około 8 m) ani miejsca bez ziemi uprawnej, np. podwórze zbudowane na części pola. Nie ma tam zagrożeń ani panelu informacji, a do pełnej ochrony pola wystarczy opryskać resztę." />
+        <text name="fh_help_origin_04" text="Co decyduje o presji" />
+        <text name="fh_help_origin_05" text="1. Szansa bazowa z ustawień – domyślnie 15% na chorobę i 10% na szkodniki w ciągu sezonu.
 2. Ryzyko pola, czyli sposób prowadzenia uprawy: nawożenie, uprawa gleby, płodozmian i chwasty (strona „Sposób uprawy”).
 3. Pospolitość zagrożenia w Polsce – częste choroby i szkodniki pojawiają się dużo częściej niż rzadkie (strony „Choroby” i „Szkodniki”).
 4. Pora roku i faza rozwoju rośliny – poza swoim okresem zagrożenie w ogóle nie atakuje (strona „Pora roku i fazy rozwoju”).
 5. Pogoda z ostatnich dni – deszcz sprzyja chorobom grzybowym, a ciepło i susza większości szkodników (strona „Pogoda”)." />
-        <text name="fh_help_origin_04" text="Szansa w sezonie" />
-        <text name="fh_help_origin_05" text="Tak ryzyko pola zmienia szansę na zagrożenie w całym sezonie przy domyślnych ustawieniach:" />
-        <text name="fh_help_origin_07" text="Tabela dotyczy uprawy o przeciętnym zestawie zagrożeń, rosnącej przez cały ich okres. Uprawy atakowane przez wiele pospolitych chorób lub szkodników chorują częściej (do 1,4 razy), a uprawy z nielicznymi zagrożeniami rzadziej (do 0,5 razy):" />
-        <text name="fh_help_origin_09" text="Które zagrożenie się pojawi" />
-        <text name="fh_help_origin_10" text="Gdy dochodzi do zakażenia, mod losuje jedno z zagrożeń, które tego dnia mogą zaatakować uprawę. Szansa każdego z nich jest proporcjonalna do jego dzisiejszej presji, czyli pospolitości razy ryzyko pola, pora roku i pogoda. Przykład: w maju na pszenicy przy deszczowej pogodzie najczęściej pojawi się septorioza albo mączniak, a rzadka i lubiąca upały rdza źdźbłowa – prawie nigdy." />
-        <text name="fh_help_origin_11" text="Oprysk przed zakażeniem" />
-        <text name="fh_help_origin_12" text="Jeżeli w chwili zakażenia pole jest opryskane odpowiednim środkiem na co najmniej 90% powierzchni, zakażenie przepada i w tym sezonie pole nie dostanie już zagrożenia tego rodzaju. Przy mniejszym pokryciu zagrożenie może się pojawić, ale wyłącznie na nieopryskanych fragmentach. Nie musisz jednak pryskać na zapas: oprysk po powiadomieniu też wystarczy, bo uprawa ginie dopiero w stadium silnym." />
+        <text name="fh_help_origin_06" text="Szansa w sezonie" />
+        <text name="fh_help_origin_07" text="Tak ryzyko pola zmienia szansę na zagrożenie w całym sezonie przy domyślnych ustawieniach:" />
+        <text name="fh_help_origin_09" text="Tabela dotyczy uprawy o przeciętnym zestawie zagrożeń, rosnącej przez cały ich okres. Uprawy atakowane przez wiele pospolitych chorób lub szkodników chorują częściej (do 1,4 razy), a uprawy z nielicznymi zagrożeniami rzadziej (do 0,5 razy):" />
+        <text name="fh_help_origin_11" text="Które zagrożenie się pojawi" />
+        <text name="fh_help_origin_12" text="Gdy dochodzi do zakażenia, mod losuje jedno z zagrożeń, które tego dnia mogą zaatakować uprawę. Szansa każdego z nich jest proporcjonalna do jego dzisiejszej presji, czyli pospolitości razy ryzyko pola, pora roku i pogoda. Przykład: w maju na pszenicy przy deszczowej pogodzie najczęściej pojawi się septorioza albo mączniak, a rzadka i lubiąca upały rdza źdźbłowa – prawie nigdy." />
+        <text name="fh_help_origin_13" text="Oprysk przed zakażeniem" />
+        <text name="fh_help_origin_14" text="Jeżeli w chwili zakażenia pole jest opryskane odpowiednim środkiem na co najmniej 90% powierzchni, zakażenie przepada i w tym sezonie pole nie dostanie już zagrożenia tego rodzaju. Przy mniejszym pokryciu zagrożenie może się pojawić, ale wyłącznie na nieopryskanych fragmentach. Nie musisz jednak pryskać na zapas: oprysk po powiadomieniu też wystarczy, bo uprawa ginie dopiero w stadium silnym." />
         <text name="fh_help_timing" text="Pora roku i fazy rozwoju" />
         <text name="fh_help_timing_01" text="Każda choroba i każdy szkodnik ma swój okres: atakuje tylko w określonych miesiącach i tylko w określonych fazach rozwoju rośliny. W tym okresie ma też szczyt, kiedy jest najgroźniejszy. Poza swoim okresem zagrożenie nie pojawi się wcale – nie przejdzie też z sąsiedniego pola." />
         <text name="fh_help_timing_02" text="Fazy rozwoju" />
@@ -356,7 +360,7 @@ Zagrożenie nie pojawia się w przypadkowym dniu. Każdego dnia mod liczy dla po
 – Fungicyd nie chroni przed szkodnikami, a insektycyd przed chorobami. Do pełnej ochrony potrzebne są oba. Z ustawieniem „Jeden oprysk na wszystko” wystarczy jeden z nich.
 – Pominięte kliny i uwrocia też się liczą: poniżej 90% pokrycia zagrożenie może pojawić się na nieopryskanych pasach.
 – Środki nie nawożą i nie zwalczają chwastów.
-– Przy krótszym czasie działania oprysku (ustawienie) ochrona całego pola wygasa po tym czasie od ostatniego oprysku." />
+– Przy krótszym czasie działania oprysku (ustawienie) ochrona całego pola wygasa po tym czasie od ostatniego oprysku. Dostaniesz wtedy powiadomienie." />
         <text name="fh_help_map" text="Mapa i informacje o polu" />
         <text name="fh_help_map_01" text="Panel informacji o polu" />
         <text name="fh_help_map_02" text="Gdy jesteś na polu, sekcja „Choroby i szkodniki” w prawym dolnym rogu, obok informacji o polu z gry, pokazuje:
@@ -364,17 +368,18 @@ Zagrożenie nie pojawia się w przypadkowym dniu. Każdego dnia mod liczy dla po
 – Ryzyko chorób i Ryzyko szkodników: niskie, normalne, podwyższone lub wysokie, a od podwyższonego także główną przyczynę,
 – Ochrona – choroby i Ochrona – szkodniki: jaka część pola jest opryskana,
 – podpowiedź, czym zwalczyć zagrożenie.
-– Zniszczona uprawa: ile uprawy zniszczyło w tym sezonie stadium silne (powierzchnia i część pola)." />
+– Zniszczona uprawa: ile uprawy zniszczyło w tym sezonie stadium silne (powierzchnia i część pola).
+Każdy gracz wybiera w ustawieniach („Wielkość okienka na polu”), czy panel jest pełny, skrócony (tylko zagrożenia i ochrona), czy wyłączony." />
         <text name="fh_help_map_03" text="Mapa" />
-        <text name="fh_help_map_04" text="W menu ESC &gt; Mapa wybierz stronę „Ochrona roślin”. Pod jej tytułem drugi wybór ze strzałkami przełącza pięć warstw. Kliknięcie pozycji legendy ukrywa ją na mapie. Widać tylko pola Twojego gospodarstwa z rosnącą uprawą. Po kliknięciu farmlandu zobaczysz zagrożenia i ochronę jego pól. Pola z uprawą, która nie może chorować (np. łąki, trawy i poplony albo uprawa wyłączona w ustawieniach), nie są pokazywane, a na polu podzielonym na kilka upraw widać tylko część z uprawą sezonu." />
+        <text name="fh_help_map_04" text="W menu ESC &gt; Mapa wybierz stronę „Ochrona roślin”. Pod jej tytułem drugi wybór ze strzałkami przełącza sześć warstw. Kliknięcie pozycji legendy ukrywa ją na mapie. Widać tylko pola Twojego gospodarstwa z rosnącą uprawą. Po kliknięciu farmlandu zobaczysz zagrożenia i ochronę jego pól. Pola z uprawą, która nie może chorować (np. łąki, trawy i poplony albo uprawa wyłączona w ustawieniach), nie są pokazywane, a na polu podzielonym na kilka upraw widać tylko część z uprawą sezonu. Warstwa „Przegląd pól” pokazuje każde pole w jednym kolorze, a pod legendą wypisuje Twoje pola, najpilniejsze na początku. Kliknięcie pola na tej liście przesuwa do niego mapę." />
         <text name="fh_help_map_06" text="Kolory rodzajów zagrożeń" />
         <text name="fh_help_map_08" text="Minimapa" />
-        <text name="fh_help_map_09" text="Klawisze Lewy Alt + \ przełączają warstwę na minimapie: ochrona, choroby, szkodniki i brak warstwy. Skrót zmienisz w trakcie gry w menu ESC &gt; Ustawienia &gt; Sterowanie, w pozycji „Field Health – warstwa ochrony roślin na minimapie” (w menu głównym skrótów modów nie widać, bo mody wczytują się dopiero z zapisem gry). Gdy siedzisz w uruchomionym ciągniku z opryskiwaczem z fungicydem lub insektycydem, a warstwa na minimapie jest wyłączona, warstwa ochrony włącza się sama i znika kilka sekund po zgaszeniu silnika albo wyjściu z ciągnika. Jeśli w tym czasie naciśniesz klawisz, zostaje Twój wybór. Każde naciśnięcie klawisza pokazuje na ekranie nazwę warstwy." />
+        <text name="fh_help_map_09" text="Klawisze Lewy Alt + \ przełączają warstwę na minimapie: ochrona, choroby, szkodniki i brak warstwy. Skrót zmienisz w trakcie gry w menu ESC &gt; Ustawienia &gt; Sterowanie, w pozycji „Field Health – warstwa ochrony roślin na minimapie” (w menu głównym skrótów modów nie widać, bo mody wczytują się dopiero z zapisem gry). Gdy siedzisz w uruchomionym ciągniku z opryskiwaczem z fungicydem lub insektycydem, a warstwa na minimapie jest wyłączona, warstwa ochrony włącza się sama i znika kilka sekund po zgaszeniu silnika albo wyjściu z ciągnika. Jeśli w tym czasie naciśniesz klawisz, zostaje Twój wybór. Każde naciśnięcie klawisza pokazuje na ekranie nazwę warstwy. Samoczynne włączanie tej warstwy każdy gracz może wyłączyć w ustawieniach („Automatyczna warstwa na minimapie”)." />
         <text name="fh_help_pf" text="Precision Farming" />
         <text name="fh_help_pf_01" text="Jeśli masz Precision Farming, Field Health działa jak jego rozszerzenie i korzysta z jego map gleby. Zamiast ogólnego nawożenia liczy się wtedy azot w porównaniu z zaleceniem, a zamiast ogólnego wapnowania – pH gleby." />
         <text name="fh_help_pf_03" text="Najlepsza ochrona to ta sama praca, którą wykonujesz dla plonu: nawożenie zgodne z zaleceniem, wapnowanie do optymalnego pH i poplony. Komenda konsoli fhPrecisionFarming zapisuje w logu, jak mod odczytuje dane Precision Farming." />
         <text name="fh_help_settings" text="Ustawienia" />
-        <text name="fh_help_settings_01" text="Ustawienia moda znajdziesz w menu ESC &gt; Ustawienia, w osobnej zakładce „Field Health”, podzielonej na sekcje. Zapisują się razem z zapisem gry. Widzi je każdy gracz, ale w grze wieloosobowej zmienia je tylko administrator (na serwerze dedykowanym najpierw zaloguj się jako administrator). Po najechaniu na opcję zobaczysz jej opis. Sekcja „Uprawy” wyłącza zagrożenia na wybranych uprawach mapy. Sekcja „Podpowiedzi” jest osobna dla każdego gracza i nie trafia do zapisu gry: włącza krótkie podpowiedzi na dole ekranu, ustawia ich częstość i pozwala zacząć je od nowa. Tam też wybierzesz wygląd powiadomień o zagrożeniach: w panelu na dole ekranu, jako mały komunikat gry albo wyłączone. Podpowiedzi i powiadomienia w panelu zamykasz lewym przyciskiem myszy." />
+        <text name="fh_help_settings_01" text="Ustawienia moda znajdziesz w menu ESC &gt; Ustawienia, w osobnej zakładce „Field Health”, podzielonej na sekcje. Zapisują się razem z zapisem gry. Widzi je każdy gracz, ale w grze wieloosobowej zmienia je tylko administrator (na serwerze dedykowanym najpierw zaloguj się jako administrator). Po najechaniu na opcję zobaczysz jej opis. „Poziom trudności” na górze zakładki ustawia naraz osiem opcji (tabela poniżej), a napis „Własny” oznacza, że któraś z nich ma inną wartość. Sekcja „Uprawy” wyłącza zagrożenia na wybranych uprawach mapy. Sekcja „Ustawienia gracza” jest osobna dla każdego gracza i nie trafia do zapisu gry: włącza krótkie podpowiedzi na dole ekranu, ustawia ich częstość i pozwala zacząć je od nowa, a także ustala wielkość okienka na polu i samoczynne włączanie warstwy na minimapie. Tam też wybierzesz wygląd powiadomień o zagrożeniach: w panelu na dole ekranu, jako mały komunikat gry albo wyłączone. Podpowiedzi i powiadomienia w panelu zamykasz lewym przyciskiem myszy." />
         <text name="fh_help_tips" text="Porady" />
         <text name="fh_help_tips_01" text="Plan na zdrowe pola" />
         <text name="fh_help_tips_02" text="1. Nawóź zgodnie z potrzebami, wapnuj i nie siej tej samej rośliny dwa lata z rzędu. Między uprawami wysiewaj poplon.
@@ -406,7 +411,7 @@ Historia podpowiedzi każdego gracza jest w jego profilu gry (modSettings/FS25_F
         <!-- Crops section and tips (1.5) -->
         <text name="fh_settings_section_crops" text="Uprawy" />
         <text name="fh_setting_crop_desc" text="Wył.: ta uprawa nie choruje. Zagrożenia, które już na niej są, znikają następnego dnia, a jej pola nie są pokazywane na mapie ochrony." />
-        <text name="fh_settings_section_tips" text="Podpowiedzi" />
+        <text name="fh_settings_section_tips" text="Ustawienia gracza" />
         <text name="fh_setting_tips" text="Podpowiedzi na ekranie" />
         <text name="fh_setting_tips_desc" text="Krótkie podpowiedzi dla początkujących na dole ekranu. To ustawienie dotyczy tylko Ciebie i działa w każdym zapisie gry." />
         <text name="fh_setting_tipsFrequency" text="Częstość podpowiedzi" />
@@ -504,6 +509,32 @@ Historia podpowiedzi każdego gracza jest w jego profilu gry (modSettings/FS25_F
         <text name="fh_set_alertPanel" text="W panelu" />
         <text name="fh_set_alertSmall" text="Mały komunikat" />
         <text name="fh_hud_damage" text="Zniszczona uprawa" />
+        <!-- 1.7 -->
+        <text name="fh_setting_difficulty" text="Poziom trudności" />
+        <text name="fh_setting_difficulty_desc" text="Ustawia naraz kilka opcji poniżej: spokojny start, szansę na choroby i szkodniki, tempo rozwoju i zasięg zagrożeń, przenoszenie na sąsiednie pola, niszczenie uprawy i pokrycie dla pełnej ochrony. Pozostałych ustawień nie zmienia. Każdą z tych opcji możesz potem zmienić osobno, wtedy zobaczysz tu napis Własny." />
+        <text name="fh_set_diffEasy" text="Łatwy" />
+        <text name="fh_set_diffNormal" text="Normalny" />
+        <text name="fh_set_diffHard" text="Trudny" />
+        <text name="fh_set_diffCustom" text="Własny" />
+        <text name="fh_setting_ownFields" text="Pola założone przez graczy" />
+        <text name="fh_setting_ownFields_desc" text="Czy pola założone przez graczy od zera, poza polami mapy, mogą mieć choroby i szkodniki. Takie pole dostaje numer działki, na której leży (z literą, gdy jest tam więcej pól), a jego sezon liczy się od dnia, w którym mod je znajdzie. Po wyłączeniu uprawy poza polami mapy nie chorują." />
+        <text name="fh_setting_hudStyle" text="Wielkość okienka na polu" />
+        <text name="fh_setting_hudStyle_desc" text="Ile pokazuje Ci okienko Choroby i szkodniki, gdy stoisz na polu. Pełne: wszystko. Skrócone: tylko zagrożenia, ochrona i środek do oprysku, bez ryzyka i zniszczonej uprawy. Wył.: okienka gry wyglądają jak bez moda. Dotyczy tylko Ciebie i nie trafia do zapisu gry." />
+        <text name="fh_set_hudFull" text="Pełne" />
+        <text name="fh_set_hudShort" text="Skrócone" />
+        <text name="fh_setting_autoLayer" text="Automatyczna warstwa na minimapie" />
+        <text name="fh_setting_autoLayer_desc" text="Czy warstwa ochrony ma sama pojawiać się na minimapie, gdy siedzisz w uruchomionym ciągniku z opryskiwaczem fungicydu lub insektycydu, i znikać po pracy. Po wyłączeniu warstwy minimapy przełączasz tylko klawiszem. Dotyczy tylko Ciebie i nie trafia do zapisu gry." />
+        <text name="fh_alert_title_expired" text="Koniec ochrony" />
+        <text name="fh_alert_expiredDisease" text="Pole %s (%s): skończyła się ochrona przed chorobami. Pryskaj ponownie: %s." />
+        <text name="fh_alert_expiredPest" text="Pole %s (%s): skończyła się ochrona przed szkodnikami. Pryskaj ponownie: %s." />
+        <text name="fh_map_layerFields" text="Przegląd pól" />
+        <text name="fh_map_fieldThreat" text="Zagrożenie" />
+        <text name="fh_map_fieldUnprotected" text="Bez pełnej ochrony" />
+        <text name="fh_map_fieldFine" text="W porządku" />
+        <text name="fh_tip_overview_title" text="Wszystkie pola na jednej liście" />
+        <text name="fh_tip_overview" text="Przy wielu polach łatwo stracić orientację, dlatego strona mapy %s ma warstwę %s. Każde pole ma tam jeden kolor: czerwony oznacza zagrożenie, żółty brak pełnej ochrony, a zielony pole, które teraz niczego nie potrzebuje. Pod legendą jest lista Twoich pól z ich zagrożeniami, najpilniejsze na początku. Kliknij pole na liście, a mapa się do niego przesunie." />
+        <text name="fh_tip_ownField_title" text="Twoje własne pole" />
+        <text name="fh_tip_ownField" text="Field Health znalazł pole założone od zera i nadał mu numer %s, taki jak działka, na której leży. Od teraz działa ono jak każde inne: może mieć choroby i szkodniki, ma własną ochronę, widać je też na mapie i w powiadomieniach. Jego sezon zaczyna się dzisiaj, więc nic z przeszłości mu nie szkodzi. Takie pola można wyłączyć w ustawieniach moda." />
 
 
 
