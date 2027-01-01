@@ -56,11 +56,11 @@ Your fields finally come alive! Field Health adds crop diseases and pests to Far
 - 🚜 **All your fields count:** the fields of the map, fields you make bigger in the game and fields you make from scratch.
 - 💧 **One spray cures it:** fungicide or insecticide removes the threat and protects the field until harvest. The AI helper only sprays where it's needed, and a crop ready to harvest is protected without spraying.
 - 🧴 **Real products:** 1 l bottles and 5 l and 20 l canisters with realistic labels from two brands, Opryskex and MST.
-- 🗺️ **A clear overview:** a map page with six layers, one of them an overview with a clickable list of your fields, a minimap layer that turns on by itself when your sprayer is ready, a field info box of its own and notifications.
+- 🗺️ **A clear overview:** a map page with five layers, a minimap layer that turns on by itself when your sprayer is ready, a field info box of its own and notifications.
 - 💡 **Tips:** short tips at the bottom of the screen explain what is special about the mod, describe each disease and pest when it first shows up on your fields and help at the right moment (a sprayer ready to go, spraying, the severe stage). A tip stays until you close it with the left mouse button. Every player can turn them off or start them over.
-- ⚙️ **35 settings and three difficulty levels:** switch the whole mod, diseases or pests off, a calm start, chances, speed, spread, damage, protection, usage and prices, all in a Field Health tab in the game menu. The admin can also switch off threats for chosen crops of the map.
+- ⚙️ **36 settings and five difficulty levels, from casual to brutal:** switch the whole mod, diseases or pests off, a calm start, chances, speed, spread, damage, protection, usage and prices, all in a Field Health tab in the game menu. The admin can also switch off threats for chosen crops of the map.
 - 🌍 **20 languages:** the game language is picked automatically.
-- 🔌 **Plays well with others:** Precision Farming, onions from the Highlands Fishing DLC, the Beans & Alpacas DLC, mod maps, multiplayer and safe savegames.
+- 🔌 **Plays well with others:** Precision Farming, MiniMap Plus, Realistic Water & Soil Management, onions from the Highlands Fishing DLC, the Beans & Alpacas DLC, mod maps, multiplayer and safe savegames.
 
 <p align="right"><a href="#-contents">⬆️ Back to contents</a></p>
 
@@ -532,9 +532,7 @@ Every player chooses in the settings (*Size of the field box*) whether the box i
 
 ### Map
 
-In **ESC > Map** pick the page **Crop protection**. Right below its title there's a second selector with arrows that switches between six layers. Click a legend entry to hide it on the map. Only fields of your farm with a growing crop that can get threats are shown. Meadows, grass, catch crops and crops switched off in the settings stay hidden, and on a field split into several crops only the season's crop is drawn. Click a farmland to see the threats and the protection of its fields.
-
-The layer *Field overview* shows every field in one colour and lists your fields below the legend, the most urgent ones first. Click a field in that list and the map moves to it.
+In **ESC > Map** pick the page **Crop protection**. Right below its title there's a second selector with arrows that switches between five layers. Click a legend entry to hide it on the map. Only fields of your farm with a growing crop that can get threats are shown. Meadows, grass, catch crops and crops switched off in the settings stay hidden, and on a field split into several crops only the season's crop is drawn.
 
 | Map layer | Colour and meaning | What to do |
 |---|---|---|
@@ -546,9 +544,6 @@ The layer *Field overview* shows every field in one colour and lists your fields
 |   | ![#f78c29](https://placehold.co/12x12/f78c29/f78c29.png) Medium stage | spray as soon as possible: the threat can move to a neighbouring field |
 |   | ![#d6211c](https://placehold.co/12x12/d6211c/d6211c.png) Severe stage | spray at once: the crop is already dying |
 | Disease types and Pest types | every threat has its own colour (table below) | see exactly what attacks the field |
-| Field overview | ![#d6211c](https://placehold.co/12x12/d6211c/d6211c.png) Threat | spray these fields first |
-|   | ![#fcdb4c](https://placehold.co/12x12/fcdb4c/fcdb4c.png) Not fully protected | spray if you want no worries until the harvest |
-|   | ![#33ad45](https://placehold.co/12x12/33ad45/33ad45.png) All fine | nothing: the field needs nothing right now |
 
 <details>
 <summary><b>🎨 Colours of the threat types</b></summary>
@@ -584,18 +579,29 @@ You get an alert about a new threat, about the severe stage, about a threat that
 
 ## 🔧 Settings
 
-You find the mod settings in **ESC > Settings**, in their own **Field Health** tab, split into sections: general, chance of threats, development of threats, spraying and protection, prices, display, crops and player settings. **Difficulty level** at the top sets eight options at once (first table), and *Custom* means that one of them has another value. The first setting below it switches the whole mod off, and diseases and pests can be switched off separately. The **Crops** section switches off threats for chosen crops of the map. The settings are saved with the savegame, except the **Player settings** section: it belongs to each player (tips, look of the notifications, size of the field box, automatic minimap layer) and is kept in the player's profile. Every player can see the other settings, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Hover over an option in the game to see its description.
+You find the mod settings in **ESC > Settings**, in their own **Field Health** tab, split into sections: general, chance of threats, development of threats, spraying and protection, prices, display, cooperation with mods, crops and player settings. **Difficulty level** at the top sets several options at once (first table), and *Custom* means that one of them has another value. The three Casual levels change eight options and leave the rest alone (`-` in the table). *Realistic* rewards good farming and spraying in time, *Brutal* forgives no mistakes and doesn't even show the risk of a field. Both set eleven more options, which go back when you return to a Casual level. Prices and spray rates stay yours on every level. The first setting below it switches the whole mod off, and diseases and pests can be switched off separately. The **Cooperation with mods** section appears only while a mod that Field Health works with is active (Precision Farming, Realistic Water & Soil Management, MiniMap Plus) and switches that cooperation off. The **Crops** section switches off threats for chosen crops of the map. The settings are saved with the savegame, except the **Player settings** section: it belongs to each player (tips, look of the notifications, size of the field box, automatic minimap layer) and is kept in the player's profile. Every player can see the other settings, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Hover over an option in the game to see its description.
 
-| Setting | Easy | Normal | Hard |
-|---|---|---|---|
-| Calm start | first year | off | off |
-| Disease chance per season | 5% | 15% | 30% |
-| Pest chance per season | 5% | 10% | 25% |
-| Threat progression | slow | normal | fast |
-| Threat spread | small | medium | large |
-| Spread to neighbouring fields | rarely | sometimes | often |
-| Crop damage | low | normal | high |
-| Coverage for full protection | 80% | 90% | 95% |
+| Setting | Easy (Casual) | Normal (Casual) | Hard (Casual) | Realistic | Brutal |
+|---|---|---|---|---|---|
+| Calm start | first year | off | off | off | off |
+| Threats on meadows and fodder crops | - | - | - | on | on |
+| Threat limit per farm | - | - | - | unlimited | unlimited |
+| Disease chance per season | 5% | 15% | 30% | 20% | 50% |
+| Pest chance per season | 5% | 10% | 25% | 15% | 40% |
+| Influence of farming | - | - | - | high | high |
+| Influence of weather | - | - | - | high | high |
+| Risk from stubble | - | - | - | on | on |
+| Threat progression | slow | normal | fast | normal | fast |
+| Threat spread | small | medium | large | medium | large |
+| Patch size | - | - | - | normal | large |
+| Spread to neighbouring fields | rarely | sometimes | often | sometimes | often |
+| Crop damage | low | normal | high | normal | high |
+| Coverage for full protection | 80% | 90% | 95% | 90% | 95% |
+| Spray protection | - | - | - | 2 months | 1 month |
+| Spraying before sowing | - | - | - | off | off |
+| Protection from growth stage | - | - | - | ready to harvest | off |
+| One spray for both | - | - | - | off | off |
+| Risk in the field info | - | - | - | on | off |
 
 | Setting | Values | Default | What it changes |
 |---|---|---|---|
@@ -612,6 +618,7 @@ You find the mod settings in **ESC > Settings**, in their own **Field Health** t
 | Influence of weather | none, low, normal or high | normal | how strongly the weather of the last days changes the pressure |
 | Risk from stubble | on or off | on | whether unmulched stubble after harvest raises the risk (tramlines never count) |
 | Precision Farming data | on or off | on | whether the nitrogen, pH and soil maps of Precision Farming change the risk |
+| Realistic Water & Soil Management | on or off | on | whether the water, soil compaction and roots of Realistic Water & Soil Management change the risk |
 | Threat progression | slow, normal or fast | normal | how fast a threat gets worse: every month, half month or quarter of a month |
 | Threat spread | small, medium or large | medium | the largest share of the field a threat can cover: half, normal or twice as much |
 | Patch size | small, normal or large | normal | size of new outbreaks: 0.6 times, normal or 1.5 times |
@@ -646,7 +653,7 @@ You find the mod settings in **ESC > Settings**, in their own **Field Health** t
 3. Check the *Protection* layer on the map. Green fields are protected against both kinds of threats.
 4. After a notification, spray the named field with the named product before the threat reaches the severe stage.
 5. An AI worker with fungicide or insecticide sprays unprotected fields completely, and protected ones only where there's a threat.
-6. Lots of fields? The layer *Field overview* on the map lists them, the most urgent ones first. You can also set *Threat limit per farm* or turn on *One spray for both*, and switch off crops that should not get threats in the *Crops* section.
+6. Lots of fields? Set *Threat limit per farm* or turn on *One spray for both*, and switch off crops that should not get threats in the *Crops* section.
 
 **Watch out**
 
@@ -675,6 +682,8 @@ The mod speaks English, Polish, French, German, Spanish (Spain and Latin America
 ## 🔌 Compatibility
 
 - **Precision Farming:** Field Health works as an extension of it and uses its soil maps. Instead of fertilizing in general, the nitrogen compared with the target counts, and instead of liming in general, the soil pH. The console command `fhPrecisionFarming` writes to the log how the mod reads the Precision Farming data.
+- **MiniMap Plus:** the protection, diseases and pests layers are pages of its minimap. They come after its last page, in both directions, and their names stand where it names its own pages. The minimap key of Field Health and the layer that turns on by itself still work, and afterwards you are back on the page you had before. This is local for every player, so it works in multiplayer too.
+- **Realistic Water & Soil Management:** its regional weather is the weather of the game, so it counts in the risk as it happens. The water in the topsoil of a field counts on top: wet soil, for example after irrigation, helps the threats that like it wet, and dry soil helps the ones that like it dry. The setting *Influence of weather* covers both. Waterlogged soil, compacted soil, drought and weak roots also raise the risk and show as its cause, as far as *Influence of farming* allows. Crop destroyed by a threat is reported to that mod, so its crop state and map layers stay correct.
 - **Highlands Fishing DLC:** its onions get their own diseases and pests. Onions from mods are recognised automatically too, and the log says so.
 - **Beans & Alpacas DLC:** its bananas and coffee keep the DLC's own diseases and get none from this mod. The DLC's fungicide works for both, and so do the bottles and canisters of Field Health.
 - **Maps and mod crops:** the mod works on any map. Crops it doesn't know can get grey mould and aphids.
@@ -777,7 +786,7 @@ FS25_FieldHealth/
 ├── scripts/
 │   ├── core/               threats, risk, weather, simulation, field map, products, settings, savegame
 │   ├── net/                multiplayer events
-│   ├── gui/                map page, minimap, field info, farmland box, settings page, help
+│   ├── gui/                map page, minimap, field info, settings page, help
 │   ├── FHHooks.lua         hooks into the game: sprayer, AI, field info, saving
 │   └── FieldHealth.lua     entry point
 ├── xml/fillTypes.xml       the liquids FUNGICIDE and INSECTICIDE
@@ -928,6 +937,6 @@ And thanks to everyone who plays the mod, reports bugs and shares ideas.
 
 **Have fun and healthy fields!** 🌱
 
-<sub>Field Health 1.7.0.0 • made by MatrikSky</sub>
+<sub>Field Health 1.8.0.0 • made by MatrikSky</sub>
 
 </div>

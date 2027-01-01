@@ -108,8 +108,13 @@ end
 FHFieldInfo.hasOwnBox = PlayerHUDUpdater.showFieldInfo ~= nil and InfoDisplayKeyValueBox ~= nil
 if FHFieldInfo.hasOwnBox then
     PlayerHUDUpdater.showFieldInfo = Utils.appendedFunction(PlayerHUDUpdater.showFieldInfo, function(updater, x, z)
-        FHUtil.protect("field info", FHFieldInfo.showBox, FHFieldInfo, updater, x, z)
+        FHUtil.protect("field info", FHFieldInfo.onAsked, FHFieldInfo, updater, x, z)
     end)
+    if PlayerHUDUpdater.update ~= nil then
+        PlayerHUDUpdater.update = Utils.appendedFunction(PlayerHUDUpdater.update, function(updater, dt, x, _, z)
+            FHUtil.protect("field info", FHFieldInfo.watch, FHFieldInfo, updater, dt, x, z)
+        end)
+    end
     if PlayerHUDUpdater.delete ~= nil then
         PlayerHUDUpdater.delete = Utils.prependedFunction(PlayerHUDUpdater.delete, function(updater)
             FHUtil.protect("field info", FHFieldInfo.deleteBox, FHFieldInfo, updater)

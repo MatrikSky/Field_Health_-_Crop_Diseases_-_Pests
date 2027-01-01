@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Licht" />
         <text name="fh_map_medium" text="Matig" />
         <text name="fh_map_high" text="Ernstig" />
-        <text name="fh_map_diseaseLabel" text="Ziekte:" />
-        <text name="fh_map_pestLabel" text="Plagen:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Bescherming tegen ziekten:" />
-        <text name="fh_map_pestProtectionLabel" text="Bescherming tegen plagen:" />
-        <text name="fh_map_protectedUntilHarvest" text="actief" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – laag gewasbescherming op de minikaart" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Rustige start" />
         <text name="fh_setting_gracePeriod_desc" text="In de eerste jaren van het spel verschijnen geen nieuwe ziekten of plagen, zodat je eerst je boerderij op gang kunt brengen. Eerste jaar en Eerste twee jaar tellen volgens het jaar in de spelkalender, dus in een oudere opslag kan de rustige start al voorbij zijn. Bedreigingen die al op je velden staan, ontwikkelen zich gewoon verder. Uit: bedreigingen kunnen vanaf het begin verschijnen." />
         <text name="fh_setting_precisionFarming" text="Gegevens van Precisielandbouw" />
-        <text name="fh_setting_precisionFarming_desc" text="Of de stikstof-, pH- en bodemkaarten van Precisielandbouw het risico op bedreigingen veranderen. Uit: de mod gebruikt in plaats daarvan de basisgegevens van het veld uit het spel, zoals zonder Precisielandbouw. Zonder Precisielandbouw verandert deze instelling niets." />
+        <text name="fh_setting_precisionFarming_desc" text="Of de stikstof-, pH- en bodemkaarten van Precisielandbouw het risico op bedreigingen veranderen. Uit: de mod gebruikt in plaats daarvan de basisgegevens van het veld uit het spel, zoals zonder Precisielandbouw." />
         <text name="fh_setting_aiSprayNeeded" text="AI spuit alleen waar nodig" />
         <text name="fh_setting_aiSprayNeeded_desc" text="Aan: AI-helpers met fungicide of insecticide spuiten alleen groeiende gewassen op velden die nog niet beschermd zijn en plekken met bedreigingen, de rest telt als klaar, wat middel bespaart. Uit: ze spuiten het hele veld, net als met elke andere vloeistof." />
         <text name="fh_setting_preSowingSpray" text="Spuiten voor het zaaien" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Of de veldinfo het risico op ziekten en plagen van het veld en de belangrijkste oorzaak toont. Uit: alleen bedreigingen en bescherming worden getoond, zo blijft het venster korter." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Volledige mod" />
-        <text name="fh_setting_enabled_desc" text="Zet Field Health aan of uit. Uit: er verschijnen geen nieuwe ziekten of plagen, bestaande ontwikkelen zich niet verder en vernietigen geen gewas meer, de veldinfo, de veldgegevens op de kaart en de minikaart tonen niets van de mod, en AI-helpers spuiten zoals zonder de mod. De gegevens van je velden blijven bewaard, dus alles gaat verder zodra je de mod weer aanzet." />
+        <text name="fh_setting_enabled_desc" text="Zet Field Health aan of uit. Uit: er verschijnen geen nieuwe ziekten of plagen, bestaande ontwikkelen zich niet verder en vernietigen geen gewas meer, de veldinfo en de minikaart tonen niets van de mod, en AI-helpers spuiten zoals zonder de mod. De gegevens van je velden blijven bewaard, dus alles gaat verder zodra je de mod weer aanzet." />
         <text name="fh_setting_diseaseChance" text="Ziektekans per seizoen" />
         <text name="fh_setting_diseaseChance_desc" text="Basiskans dat een normaal bewerkt veld in één seizoen (van zaaien tot oogsten) een ziekte krijgt. Dit is alleen een startpunt: goede zorg (mest, groenbemesters, vruchtwisseling, juiste pH en stikstof) verlaagt hem, verwaarlozing (geen bemesting, monocultuur, niet ploegen, zure bodem) verhoogt hem meerdere keren. Fungicide spuiten voordat een ziekte verschijnt, brengt hem tot de oogst terug naar nul. 0% schakelt ziekten uit." />
         <text name="fh_setting_pestChance" text="Plaagkans per seizoen" />
@@ -299,7 +294,7 @@ De mod is realistisch maar vergevingsgezind voor ontspannen spelen: een bedreigi
         <text name="fh_help_intro_06" text="Standaardwaarden. De beheerder kan elk ervan in de instellingen veranderen (laatste kolom)." />
         <text name="fh_help_intro_08" text="Waar je je velden controleert" />
         <text name="fh_help_intro_09" text="– Het venster “Ziekten en plagen” rechtsonder (als je op een veld bent): bedreigingen met hun ernst, het risico en de hoofdoorzaak, de bescherming van het veld, vernietigd gewas.
-– Kaart (ESC &gt; Kaart &gt; Gewasbescherming): zes lagen – bescherming, ziekten, plagen, soorten ziekten, soorten plagen en een veldoverzicht.
+– Kaart (ESC &gt; Kaart &gt; Gewasbescherming): vijf lagen – bescherming, ziekten, plagen, soorten ziekten en soorten plagen.
 – Minikaart: wissel de laag met linker Alt + \.
 – Meldingen: over een nieuwe bedreiging, over het ernstige stadium, over een bedreiging die van een naburig veld kwam en over het einde van de bescherming als een bespuiting niet tot de oogst werkt. Ze verschijnen in het paneel onderaan het scherm en blijven staan tot je ze sluit met de linkermuisknop.
 Een ziek gewas ziet er in de game gewoon uit, dus bedreigingen zie je alleen op deze plekken, niet aan de planten. Korte tips onder in beeld helpen je stap voor stap op weg (je kunt ze uitzetten in de instellingen)." />
@@ -371,7 +366,7 @@ Een bedreiging verschijnt niet op een willekeurige dag. Elke dag berekent de mod
 – Vernietigd gewas: hoeveel gewas het ernstige stadium dit seizoen heeft vernietigd (oppervlakte en deel van het veld).
 Elke speler kiest in de instellingen (“Grootte van het veldvenster”) of het venster volledig, kort (alleen bedreigingen en bescherming) of uit is." />
         <text name="fh_help_map_03" text="Kaart" />
-        <text name="fh_help_map_04" text="Kies in ESC &gt; Kaart de pagina “Gewasbescherming”. Onder de titel wisselt een tweede keuzeschakelaar met pijlen tussen zes lagen. Klik op een item van de legenda om het op de kaart te verbergen. Alleen velden van je boerderij met een groeiend gewas worden getoond. Klik op een perceel om de bedreigingen en de bescherming van de velden te zien. Velden met een gewas dat geen bedreigingen kan krijgen (bijv. weiland, gras en groenbemesters, of een gewas dat in de instellingen is uitgezet) worden niet getoond, en op een veld met meerdere gewassen zie je alleen het deel met het gewas van het seizoen. De laag “Veldoverzicht” toont elk veld in één kleur en somt je velden onder de legenda op, de dringendste bovenaan. Klik op een veld in die lijst en de kaart gaat ernaartoe." />
+        <text name="fh_help_map_04" text="Kies in ESC &gt; Kaart de pagina “Gewasbescherming”. Onder de titel wisselt een tweede keuzeschakelaar met pijlen tussen vijf lagen. Klik op een item van de legenda om het op de kaart te verbergen. Alleen velden van je boerderij met een groeiend gewas worden getoond. Velden met een gewas dat geen bedreigingen kan krijgen (bijv. weiland, gras en groenbemesters, of een gewas dat in de instellingen is uitgezet) worden niet getoond, en op een veld met meerdere gewassen zie je alleen het deel met het gewas van het seizoen." />
         <text name="fh_help_map_06" text="Kleuren van de soorten bedreigingen" />
         <text name="fh_help_map_08" text="Minikaart" />
         <text name="fh_help_map_09" text="Linker Alt + \ wisselt de laag van de minikaart: bescherming, ziekten, plagen en geen laag. Je kunt de toetsen tijdens het spel veranderen in ESC &gt; Instellingen &gt; Besturing, item “Field Health – laag gewasbescherming op de minikaart” (het hoofdmenu toont geen toetsen van mods, omdat mods met de savegame worden geladen). Als je in een draaiende trekker zit met een spuit met fungicide of insecticide en de minikaartlaag uit staat, gaat de beschermingslaag vanzelf aan en verdwijnt hij een paar seconden nadat je de motor uitzet of uitstapt. Druk je in de tussentijd op de toets, dan blijft jouw keuze staan. Elke druk op de toets toont de naam van de laag op het scherm. Elke speler kan dit automatisch inschakelen uitzetten in de instellingen (“Automatische laag op de minikaart”)." />
@@ -379,7 +374,7 @@ Elke speler kiest in de instellingen (“Grootte van het veldvenster”) of het 
         <text name="fh_help_pf_01" text="Met Precisielandbouw werkt Field Health als uitbreiding ervan en gebruikt het de bodemkaarten. In plaats van bemesting in het algemeen telt de stikstof vergeleken met de streefwaarde, en in plaats van bekalking in het algemeen de pH van de bodem." />
         <text name="fh_help_pf_03" text="De beste bescherming is hetzelfde werk dat je voor de opbrengst doet: bemesten tot de streefwaarde, bekalken tot de optimale pH en groenbemesters. Het consolecommando fhPrecisionFarming schrijft in het logboek hoe de mod de gegevens van Precisielandbouw leest." />
         <text name="fh_help_settings" text="Instellingen" />
-        <text name="fh_help_settings_01" text="Je vindt de instellingen van de mod in ESC &gt; Instellingen, op een eigen tabblad “Field Health”, verdeeld in secties. Ze worden met de savegame opgeslagen. Elke speler ziet ze, maar in multiplayer kan alleen de beheerder ze veranderen (op een dedicated server log je eerst in als beheerder). Ga met de muis over een optie om de beschrijving te zien. “Moeilijkheidsgraad” boven aan het tabblad stelt acht opties in één keer in (tabel hieronder), en “Aangepast” betekent dat een ervan een andere waarde heeft. Het onderdeel “Gewassen” zet bedreigingen voor bepaalde gewassen van de kaart uit. Het onderdeel “Spelerinstellingen” is per speler en wordt niet in de opgeslagen game bewaard: het zet de korte tips onder in beeld aan of uit, stelt in hoe vaak ze komen, laat je ze opnieuw starten en regelt ook de grootte van het veldvenster en de automatische laag op de minikaart. Daar kies je ook hoe meldingen over bedreigingen worden getoond: in het paneel onderaan het scherm, als kleine melding van het spel, of uit. Tips en meldingen in het paneel sluit je met de linkermuisknop." />
+        <text name="fh_help_settings_01" text="Je vindt de instellingen van de mod in ESC &gt; Instellingen, op een eigen tabblad “Field Health”, verdeeld in secties. Ze worden met de savegame opgeslagen. Elke speler ziet ze, maar in multiplayer kan alleen de beheerder ze veranderen (op een dedicated server log je eerst in als beheerder). Ga met de muis over een optie om de beschrijving te zien. “Moeilijkheidsgraad” boven aan het tabblad stelt acht opties in één keer in (tabel hieronder), en “Aangepast” betekent dat een ervan een andere waarde heeft. Realistisch beloont goede teelt en op tijd spuiten, Keihard vergeeft geen fouten: beide stellen ook de invloed van de bewerking en het weer, de werkingsduur van een bespuiting, bedreigingen op klaver en luzerne en nog enkele opties in. Ga je terug naar een Casual-niveau, dan gaan deze opties ook terug. Het onderdeel “Samenwerking met mods” verschijnt alleen als een mod actief is waarmee Field Health samenwerkt, en laat je die samenwerking uitzetten. Het onderdeel “Gewassen” zet bedreigingen voor bepaalde gewassen van de kaart uit. Het onderdeel “Spelerinstellingen” is per speler en wordt niet in de opgeslagen game bewaard: het zet de korte tips onder in beeld aan of uit, stelt in hoe vaak ze komen, laat je ze opnieuw starten en regelt ook de grootte van het veldvenster en de automatische laag op de minikaart. Daar kies je ook hoe meldingen over bedreigingen worden getoond: in het paneel onderaan het scherm, als kleine melding van het spel, of uit. Tips en meldingen in het paneel sluit je met de linkermuisknop." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="Een plan voor gezonde velden" />
         <text name="fh_help_tips_02" text="1. Bemest naar behoefte, bekalk en zaai niet twee jaar achter elkaar hetzelfde gewas. Zaai een groenbemester tussen de hoofdgewassen.
@@ -511,10 +506,10 @@ De tipgeschiedenis van elke speler staat in zijn spelprofiel (modSettings/FS25_F
         <text name="fh_hud_damage" text="Vernietigd gewas" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Moeilijkheidsgraad" />
-        <text name="fh_setting_difficulty_desc" text="Stelt meerdere van de opties hieronder in één keer in: de rustige start, de kans op ziekten en plagen, het verloop en de uitbreiding van bedreigingen, het overslaan naar naburige velden, de gewasschade en de bedekking voor volledige bescherming. Alle andere instellingen blijven zoals ze zijn. Daarna kun je elk van deze opties apart wijzigen, en dan staat hier Aangepast." />
-        <text name="fh_set_diffEasy" text="Makkelijk" />
-        <text name="fh_set_diffNormal" text="Normaal" />
-        <text name="fh_set_diffHard" text="Moeilijk" />
+        <text name="fh_setting_difficulty_desc" text="Stelt meerdere van de opties hieronder in één keer in: de rustige start, de kans op ziekten en plagen, het verloop en de uitbreiding van bedreigingen, het overslaan naar naburige velden, de gewasschade en de bedekking voor volledige bescherming. Realistisch beloont goede teelt en op tijd spuiten, Keihard vergeeft geen fouten: beide stellen ook de invloed van de bewerking en het weer, de werkingsduur van een bespuiting, bedreigingen op klaver en luzerne en nog enkele opties in. Ga je terug naar een Casual-niveau, dan gaan deze opties ook terug. Alle andere instellingen blijven zoals ze zijn. Daarna kun je elk van deze opties apart wijzigen, en dan staat hier Aangepast." />
+        <text name="fh_set_diffEasy" text="Makkelijk (Casual)" />
+        <text name="fh_set_diffNormal" text="Normaal (Casual)" />
+        <text name="fh_set_diffHard" text="Moeilijk (Casual)" />
         <text name="fh_set_diffCustom" text="Aangepast" />
         <text name="fh_setting_ownFields" text="Door spelers aangelegde velden" />
         <text name="fh_setting_ownFields_desc" text="Of velden die spelers vanaf nul hebben aangelegd, buiten de velden van de kaart, ziekten en plagen kunnen krijgen. Zo'n veld krijgt het nummer van het perceel waarop het ligt (met een letter als daar meer velden zijn), en het seizoen telt vanaf de dag waarop de mod het vindt. Uit: gewassen buiten de velden van de kaart blijven gezond." />
@@ -527,14 +522,22 @@ De tipgeschiedenis van elke speler staat in zijn spelprofiel (modSettings/FS25_F
         <text name="fh_alert_title_expired" text="Bescherming afgelopen" />
         <text name="fh_alert_expiredDisease" text="Veld %s (%s): de bescherming tegen ziekten is afgelopen. Spuit opnieuw: %s." />
         <text name="fh_alert_expiredPest" text="Veld %s (%s): de bescherming tegen plagen is afgelopen. Spuit opnieuw: %s." />
-        <text name="fh_map_layerFields" text="Veldoverzicht" />
-        <text name="fh_map_fieldThreat" text="Bedreiging" />
-        <text name="fh_map_fieldUnprotected" text="Niet volledig beschermd" />
-        <text name="fh_map_fieldFine" text="Alles in orde" />
-        <text name="fh_tip_overview_title" text="Al je velden in één lijst" />
-        <text name="fh_tip_overview" text="Met veel velden raak je snel het overzicht kwijt, daarom heeft de kaartpagina %s een laag met de naam %s. Daar heeft elk veld één kleur: rood bij een bedreiging, geel zonder volledige bescherming en groen als het nu niets nodig heeft. Onder de legenda staat de lijst van je velden met hun bedreigingen, de dringendste bovenaan. Klik op een veld in de lijst en de kaart gaat ernaartoe." />
         <text name="fh_tip_ownField_title" text="Je eigen veld" />
         <text name="fh_tip_ownField" text="Field Health heeft een veld gevonden dat vanaf nul is aangelegd en gaf het nummer %s, naar het perceel waarop het ligt. Vanaf nu werkt het als elk ander veld: het kan ziekten en plagen krijgen, heeft zijn eigen bescherming en je ziet het op de kaart en in meldingen. Het seizoen begint vandaag, dus niets van vroeger telt in het nadeel. In de instellingen van de mod kun je zulke velden uitschakelen." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="drassige grond" />
+        <text name="fh_cause_compaction" text="verdichte grond" />
+        <text name="fh_cause_drought" text="droogte" />
+        <text name="fh_cause_weakRoots" text="zwakke wortels" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Realistisch" />
+        <text name="fh_set_diffBrutal" text="Keihard" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Samenwerking met mods" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Of Field Health samenwerkt met Realistic Water &amp; Soil Management: bodemwater, drassige en verdichte grond, droogte en zwakke wortels veranderen het risico en de plekken waar bedreigingen beginnen, en die mod hoort van vernietigd gewas. Uit: beide mods werken los van elkaar." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Of de lagen van Field Health pagina's van de minikaart van MiniMap Plus zijn. Uit: je wisselt ze alleen met hun eigen toets. Geldt alleen voor jou en wordt niet in de opgeslagen game bewaard." />
 
 
 

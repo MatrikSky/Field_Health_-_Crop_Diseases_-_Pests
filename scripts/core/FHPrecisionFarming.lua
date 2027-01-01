@@ -148,7 +148,7 @@ local function readMapValue(map, x, z, numChannels)
 end
 
 -- Returns the field data, or nil and the reason.
-local function readFieldData(field, fruitName)
+local function readPoints(points, fruitName)
     local instance = getInstance()
     if instance == nil then
         return nil, "Precision Farming instance not found"
@@ -167,7 +167,7 @@ local function readFieldData(field, fruitName)
 
     local targets = cfg.nitrogenTargets[fruitName or ""]
     local result = {nitrogenOffset = 0, phOffset = 0, soilCounts = {0, 0, 0, 0}, samples = 0, hasNitrogenTarget = targets ~= nil}
-    for _, point in ipairs(FHUtil.getSamplePoints(field, FHPrecisionFarming.SAMPLES)) do
+    for _, point in ipairs(points) do
         local soilValue = readMapValue(soilMap, point.x, point.z, 2)
         local nitrogenValue = readMapValue(nitrogenMap, point.x, point.z, 6)
         local phValue = readMapValue(phMap, point.x, point.z, 5)
@@ -199,6 +199,19 @@ local function readFieldData(field, fruitName)
         end
     end
     return result
+end
+
+local function readFieldData(field, fruitName)
+    return readPoints(FHUtil.getSamplePoints(field, FHPrecisionFarming.SAMPLES), fruitName)
+end
+
+-- The data of FHPrecisionFarming.getFieldData at one point, or nil.
+function FHPrecisionFarming.getPointData(x, z, fruitName)
+    if not FHPrecisionFarming.isActive() then
+        return nil
+    end
+    local ok, result = pcall(readPoints, {{x = x, z = z}}, fruitName)
+    return ok and result or nil
 end
 
 -- Returns {nitrogenOffset (kg N/ha, actual - target), phOffset (actual - optimal),

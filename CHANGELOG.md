@@ -16,6 +16,35 @@ Versions have four numbers, **A.B.C.D**:
 Raising a number sets the numbers after it to 0: 1.2.3.4 → 1.3.0.0. When a version brings several kinds of changes, the highest one counts.
 **Every version loads the savegames of all earlier versions**, so nothing you own or set in the game is lost by an update.
 
+## [1.8.0.0] - 2027-01-01
+
+### Added
+
+- **Works with MiniMap Plus:** the protection, diseases and pests layers are now pages of its minimap, after its last page and in both directions, and their names stand where MiniMap Plus names its pages. The minimap key and the protection layer that turns on by itself still work, and when they are done the page you had before comes back. Works in multiplayer too. Thanks to farmHoller for the idea and the detailed description (issue #3).
+- **Works with Realistic Water & Soil Management** (issue #2, thanks to MX5Marc for the review):
+  - The water in the topsoil of a field now counts in the infection pressure, together with the weather of the last days. Wet soil, for example after irrigation, helps threats that like it wet, and dry soil helps those that like it dry. Ordinary soil changes nothing, and the setting *Influence of weather* covers this too.
+  - Its soil and roots are new causes of the risk, shown in the *Diseases and pests* box: waterlogged soil (diseases that live in the soil or like it wet), compacted soil (diseases, most of all those living in the soil), drought (threats that like it dry) and weak roots (all threats). Each of them raises the risk by at most 10 to 50%, and the setting *Influence of farming* covers them.
+  - Crop destroyed by a threat is now reported to that mod, so its crop state and map layers no longer show crop that is gone.
+  - Its weather already worked before: it sets the weather of the game, which Field Health reads every hour.
+  - The console command `fhInfo` shows the soil water and the state of the soil of the field.
+- **Switches for the cooperation with other mods:** the new settings section *Cooperation with mods* appears only while Precision Farming, Realistic Water & Soil Management or MiniMap Plus is active, with one switch for each of them. The Precision Farming switch moved there from *Chance of threats*. The admin decides about the first two, and every player about MiniMap Plus on their own minimap. All are on by default, and without these mods their parts stay off and change nothing.
+- **Two new difficulty levels: *Realistic* and *Brutal*.** The three old levels are now called *Easy (Casual)*, *Normal (Casual)* and *Hard (Casual)* and work as before. The new ones set eleven more options:
+  - *Realistic*: farming and weather matter more, a spray protects for two months, clover and alfalfa can get threats, and every field can get them (no farm limit). Good farming pays off, neglect costs more.
+  - *Brutal*: the highest chances, fast and large outbreaks, a spray protects for one month, a ripe crop is not safe either, and the field box doesn't show the risk.
+  - Going back to a Casual level puts these options back to what they were (after loading a savegame, to the defaults). No setting changes until you pick a level, and prices and spray rates stay yours on every level.
+- **Threats start where the problem is.** Until now only threats brought by weeds started in the weeds, all others anywhere on the field. Now the mod looks at the field place by place when a threat starts: fertilizer, lime, ploughing, stubble, rolling and weeds, with Precision Farming nitrogen, pH and soil type, and with Realistic Water & Soil Management wet, compacted and dry soil and weak roots. The worse a place is for that threat, the more likely it starts there, and several problems at one place add up. On a field that is the same everywhere it still starts at random, and sprayed places are still safe.
+  - How often threats come did not change: the risk and its cause in the *Diseases and pests* box are still those of the whole field. Crop rotation, kinds of fertilizer and the weather count for the whole field too.
+  - `fhInfo here` also shows the state and the risk at the place where you stand, and `fhSet` starts threats in the same places as the game does.
+
+### Fixed
+
+- The *Diseases and pests* box is safer against staying hidden on a sown field: it now also appears when the game reports no field ground under the crop or doesn't ask for field info boxes. `fhInfo` tells what decides about the box.
+
+### Removed
+
+- The *Field overview* layer of the map page and its tip. It repeated what the *Protection*, *Diseases* and *Pests* layers already show.
+- The lines about threats and protection in the farmland box of the map (price, soil type). The mod no longer touches that box. The map layers and the *Diseases and pests* box show the same.
+
 ## [1.7.0.0] - 2027-01-01
 
 ### Added

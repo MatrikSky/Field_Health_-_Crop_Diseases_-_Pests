@@ -507,7 +507,7 @@ function FHUtil.getFieldAtPlayer()
 end
 
 -- Points of an n x n grid over the field's bounding box that lie inside it.
-function FHUtil.getSamplePoints(field, n)
+function FHUtil.getSamplePoints(field, n, scatter)
     local o = FHUtil.getOutline(field)
     local points = {}
     if o == nil then
@@ -515,8 +515,8 @@ function FHUtil.getSamplePoints(field, n)
     end
     for i = 1, n do
         for j = 1, n do
-            local x = o.minX + (o.maxX - o.minX) * (i - 0.5) / n
-            local z = o.minZ + (o.maxZ - o.minZ) * (j - 0.5) / n
+            local x = o.minX + (o.maxX - o.minX) * (i - (scatter and math.random() or 0.5)) / n
+            local z = o.minZ + (o.maxZ - o.minZ) * (j - (scatter and math.random() or 0.5)) / n
             if FHUtil.isInside(o, x, z) then
                 points[#points + 1] = {x = x, z = z}
             end

@@ -17,7 +17,6 @@ FHMapPage.BUTTON_RAISE = 16
 FHMapPage.overlay = FHMapLayers.newOverlay("fieldHealthMap")
 FHMapPage.layerIndex = 1
 FHMapPage.refreshTimer = 0
-FHMapPage.reloadPending = false
 
 local function pixelsY(pixels)
     local _, y = getNormalizedScreenValues(0, pixels)
@@ -197,42 +196,16 @@ function FHMapPage.selectLayer(frame, index)
     if FHMapLayers.LIST[index] ~= nil then
         FHMapPage.layerIndex = index
     end
-    FHMapPage.getLayer():updateFields()
-    FHMapPage.reloadLegend(frame)
+    FHMapPage.setLegend(frame)
+    frame.filterList:reloadData()
     FHMapPage.overlay:show(FHMapPage.getLayer())
     FHMapPage.refreshTimer = 0
 end
 
-function FHMapPage.reloadLegend(frame)
-    FHMapPage.reloadPending = false
-    FHMapPage.setLegend(frame)
-    frame.filterList:reloadData()
-end
-
--- Moves the map to the middle of a field.
-function FHMapPage.showField(frame, field)
-    local map, outline = frame.ingameMap, FHUtil.getOutline(field)
-    if map == nil or map.panToHotspot == nil or outline == nil then
-        return
-    end
-    local x, z = field.posX or (outline.minX + outline.maxX) * 0.5, field.posZ or (outline.minZ + outline.maxZ) * 0.5
-    map:panToHotspot({getWorldPosition = function() return x, z end})
-end
-
--- After a row of the legend was clicked.
+-- After an entry of the legend was clicked.
 function FHMapPage.onLegendClicked(frame)
-    local layer = FHMapPage.getLayer()
-    local isFieldRow, field = layer:takeClickedField()
     FHMapPage.setLegend(frame)
-    if isFieldRow then
-        -- the list is still busy with the click
-        FHMapPage.reloadPending = true
-    end
-    if field ~= nil then
-        FHMapPage.showField(frame, field)
-    else
-        FHMapPage.overlay:show(layer)
-    end
+    FHMapPage.overlay:show(FHMapPage.getLayer())
 end
 
 function FHMapPage.updatePage(frame, dt)
@@ -241,10 +214,6 @@ function FHMapPage.updatePage(frame, dt)
     if FHMapPage.refreshTimer >= FHMapPage.REFRESH_INTERVAL then
         FHMapPage.refreshTimer = 0
         FHMapPage.overlay:refresh()
-        FHMapPage.reloadPending = FHMapPage.getLayer():updateFields() or FHMapPage.reloadPending
-    end
-    if FHMapPage.reloadPending then
-        FHMapPage.reloadLegend(frame)
     end
 end
 
@@ -294,7 +263,6 @@ end
 
 InGameMenuMapFrame.onLoadMapFinished = Utils.appendedFunction(InGameMenuMapFrame.onLoadMapFinished, function(frame)
     FHUtil.protect("map page", function()
-        FHMapPage.frame = frame
         FHMapPage.bindCallbacks(frame)
     end)
 end)

@@ -128,7 +128,8 @@ local function rangeScore(value, range)
 end
 
 -- How much the weather of the last days helps the threat (1 = average).
-function FHWeather:getFactor(threat)
+-- wetnessShift: what the soil of the field adds to the wetness (FHWaterSoil).
+function FHWeather:getFactor(threat, wetnessShift)
     local influence = FHSettings.get("weatherInfluence")
     local profile = threat.weatherProfile
     if influence <= 0 or profile == nil or self.temperature == nil then
@@ -136,6 +137,7 @@ function FHWeather:getFactor(threat)
     end
     local tuning = FHWeather.TUNING
     local temperature = tuning.coldFactor + (tuning.optimumFactor - tuning.coldFactor) * rangeScore(self.temperature, profile.temperature)
-    local wet = FHUtil.clamp(1 + profile.wet * (self.wetness - tuning.normalWetness) * tuning.wetEffect, tuning.minWetFactor, tuning.maxWetFactor)
+    local wetness = FHUtil.clamp(self.wetness + (wetnessShift or 0), 0, 1)
+    local wet = FHUtil.clamp(1 + profile.wet * (wetness - tuning.normalWetness) * tuning.wetEffect, tuning.minWetFactor, tuning.maxWetFactor)
     return FHUtil.clamp((temperature * wet) ^ influence, tuning.minFactor, tuning.maxFactor)
 end

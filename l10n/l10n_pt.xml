@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Ligeiro" />
         <text name="fh_map_medium" text="Moderado" />
         <text name="fh_map_high" text="Grave" />
-        <text name="fh_map_diseaseLabel" text="Doença:" />
-        <text name="fh_map_pestLabel" text="Pragas:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Proteção – doenças:" />
-        <text name="fh_map_pestProtectionLabel" text="Proteção – pragas:" />
-        <text name="fh_map_protectedUntilHarvest" text="ativa" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – camada de proteção das culturas no minimapa" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Início tranquilo" />
         <text name="fh_setting_gracePeriod_desc" text="Sem novas doenças nem pragas nos primeiros anos de jogo, para poderes primeiro pôr a quinta a andar. Primeiro ano e Dois primeiros anos contam pelo ano do calendário do jogo, por isso num jogo guardado mais antigo o início tranquilo pode já ter acabado. As ameaças que já estão nos teus campos evoluem normalmente. Desligado: as ameaças podem aparecer desde o início." />
         <text name="fh_setting_precisionFarming" text="Dados do Precision Farming" />
-        <text name="fh_setting_precisionFarming_desc" text="Se os mapas de azoto, pH e solo do Precision Farming alteram o risco de ameaças. Desligado: o mod usa em vez disso os dados básicos do campo do jogo, como sem o Precision Farming. Sem o Precision Farming esta definição não muda nada." />
+        <text name="fh_setting_precisionFarming_desc" text="Se os mapas de azoto, pH e solo do Precision Farming alteram o risco de ameaças. Desligado: o mod usa em vez disso os dados básicos do campo do jogo, como sem o Precision Farming." />
         <text name="fh_setting_aiSprayNeeded" text="A IA só pulveriza onde é preciso" />
         <text name="fh_setting_aiSprayNeeded_desc" text="Ligado: os trabalhadores IA com fungicida ou inseticida só pulverizam culturas em crescimento de campos ainda sem proteção e zonas com ameaças; o resto conta como feito, o que poupa produto. Desligado: pulverizam o campo inteiro, como com qualquer outro líquido." />
         <text name="fh_setting_preSowingSpray" text="Pulverização antes da sementeira" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Se as informações do campo mostram o risco de doenças e pragas do campo e a sua causa principal. Desligado: só aparecem as ameaças e a proteção, e o quadro fica mais curto." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Mod completo" />
-        <text name="fh_setting_enabled_desc" text="Liga ou desliga o Field Health. Desligado: não aparecem novas doenças nem pragas, as existentes deixam de evoluir e de destruir as culturas, as informações do campo, os dados do campo no mapa e o minimapa não mostram nada do mod, e os trabalhadores IA pulverizam como sem ele. Os dados dos teus campos são mantidos, por isso tudo continua quando voltas a ligar o mod." />
+        <text name="fh_setting_enabled_desc" text="Liga ou desliga o Field Health. Desligado: não aparecem novas doenças nem pragas, as existentes deixam de evoluir e de destruir as culturas, as informações do campo e o minimapa não mostram nada do mod, e os trabalhadores IA pulverizam como sem ele. Os dados dos teus campos são mantidos, por isso tudo continua quando voltas a ligar o mod." />
         <text name="fh_setting_diseaseChance" text="Probabilidade de doença por época" />
         <text name="fh_setting_diseaseChance_desc" text="Probabilidade base de um campo cultivado normalmente apanhar uma doença durante uma época (da sementeira à colheita). É apenas um ponto de partida: uma boa gestão (estrume, culturas de cobertura, rotação, pH e azoto adequados) redu-la, o desleixo (sem adubação, monocultura, sem lavoura, solo ácido) multiplica-a. Aplicar fungicida antes de surgir uma doença redu-la a zero até à colheita. 0% desativa as doenças." />
         <text name="fh_setting_pestChance" text="Probabilidade de pragas por época" />
@@ -299,7 +294,7 @@ O mod é realista, mas tolerante para quem joga de forma descontraída: uma amea
         <text name="fh_help_intro_06" text="Valores predefinidos. O administrador pode alterar cada um deles nas definições (última coluna)." />
         <text name="fh_help_intro_08" text="Onde ver o estado dos teus campos" />
         <text name="fh_help_intro_09" text="– O painel «Doenças e pragas» no canto inferior direito (quando estás num campo): ameaças e a sua gravidade, risco e a sua causa principal, proteção do campo, cultura destruída.
-– Mapa (ESC &gt; Mapa &gt; Proteção das culturas): seis camadas – proteção, doenças, pragas, tipos de doença, tipos de praga e resumo dos campos.
+– Mapa (ESC &gt; Mapa &gt; Proteção das culturas): cinco camadas – proteção, doenças, pragas, tipos de doença e tipos de praga.
 – Minimapa: muda de camada com Alt esquerdo + \.
 – Avisos: de uma nova ameaça, da fase grave, de uma ameaça vinda de um campo vizinho e do fim da proteção quando a pulverização não dura até à colheita. Aparecem no painel na parte de baixo do ecrã e ficam até os fechares com o botão esquerdo do rato.
 Uma cultura doente parece normal no jogo, por isso só vês as ameaças nestes sítios, não nas plantas. Dicas curtas na parte de baixo do ecrã guiam-te passo a passo (podes desligá-las nas definições)." />
@@ -371,7 +366,7 @@ Uma ameaça não aparece num dia ao acaso. Todos os dias o mod calcula a pressã
 – Cultura destruída: quanta cultura a fase grave destruiu nesta época (área e parte do campo).
 Cada jogador escolhe nas definições («Tamanho do painel do campo») se o painel é completo, curto (só ameaças e proteção) ou desligado." />
         <text name="fh_help_map_03" text="Mapa" />
-        <text name="fh_help_map_04" text="Em ESC &gt; Mapa escolhe a página «Proteção das culturas». Por baixo do título, um segundo seletor com setas alterna entre seis camadas. Clicar numa entrada da legenda esconde-a no mapa. Só são mostrados os campos da tua quinta com uma cultura em crescimento. Clica num terreno para ver as ameaças e a proteção dos seus campos. Os campos com uma cultura que não pode ter ameaças (por ex. prados, erva e culturas de cobertura, ou uma cultura desligada nas definições) não são mostrados, e num campo dividido em várias culturas só se vê a parte com a cultura da época. A camada «Resumo dos campos» mostra cada campo numa só cor e enumera os teus campos por baixo da legenda, primeiro os mais urgentes. Clicar num campo dessa lista desloca o mapa até ele." />
+        <text name="fh_help_map_04" text="Em ESC &gt; Mapa escolhe a página «Proteção das culturas». Por baixo do título, um segundo seletor com setas alterna entre cinco camadas. Clicar numa entrada da legenda esconde-a no mapa. Só são mostrados os campos da tua quinta com uma cultura em crescimento. Os campos com uma cultura que não pode ter ameaças (por ex. prados, erva e culturas de cobertura, ou uma cultura desligada nas definições) não são mostrados, e num campo dividido em várias culturas só se vê a parte com a cultura da época." />
         <text name="fh_help_map_06" text="Cores dos tipos de ameaça" />
         <text name="fh_help_map_08" text="Minimapa" />
         <text name="fh_help_map_09" text="Alt esquerdo + \ muda a camada do minimapa: proteção, doenças, pragas e nenhuma camada. Podes mudar as teclas durante o jogo em ESC &gt; Definições &gt; Controlos, na entrada «Field Health – camada de proteção das culturas no minimapa» (o menu principal não mostra as teclas dos mods, porque os mods são carregados com o jogo guardado). Quando estás num trator ligado com um pulverizador de fungicida ou inseticida e a camada do minimapa está desligada, a camada de proteção liga-se sozinha e desaparece alguns segundos depois de desligares o motor ou saíres do trator. Se carregares na tecla entretanto, a tua escolha mantém-se. Cada toque na tecla mostra o nome da camada no ecrã. Cada jogador pode desligar esta ativação automática nas definições («Camada automática no minimapa»)." />
@@ -379,7 +374,7 @@ Cada jogador escolhe nas definições («Tamanho do painel do campo») se o pain
         <text name="fh_help_pf_01" text="Com o Precision Farming, o Field Health funciona como uma extensão dele e usa os seus mapas do solo. Em vez da adubação em geral conta o azoto em comparação com o valor-alvo, e em vez da calagem em geral, o pH do solo." />
         <text name="fh_help_pf_03" text="A melhor proteção é o mesmo trabalho que fazes pela produção: adubar até ao valor-alvo, fazer a calagem até ao pH ótimo e semear culturas de cobertura. O comando de consola fhPrecisionFarming escreve no log como o mod lê os dados do Precision Farming." />
         <text name="fh_help_settings" text="Definições" />
-        <text name="fh_help_settings_01" text="As definições do mod estão em ESC &gt; Definições, num separador próprio chamado «Field Health», dividido em secções. São guardadas com o jogo. Todos os jogadores as veem, mas no modo multijogador só o administrador as pode alterar (num servidor dedicado, inicia primeiro sessão como administrador). Passa o rato por cima de uma opção para ver a sua descrição. «Nível de dificuldade», no topo do separador, define oito opções de uma vez (tabela abaixo), e «Personalizado» significa que uma delas tem outro valor. A secção «Culturas» desliga as ameaças de algumas culturas do mapa. A secção «Definições do jogador» é de cada jogador e não fica no jogo guardado: liga ou desliga as dicas curtas na parte de baixo do ecrã, define a frequência, permite recomeçá-las e define também o tamanho do painel do campo e a camada automática do minimapa. Aí escolhes também como são mostrados os avisos de ameaças: no painel na parte de baixo do ecrã, como uma pequena notificação do jogo, ou desligados. As dicas e os avisos do painel fecham-se com o botão esquerdo do rato." />
+        <text name="fh_help_settings_01" text="As definições do mod estão em ESC &gt; Definições, num separador próprio chamado «Field Health», dividido em secções. São guardadas com o jogo. Todos os jogadores as veem, mas no modo multijogador só o administrador as pode alterar (num servidor dedicado, inicia primeiro sessão como administrador). Passa o rato por cima de uma opção para ver a sua descrição. «Nível de dificuldade», no topo do separador, define oito opções de uma vez (tabela abaixo), e «Personalizado» significa que uma delas tem outro valor. Realista recompensa a boa gestão e a pulverização a tempo, e Brutal não perdoa erros: ambos definem também a influência da gestão e do tempo, a duração da pulverização, as ameaças do trevo e da luzerna e mais algumas opções. Ao voltar a um nível Casual, estas opções também voltam. A secção «Cooperação com mods» só aparece quando está ativo um mod com o qual o Field Health coopera, e permite desligar essa cooperação. A secção «Culturas» desliga as ameaças de algumas culturas do mapa. A secção «Definições do jogador» é de cada jogador e não fica no jogo guardado: liga ou desliga as dicas curtas na parte de baixo do ecrã, define a frequência, permite recomeçá-las e define também o tamanho do painel do campo e a camada automática do minimapa. Aí escolhes também como são mostrados os avisos de ameaças: no painel na parte de baixo do ecrã, como uma pequena notificação do jogo, ou desligados. As dicas e os avisos do painel fecham-se com o botão esquerdo do rato." />
         <text name="fh_help_tips" text="Dicas" />
         <text name="fh_help_tips_01" text="Um plano para campos saudáveis" />
         <text name="fh_help_tips_02" text="1. Aduba conforme as necessidades, faz a calagem e não semeies a mesma cultura dois anos seguidos. Entre as culturas principais semeia uma cultura de cobertura.
@@ -511,10 +506,10 @@ O histórico de dicas de cada jogador fica no seu perfil do jogo (modSettings/FS
         <text name="fh_hud_damage" text="Cultura destruída" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Nível de dificuldade" />
-        <text name="fh_setting_difficulty_desc" text="Define de uma vez várias das opções abaixo: o início tranquilo, a probabilidade de doenças e pragas, a evolução e a extensão das ameaças, o contágio a campos vizinhos, os danos na cultura e a cobertura para proteção total. As outras definições ficam como estão. Depois podes mudar cada uma destas opções em separado, e então aqui aparece Personalizado." />
-        <text name="fh_set_diffEasy" text="Fácil" />
-        <text name="fh_set_diffNormal" text="Normal" />
-        <text name="fh_set_diffHard" text="Difícil" />
+        <text name="fh_setting_difficulty_desc" text="Define de uma vez várias das opções abaixo: o início tranquilo, a probabilidade de doenças e pragas, a evolução e a extensão das ameaças, o contágio a campos vizinhos, os danos na cultura e a cobertura para proteção total. Realista recompensa a boa gestão e a pulverização a tempo, e Brutal não perdoa erros: ambos definem também a influência da gestão e do tempo, a duração da pulverização, as ameaças do trevo e da luzerna e mais algumas opções. Ao voltar a um nível Casual, estas opções também voltam. As outras definições ficam como estão. Depois podes mudar cada uma destas opções em separado, e então aqui aparece Personalizado." />
+        <text name="fh_set_diffEasy" text="Fácil (Casual)" />
+        <text name="fh_set_diffNormal" text="Normal (Casual)" />
+        <text name="fh_set_diffHard" text="Difícil (Casual)" />
         <text name="fh_set_diffCustom" text="Personalizado" />
         <text name="fh_setting_ownFields" text="Campos criados por jogadores" />
         <text name="fh_setting_ownFields_desc" text="Se os campos criados de raiz pelos jogadores, fora dos campos do mapa, podem ter doenças e pragas. Um campo destes recebe o número do terreno onde está (com uma letra se houver vários campos), e a sua época conta a partir do dia em que o mod o encontra. Com a opção desligada, as culturas fora dos campos do mapa mantêm-se saudáveis." />
@@ -527,14 +522,22 @@ O histórico de dicas de cada jogador fica no seu perfil do jogo (modSettings/FS
         <text name="fh_alert_title_expired" text="Fim da proteção" />
         <text name="fh_alert_expiredDisease" text="Campo %s (%s): a proteção contra doenças terminou. Novo tratamento: %s." />
         <text name="fh_alert_expiredPest" text="Campo %s (%s): a proteção contra pragas terminou. Novo tratamento: %s." />
-        <text name="fh_map_layerFields" text="Resumo dos campos" />
-        <text name="fh_map_fieldThreat" text="Ameaça" />
-        <text name="fh_map_fieldUnprotected" text="Sem proteção total" />
-        <text name="fh_map_fieldFine" text="Tudo em ordem" />
-        <text name="fh_tip_overview_title" text="Todos os campos numa lista" />
-        <text name="fh_tip_overview" text="Com muitos campos é fácil perder a conta, por isso a página do mapa %s tem uma camada chamada %s. Aí cada campo tem uma só cor: vermelho para uma ameaça, amarelo para um campo sem proteção total e verde para um que agora não precisa de nada. Por baixo da legenda está a lista dos teus campos com as suas ameaças, primeiro os mais urgentes. Clica num campo da lista e o mapa desloca-se até ele." />
         <text name="fh_tip_ownField_title" text="O teu próprio campo" />
         <text name="fh_tip_ownField" text="O Field Health encontrou um campo criado de raiz e deu-lhe o número %s, o do terreno onde está. A partir de agora funciona como qualquer outro: pode ter doenças e pragas, tem a sua própria proteção e aparece no mapa e nos avisos. A sua época começa hoje, por isso nada do que aconteceu antes conta contra ele. Estes campos podem ser desligados nas definições do mod." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="solo encharcado" />
+        <text name="fh_cause_compaction" text="solo compactado" />
+        <text name="fh_cause_drought" text="seca" />
+        <text name="fh_cause_weakRoots" text="raízes fracas" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Realista" />
+        <text name="fh_set_diffBrutal" text="Brutal" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Cooperação com mods" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Se o Field Health coopera com o Realistic Water &amp; Soil Management: a água do solo, o solo encharcado ou compactado, a seca e as raízes fracas alteram o risco e os locais onde as ameaças começam, e esse mod é informado da cultura destruída. Desligado: cada mod funciona por si." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Se as camadas do Field Health são páginas do minimapa do MiniMap Plus. Desligado: só as mudas com a tecla própria. Aplica-se só a ti e não fica no jogo guardado." />
 
 
 

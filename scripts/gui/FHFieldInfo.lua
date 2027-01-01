@@ -27,9 +27,15 @@ function FHFieldInfo.isShown()
     return FHSettings.isOn("enabled") and FHSettings.isOn("fieldInfo") and FHTips:getHudStyle() ~= "off"
 end
 
+-- Whether the season crop of a field grows at a point.
+local function isSeasonCropAt(entry, x, z)
+    local desc = entry ~= nil and entry.cropActive and FHUtil.getFruitDesc(entry.cropFruitName) or nil
+    return desc ~= nil and desc.index ~= nil and FHRisk.isCropAt(x, z, desc.index) == true
+end
+
 -- Entry and field at a point (without one where the player is). The outline
 -- of a field stays when a player builds on a part of it, so there must be
--- field ground as well: on the farmyard there is nothing to tell.
+-- field ground or the crop as well: on the farmyard there is nothing to tell.
 local function entryAtPlayer(x, z)
     if FHSimulation.fields == nil then
         return nil, nil
@@ -38,11 +44,26 @@ local function entryAtPlayer(x, z)
         local _
         x, _, z = FHUtil.getPlayerPosition()
     end
-    if FHUtil.isFieldGround(x, z) == false then
-        return nil, nil
-    end
     local field = FHUtil.getFieldAt(x, z)
-    return FHSimulation:getEntry(FHUtil.getFieldId(field)), field
+    local entry = FHSimulation:getEntry(FHUtil.getFieldId(field))
+    if FHUtil.isFieldGround(x, z) == false then
+        if not isSeasonCropAt(entry, x, z) then
+            return nil, nil
+        elseif not FHFieldInfo.groundNoted then
+            FHFieldInfo.groundNoted = true
+            FHUtil.log("The game finds no field ground under the crop of field %s; the crop decides where the field info box is shown", FHUtil.getFieldLabel(FHUtil.getFieldId(field)))
+        end
+    end
+    return entry, field
+end
+
+-- What decides about the box at a point, for the console.
+function FHFieldInfo:describe(x, z)
+    local field = FHUtil.getFieldAt(x, z)
+    local entry = FHSimulation:getEntry(FHUtil.getFieldId(field))
+    return string.format("field info box: on=%s (%s), asked for by the game=%s, field=%s, field ground=%s, season crop here=%s, lines=%d",
+        tostring(FHFieldInfo.isShown()), FHTips:getHudStyle(), tostring(self.isAsked == true), tostring(FHUtil.getFieldId(field)),
+        tostring(FHUtil.isFieldGround(x, z)), tostring(isSeasonCropAt(entry, x, z)), #self:getLines(x, z, FHTips:getHudStyle()))
 end
 
 function FHFieldInfo.riskText(multiplier)
@@ -283,6 +304,38 @@ function FHFieldInfo:showBox(updater, x, z)
         box:addLine(line[1], line[2], line[3])
     end
     box:showNextFrame()
+end
+
+-- The game asks for the boxes of a field with showFieldInfo. When it never
+-- does while the player walks on a field, the mod shows its box by itself.
+FHFieldInfo.ASK_TIMEOUT = 3000
+
+function FHFieldInfo:onAsked(updater, x, z)
+    self.isAsked = true
+    self:showBox(updater, x, z)
+end
+
+function FHFieldInfo:watch(updater, dt, x, z)
+    if self.isAsked or x == nil or z == nil or not FHFieldInfo.isShown() then
+        return
+    end
+    local key = GameSettings ~= nil and GameSettings.SETTING ~= nil and GameSettings.SETTING.SHOW_FIELD_INFO or nil
+    if key ~= nil and g_gameSettings ~= nil and g_gameSettings.getValue ~= nil and g_gameSettings:getValue(key) == false then
+        return
+    end
+    if #self:getLines(x, z, FHTips:getHudStyle()) == 0 then
+        self.waited = 0
+        return
+    end
+    self.waited = (self.waited or 0) + dt
+    if self.waited < FHFieldInfo.ASK_TIMEOUT then
+        return
+    end
+    if not self.timeoutNoted then
+        self.timeoutNoted = true
+        FHUtil.log("The game did not ask for the field info boxes; the mod shows its own by itself")
+    end
+    self:showBox(updater, x, z)
 end
 
 function FHFieldInfo:deleteBox(updater)

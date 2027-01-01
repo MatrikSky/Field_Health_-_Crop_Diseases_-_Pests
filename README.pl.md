@@ -56,11 +56,11 @@ Twoje pola wreszcie żyją! Field Health dodaje do Farming Simulator 25 choroby 
 - 🚜 **Liczą się wszystkie Twoje pola:** pola mapy, pola powiększone w grze i pola założone od zera.
 - 💧 **Jeden oprysk leczy:** fungicyd albo insektycyd usuwa zagrożenie i chroni pole do zbioru. Pomocnik AI pryska tylko tam, gdzie trzeba, a uprawa gotowa do zbioru jest chroniona bez oprysku.
 - 🧴 **Prawdziwe środki:** butelki 1 l oraz bańki 5 l i 20 l z realistycznymi etykietami dwóch marek, Opryskex i MST.
-- 🗺️ **Przejrzysty podgląd:** strona mapy z sześcioma warstwami, w tym przegląd z listą Twoich pól, którą można klikać, warstwa na minimapie, która sama włącza się przy gotowym opryskiwaczu, własna sekcja w informacjach o polu i powiadomienia.
+- 🗺️ **Przejrzysty podgląd:** strona mapy z pięcioma warstwami, warstwa na minimapie, która sama włącza się przy gotowym opryskiwaczu, własna sekcja w informacjach o polu i powiadomienia.
 - 💡 **Podpowiedzi:** krótkie podpowiedzi na dole ekranu tłumaczą to, co w modzie nowe, opisują każdą chorobę i każdego szkodnika, gdy pierwszy raz pojawi się na Twoich polach, i pomagają w odpowiedniej chwili (gotowy opryskiwacz, oprysk, stadium silne). Podpowiedź zostaje na ekranie, dopóki nie zamkniesz jej lewym przyciskiem myszy. Każdy gracz może je wyłączyć albo zacząć od nowa.
-- ⚙️ **35 ustawień i trzy poziomy trudności:** wyłączenie całego moda, chorób albo szkodników, spokojny start, szanse, tempo, rozrost, szkody, ochrona, dawki i ceny, wszystko w zakładce Field Health w menu gry. Admin może też wyłączyć zagrożenia wybranych upraw mapy.
+- ⚙️ **36 ustawień i pięć poziomów trudności, od casualowego do brutalnego:** wyłączenie całego moda, chorób albo szkodników, spokojny start, szanse, tempo, rozrost, szkody, ochrona, dawki i ceny, wszystko w zakładce Field Health w menu gry. Admin może też wyłączyć zagrożenia wybranych upraw mapy.
 - 🌍 **20 języków:** język gry wybiera się automatycznie.
-- 🔌 **Dogaduje się z innymi:** Precision Farming, cebula z DLC Highlands Fishing, DLC Beans & Alpacas, mapy z modów, gra wieloosobowa i bezpieczne zapisy.
+- 🔌 **Dogaduje się z innymi:** Precision Farming, MiniMap Plus, Realistic Water & Soil Management, cebula z DLC Highlands Fishing, DLC Beans & Alpacas, mapy z modów, gra wieloosobowa i bezpieczne zapisy.
 
 <p align="right"><a href="#-spis-treści">⬆️ Wróć do spisu treści</a></p>
 
@@ -532,9 +532,7 @@ Każdy gracz wybiera w ustawieniach (*Wielkość okienka na polu*), czy panel je
 
 ### Mapa
 
-W **ESC > Mapa** wybierz stronę **Ochrona roślin**. Tuż pod jej tytułem jest drugi wybór ze strzałkami, który przełącza sześć warstw. Kliknij pozycję legendy, żeby ukryć ją na mapie. Pokazane są tylko pola Twojego gospodarstwa z rosnącą uprawą, która może chorować. Łąki, trawy, poplony i uprawy wyłączone w ustawieniach są ukryte, a na polu podzielonym na kilka upraw widać tylko uprawę sezonu. Kliknij działkę, żeby zobaczyć zagrożenia i ochronę jej pól.
-
-Warstwa *Przegląd pól* pokazuje każde pole w jednym kolorze, a pod legendą wypisuje Twoje pola, najpilniejsze na początku. Kliknij pole na tej liście, a mapa przesunie się do niego.
+W **ESC > Mapa** wybierz stronę **Ochrona roślin**. Tuż pod jej tytułem jest drugi wybór ze strzałkami, który przełącza pięć warstw. Kliknij pozycję legendy, żeby ukryć ją na mapie. Pokazane są tylko pola Twojego gospodarstwa z rosnącą uprawą, która może chorować. Łąki, trawy, poplony i uprawy wyłączone w ustawieniach są ukryte, a na polu podzielonym na kilka upraw widać tylko uprawę sezonu.
 
 | Warstwa mapy | Kolor i jego znaczenie | Co zrobić |
 |---|---|---|
@@ -546,9 +544,6 @@ Warstwa *Przegląd pól* pokazuje każde pole w jednym kolorze, a pod legendą w
 |   | ![#f78c29](https://placehold.co/12x12/f78c29/f78c29.png) Stadium średnie | opryskać jak najszybciej: zagrożenie może przejść na sąsiednie pole |
 |   | ![#d6211c](https://placehold.co/12x12/d6211c/d6211c.png) Stadium silne | opryskać natychmiast: uprawa już ginie |
 | Rodzaje chorób oraz Rodzaje szkodników | każde zagrożenie ma własny kolor (tabela poniżej) | sprawdzić, co dokładnie atakuje pole |
-| Przegląd pól | ![#d6211c](https://placehold.co/12x12/d6211c/d6211c.png) Zagrożenie | opryskać te pola najpierw |
-|   | ![#fcdb4c](https://placehold.co/12x12/fcdb4c/fcdb4c.png) Bez pełnej ochrony | opryskać, jeśli chcesz mieć spokój do zbioru |
-|   | ![#33ad45](https://placehold.co/12x12/33ad45/33ad45.png) W porządku | nic: pole niczego teraz nie potrzebuje |
 
 <details>
 <summary><b>🎨 Kolory rodzajów zagrożeń</b></summary>
@@ -584,18 +579,29 @@ Dostajesz powiadomienie o nowym zagrożeniu, o stadium silnym, o zagrożeniu, kt
 
 ## 🔧 Ustawienia
 
-Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field Health**, podzielone na sekcje: ogólne, szansa zagrożeń, rozwój zagrożeń, oprysk i ochrona, ceny, wyświetlanie, uprawy oraz ustawienia gracza. **Poziom trudności** na samej górze ustawia naraz osiem opcji (pierwsza tabela), a *Własny* oznacza, że któraś z nich ma inną wartość. Pierwsze ustawienie pod nim wyłącza cały mod, a choroby i szkodniki można wyłączyć osobno. Sekcja **Uprawy** wyłącza zagrożenia wybranych upraw mapy. Ustawienia zapisują się razem z zapisem gry, poza sekcją **Ustawienia gracza**: każdy ma ją własną (podpowiedzi, wygląd powiadomień, wielkość okienka na polu, automatyczna warstwa na minimapie) i jest zapisywana w jego profilu. Pozostałe ustawienia widzi każdy gracz, ale w grze wieloosobowej zmienia je tylko admin (na serwerze dedykowanym najpierw zaloguj się jako admin). Najedź w grze na opcję, żeby zobaczyć jej opis.
+Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field Health**, podzielone na sekcje: ogólne, szansa zagrożeń, rozwój zagrożeń, oprysk i ochrona, ceny, wyświetlanie, współpraca z modami, uprawy oraz ustawienia gracza. **Poziom trudności** na samej górze ustawia naraz kilka opcji (pierwsza tabela), a *Własny* oznacza, że któraś z nich ma inną wartość. Trzy poziomy Casual zmieniają osiem opcji, a resztę zostawiają w spokoju (`-` w tabeli). *Realistyczny* nagradza dobrą uprawę i pryskanie na czas, a *Brutalny* nie wybacza błędów i nawet nie pokazuje ryzyka na polu. Oba ustawiają jeszcze jedenaście opcji, które wracają po powrocie na poziom Casual. Ceny i dawki oprysków na każdym poziomie zostają Twoje. Pierwsze ustawienie pod nim wyłącza cały mod, a choroby i szkodniki można wyłączyć osobno. Sekcja **Współpraca z modami** pojawia się tylko wtedy, gdy masz włączony mod, z którym Field Health współpracuje (Precision Farming, Realistic Water & Soil Management, MiniMap Plus), i pozwala tę współpracę wyłączyć. Sekcja **Uprawy** wyłącza zagrożenia wybranych upraw mapy. Ustawienia zapisują się razem z zapisem gry, poza sekcją **Ustawienia gracza**: każdy ma ją własną (podpowiedzi, wygląd powiadomień, wielkość okienka na polu, automatyczna warstwa na minimapie) i jest zapisywana w jego profilu. Pozostałe ustawienia widzi każdy gracz, ale w grze wieloosobowej zmienia je tylko admin (na serwerze dedykowanym najpierw zaloguj się jako admin). Najedź w grze na opcję, żeby zobaczyć jej opis.
 
-| Ustawienie | Łatwy | Normalny | Trudny |
-|---|---|---|---|
-| Spokojny start | pierwszy rok | wyłączone | wyłączone |
-| Szansa na chorobę w sezonie | 5% | 15% | 30% |
-| Szansa na szkodniki w sezonie | 5% | 10% | 25% |
-| Tempo rozwoju zagrożeń | wolne | normalne | szybkie |
-| Zasięg zagrożeń | mały | średni | duży |
-| Przenoszenie na sąsiednie pola | rzadko | czasem | często |
-| Niszczenie uprawy | małe | normalne | duże |
-| Pokrycie dla pełnej ochrony | 80% | 90% | 95% |
+| Ustawienie | Łatwy (Casual) | Normalny (Casual) | Trudny (Casual) | Realistyczny | Brutalny |
+|---|---|---|---|---|---|
+| Spokojny start | pierwszy rok | wyłączone | wyłączone | wyłączone | wyłączone |
+| Zagrożenia na łąkach i uprawach pastewnych | - | - | - | włączone | włączone |
+| Limit zagrożeń w gospodarstwie | - | - | - | bez limitu | bez limitu |
+| Szansa na chorobę w sezonie | 5% | 15% | 30% | 20% | 50% |
+| Szansa na szkodniki w sezonie | 5% | 10% | 25% | 15% | 40% |
+| Wpływ sposobu uprawy | - | - | - | duży | duży |
+| Wpływ pogody | - | - | - | duży | duży |
+| Ryzyko od ścierniska | - | - | - | włączone | włączone |
+| Tempo rozwoju zagrożeń | wolne | normalne | szybkie | normalne | szybkie |
+| Zasięg zagrożeń | mały | średni | duży | średni | duży |
+| Wielkość ognisk | - | - | - | normalne | duże |
+| Przenoszenie na sąsiednie pola | rzadko | czasem | często | czasem | często |
+| Niszczenie uprawy | małe | normalne | duże | normalne | duże |
+| Pokrycie dla pełnej ochrony | 80% | 90% | 95% | 90% | 95% |
+| Czas działania oprysku | - | - | - | 2 miesiące | 1 miesiąc |
+| Oprysk przed siewem | - | - | - | wyłączone | wyłączone |
+| Ochrona od fazy rozwoju | - | - | - | gotowa do zbioru | wyłączone |
+| Jeden oprysk na wszystko | - | - | - | wyłączone | wyłączone |
+| Ryzyko w panelu pola | - | - | - | włączone | wyłączone |
 
 | Ustawienie | Możliwe wartości | Domyślnie | Co zmienia |
 |---|---|---|---|
@@ -612,6 +618,7 @@ Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field
 | Wpływ pogody | brak, mały, normalny lub duży | normalny | jak mocno pogoda z ostatnich dni zmienia presję zakażenia |
 | Ryzyko od ścierniska | włączone lub wyłączone | włączone | czy nierozdrobnione ściernisko po zbiorze podnosi ryzyko (ścieżki technologiczne nigdy się nie liczą) |
 | Dane Precision Farming | włączone lub wyłączone | włączone | czy mapy azotu, pH i gleby z Precision Farming zmieniają ryzyko |
+| Realistic Water & Soil Management | włączone lub wyłączone | włączone | czy woda, zagęszczenie gleby i stan korzeni z Realistic Water & Soil Management zmieniają ryzyko |
 | Tempo rozwoju zagrożeń | wolne, normalne lub szybkie | normalne | jak szybko zagrożenie przechodzi w silniejsze stadium: co miesiąc, co pół miesiąca lub co ćwierć miesiąca |
 | Zasięg zagrożeń | mały, średni lub duży | średni | jaką największą część pola może zająć zagrożenie: o połowę mniej, normalnie lub dwa razy więcej |
 | Wielkość ognisk | małe, normalne lub duże | normalne | wielkość nowych ognisk: 0,6 raza, normalna lub 1,5 raza |
@@ -646,7 +653,7 @@ Ustawienia moda znajdziesz w **ESC > Ustawienia**, we własnej zakładce **Field
 3. Sprawdzaj warstwę *Ochrona* na mapie. Zielone pola są chronione przed oboma rodzajami zagrożeń.
 4. Po powiadomieniu opryskaj wskazane pole wskazanym środkiem, zanim zagrożenie dojdzie do stadium silnego.
 5. Pomocnik AI z fungicydem albo insektycydem pryska niechronione pola w całości, a chronione tylko tam, gdzie jest zagrożenie.
-6. Masz dużo pól? Warstwa *Przegląd pól* na mapie wypisuje je od najpilniejszych. Możesz też ustawić *Limit zagrożeń w gospodarstwie* albo włączyć *Jeden oprysk na wszystko*, a uprawy, które mają nie chorować, wyłączyć w sekcji *Uprawy*.
+6. Masz dużo pól? Ustaw *Limit zagrożeń w gospodarstwie* albo włącz *Jeden oprysk na wszystko*, a uprawy, które mają nie chorować, wyłącz w sekcji *Uprawy*.
 
 **Uważaj**
 
@@ -675,6 +682,8 @@ Mod mówi w językach: angielski, polski, francuski, niemiecki, hiszpański (His
 ## 🔌 Zgodność
 
 - **Precision Farming:** Field Health działa jako jego rozszerzenie i korzysta z jego map gleby. Zamiast nawożenia w ogóle liczy się azot w porównaniu z celem, a zamiast wapnowania w ogóle odczyn gleby (pH). Komenda konsoli `fhPrecisionFarming` wypisuje do logu, jak mod odczytuje dane Precision Farming.
+- **MiniMap Plus:** warstwy ochrony, chorób i szkodników są stronami jego minimapy. Są za jego ostatnią stroną, w obu kierunkach, a ich nazwy pojawiają się tam, gdzie MiniMap Plus podpisuje swoje strony. Klawisz minimapy Field Health i warstwa, która włącza się sama, działają dalej, a potem wraca strona, którą miałeś wcześniej. Wszystko dzieje się lokalnie u każdego gracza, więc działa też w grze wieloosobowej.
+- **Realistic Water & Soil Management:** jego pogoda regionalna to zwykła pogoda gry, więc liczy się w ryzyku na bieżąco. Dodatkowo liczy się woda w wierzchniej warstwie gleby na polu: mokra gleba, na przykład po deszczowaniu, sprzyja zagrożeniom lubiącym wilgoć, a sucha tym, które lubią suszę. Jedno i drugie obejmuje ustawienie *Wpływ pogody*. Podmokła i ubita gleba, susza oraz słabe korzenie też podnoszą ryzyko i pokazują się jako jego przyczyna (w granicach ustawienia *Wpływ sposobu uprawy*). O uprawie zniszczonej przez zagrożenie tamten mod dostaje informację, więc jego stan uprawy i warstwy mapy się zgadzają.
 - **DLC Highlands Fishing:** jego cebula ma własne choroby i szkodniki. Cebula z modów też jest rozpoznawana automatycznie, a log o tym informuje.
 - **DLC Beans & Alpacas:** jego banany i kawa mają choroby z DLC, a od tego moda nie dostają żadnych. Fungicyd z DLC działa w obu systemach, tak samo jak butelki i bańki Field Health.
 - **Mapy i uprawy z modów:** mod działa na każdej mapie. Uprawy, których nie zna, mogą dostać szarą pleśń i mszyce.
@@ -777,7 +786,7 @@ FS25_FieldHealth/
 ├── scripts/
 │   ├── core/               zagrożenia, ryzyko, pogoda, symulacja, mapa pól, środki, ustawienia, zapis
 │   ├── net/                zdarzenia gry wieloosobowej
-│   ├── gui/                strona mapy, minimapa, panel pola, okno działki, zakładka ustawień, pomoc
+│   ├── gui/                strona mapy, minimapa, panel pola, zakładka ustawień, pomoc
 │   ├── FHHooks.lua         hooki w grze: opryskiwacz, AI, panel pola, zapis
 │   └── FieldHealth.lua     punkt wejścia
 ├── xml/fillTypes.xml       płyny FUNGICIDE i INSECTICIDE
@@ -930,6 +939,6 @@ I dziękuję wszystkim, którzy grają w mod, zgłaszają błędy i dzielą się
 
 **Miłej gry i zdrowych pól!** 🌱
 
-<sub>Field Health 1.7.0.0 • autor: MatrikSky</sub>
+<sub>Field Health 1.8.0.0 • autor: MatrikSky</sub>
 
 </div>

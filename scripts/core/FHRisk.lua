@@ -300,6 +300,15 @@ FHRisk.WEED_STATE_MIN = 4
 FHRisk.WEED_STATE_MAX = 6
 FHRisk.WEED_MIN_SHARE = 0.25
 
+local function isGrownWeed(weedState)
+    return weedState ~= nil and weedState >= FHRisk.WEED_STATE_MIN and weedState <= FHRisk.WEED_STATE_MAX
+end
+
+function FHRisk.getWeedFactor(fieldState)
+    local factor = tonumber(fieldState.weedFactor) or 0
+    return factor > 0 and factor or 0.75
+end
+
 local function readFactors(fieldState)
     if fieldState == nil or fieldState.getHarvestScaleFactors == nil then
         return nil
@@ -328,9 +337,8 @@ function FHRisk.getHarvestFactors(snapshot)
                     table.insert(samples, readFactors(state))
                     local weedState = tonumber(state.weedState)
                     weedStates = weedStates or weedState ~= nil
-                    if weedState ~= nil and weedState >= FHRisk.WEED_STATE_MIN and weedState <= FHRisk.WEED_STATE_MAX then
-                        local factor = tonumber(state.weedFactor) or 0
-                        weedPoints[#weedPoints + 1] = {x = point.x, z = point.z, factor = factor > 0 and factor or 0.75}
+                    if isGrownWeed(weedState) then
+                        weedPoints[#weedPoints + 1] = {x = point.x, z = point.z, factor = FHRisk.getWeedFactor(state)}
                     end
                 end
             end
@@ -387,44 +395,22 @@ function FHRisk.getWeedLevel(snapshot, harvest)
     return FHUtil.clamp(sum / total, 0, 1)
 end
 
--- Places with grown weeds where a threat the weeds brought starts: a weed
--- host, or a threat whose main cause on the field is weeds. Nil otherwise.
-function FHRisk.getWeedSpots(threat, snapshot, entry)
-    if threat == nil or snapshot == nil or snapshot.weedPoints == nil or #snapshot.weedPoints == 0 then
-        return nil
-    end
-    local work = FHRisk.getFieldWork(snapshot, entry)
-    if (work.weeds or 0) <= 0 then
-        return nil
-    end
-    if not threat.weedHost then
-        local _, causes = FHRisk.getThreatMultiplier(threat, snapshot, entry, work)
-        local weeds = causes.weeds or 1
-        for _, value in pairs(causes) do
-            if value > weeds then
-                return nil
-            end
-        end
-        if weeds <= 1.05 then
-            return nil
-        end
-    end
-    return snapshot.weedPoints
+local function usesPrecisionFarming()
+    return FHPrecisionFarming.isActive() and FHSettings.isOn("precisionFarming")
 end
 
--- Returns {name = 0..1} (0 = done, 1 = neglected) for every field work that
--- applies with the current game settings.
-function FHRisk.getFieldWork(snapshot, entry)
+-- {name = 0..1} (0 = done, 1 = neglected) for every field work that applies
+-- with the current game settings, of a whole field or of one point.
+-- pf, soil: data of Precision Farming and of FHWaterSoil, or nil
+local function toWork(entry, harvest, weeds, pf, soil)
     local info = g_currentMission.missionInfo
     local gameplay = Platform ~= nil and Platform.gameplay or {}
-    local harvest = FHRisk.getHarvestFactors(snapshot)
     local work = {}
 
-    if FHPrecisionFarming.isActive() and FHSettings.isOn("precisionFarming") then
+    if usesPrecisionFarming() then
         -- Precision Farming keeps nitrogen and pH in its own maps; the vanilla
         -- levels say nothing then. Its maps give nitrogen deficit or excess
         -- (60 kg N/ha off target counts fully), soil acidity and soil type.
-        local pf = FHPrecisionFarming.getFieldData(snapshot.field, snapshot.fruitName)
         if pf ~= nil then
             if pf.hasNitrogenTarget then
                 work.nitrogenDeficit = FHUtil.clamp(-pf.nitrogenOffset / 60, 0, 1)
@@ -446,7 +432,7 @@ function FHRisk.getFieldWork(snapshot, entry)
     end
 
     if info.weedsEnabled then
-        work.weeds = FHRisk.getWeedLevel(snapshot, harvest)
+        work.weeds = weeds
     end
     if info.plowingRequiredEnabled then
         work.plowing = neglectOf(harvest.plow)
@@ -461,7 +447,138 @@ function FHRisk.getFieldWork(snapshot, entry)
         work.rolling = neglectOf(harvest.roller)
     end
 
+    -- Realistic Water & Soil Management, when it is active
+    if soil ~= nil then
+        work.waterlogged, work.compaction = soil.waterlogged, soil.compaction
+        work.drought, work.weakRoots = soil.drought, soil.weakRoots
+    end
+
     return work
+end
+
+-- Field work of the whole field: the risk, its cause and everything the
+-- player sees about the field come from here.
+function FHRisk.getFieldWork(snapshot, entry)
+    local harvest = FHRisk.getHarvestFactors(snapshot)
+    local pf = usesPrecisionFarming() and FHPrecisionFarming.getFieldData(snapshot.field, snapshot.fruitName) or nil
+    return toWork(entry, harvest, FHRisk.getWeedLevel(snapshot, harvest), pf, FHWaterSoil.getSnapshotState(snapshot))
+end
+
+---------------------------------------------------------------------------
+-- Where on the field an outbreak starts
+---------------------------------------------------------------------------
+
+-- The field is read on a grid of n x n points, each at a random place of its
+-- square, once when a threat starts.
+FHRisk.SPOT_SAMPLES = 12
+-- These show on tramlines, field paths and as single tufts too: they only
+-- draw an outbreak when this share of the crop points has them.
+FHRisk.SPOT_MIN_SHARE = {weeds = FHRisk.WEED_MIN_SHARE, stubble = FHRisk.WEED_MIN_SHARE, rolling = FHRisk.WEED_MIN_SHARE}
+-- A place counts as worse from this much more risk than the best place.
+FHRisk.SPOT_MIN_EXCESS = 0.05
+
+-- Field work at one point; nil where the crop of the season does not grow or
+-- the point cannot be read. state: a FieldState to use again
+function FHRisk.getPointWork(snapshot, entry, x, z, state)
+    state = state or FieldState.new()
+    state:update(x, z)
+    if state.fruitTypeIndex ~= snapshot.fruitIndex then
+        return nil
+    end
+    local harvest = {}
+    for i, value in ipairs(readFactors(state) or {}) do
+        harvest[FHRisk.FACTOR_NAMES[i]] = value
+    end
+    local weedState, weeds = tonumber(state.weedState), 0
+    if weedState == nil then
+        weeds = neglectOf(harvest.weed)
+    elseif isGrownWeed(weedState) then
+        weeds = FHRisk.getWeedFactor(state)
+    end
+    local pf = nil
+    if usesPrecisionFarming() then
+        pf = FHPrecisionFarming.getPointData(x, z, snapshot.fruitName)
+        if pf == nil then
+            return nil
+        end
+    end
+    return toWork(entry, harvest, weeds, pf, FHWaterSoil.getPointState(x, z))
+end
+
+local function findSpots(threat, snapshot, entry)
+    local points, counts, state = {}, {}, FieldState.new()
+    for _, point in ipairs(FHUtil.getSamplePoints(snapshot.field, FHRisk.SPOT_SAMPLES, true)) do
+        local work = FHRisk.getPointWork(snapshot, entry, point.x, point.z, state)
+        if work ~= nil then
+            points[#points + 1] = {x = point.x, z = point.z, work = work}
+            for name in pairs(FHRisk.SPOT_MIN_SHARE) do
+                counts[name] = (counts[name] or 0) + ((work[name] or 0) > 0 and 1 or 0)
+            end
+        end
+    end
+    if #points < FHRisk.FACTOR_MIN_SAMPLES then
+        return nil
+    end
+
+    local lowest = math.huge
+    for _, point in ipairs(points) do
+        for name, share in pairs(FHRisk.SPOT_MIN_SHARE) do
+            if point.work[name] ~= nil and counts[name] < #points * share then
+                point.work[name] = 0
+            end
+        end
+        point.risk = FHRisk.getThreatMultiplier(threat, snapshot, entry, point.work)
+        lowest = math.min(lowest, point.risk)
+    end
+
+    local spots = {}
+    for _, point in ipairs(points) do
+        local excess = point.risk / lowest - 1
+        if excess >= FHRisk.SPOT_MIN_EXCESS then
+            spots[#spots + 1] = {x = point.x, z = point.z, weight = excess}
+        end
+    end
+    return #spots > 0 and spots or nil
+end
+
+-- Places {x, z, weight} where the risk of the threat is higher than on the
+-- best part of the field, because of what is wrong right there; nil = the
+-- field is the same everywhere or cannot be read, the threat starts anywhere.
+-- This changes only the place of an outbreak, never the risk of the field.
+function FHRisk.getOutbreakSpots(threat, snapshot, entry)
+    if threat == nil or snapshot == nil or snapshot.field == nil or not snapshot.isActiveCrop or FieldState == nil or FieldState.new == nil then
+        return nil
+    end
+    local started = getTimeSec ~= nil and getTimeSec() or 0
+    local ok, spots = pcall(findSpots, threat, snapshot, entry)
+    if not ok then
+        FHUtil.trace("outbreak of %s starts anywhere: %s", threat.key, tostring(spots))
+        return nil
+    end
+    FHUtil.trace("outbreak of %s: %d places with more risk, read in %.1f ms", threat.key, spots ~= nil and #spots or 0,
+        ((getTimeSec ~= nil and getTimeSec() or 0) - started) * 1000)
+    return spots
+end
+
+-- One of the places, with a chance in proportion to its weight.
+function FHRisk.pickSpot(spots)
+    local total = 0
+    for _, spot in ipairs(spots) do
+        total = total + (spot.weight or 1)
+    end
+    local roll = math.random() * total
+    for _, spot in ipairs(spots) do
+        roll = roll - (spot.weight or 1)
+        if roll <= 0 then
+            return spot
+        end
+    end
+    return spots[#spots]
+end
+
+-- Diseases that wet soil helps: those that live in it or need it wet.
+local function likesWetSoil(threat)
+    return threat.category == "disease" and (threat.soilborne or (threat.weatherProfile ~= nil and threat.weatherProfile.wet >= 1)) or false
 end
 
 -- Risk multiplier of one threat on a field and the factors that raise it.
@@ -520,6 +637,21 @@ function FHRisk.getThreatMultiplier(threat, snapshot, entry, work)
         apply("lightSoil", 1.2)
     elseif work.soilTypeIndex == 4 and threat.soilborne then
         apply("heavySoil", 1.2)
+    end
+
+    -- Water, compaction and roots (Realistic Water & Soil Management). Mild
+    -- weights: wet and dry soil count in the weather as well.
+    if work.waterlogged ~= nil and likesWetSoil(threat) then
+        apply("waterlogged", 1 + work.waterlogged * (threat.soilborne and 0.5 or 0.3))
+    end
+    if work.compaction ~= nil and isDisease then
+        apply("compaction", 1 + work.compaction * (threat.soilborne and 0.5 or 0.1))
+    end
+    if work.drought ~= nil and threat.weatherProfile ~= nil and threat.weatherProfile.wet < 0 then
+        apply("drought", 1 + work.drought * 0.3)
+    end
+    if work.weakRoots ~= nil then
+        apply("weakRoots", 1 + work.weakRoots * 0.2)
     end
 
     -- Soil work.

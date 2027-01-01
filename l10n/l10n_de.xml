@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Gering" />
         <text name="fh_map_medium" text="Mittel" />
         <text name="fh_map_high" text="Stark" />
-        <text name="fh_map_diseaseLabel" text="Krankheit:" />
-        <text name="fh_map_pestLabel" text="Schädlinge:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Krankheitsschutz:" />
-        <text name="fh_map_pestProtectionLabel" text="Schädlingsschutz:" />
-        <text name="fh_map_protectedUntilHarvest" text="aktiv" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – Pflanzenschutz-Ebene auf der Minikarte" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Ruhiger Start" />
         <text name="fh_setting_gracePeriod_desc" text="Keine neuen Krankheiten oder Schädlinge in den ersten Spieljahren, damit du deinen Betrieb erst aufbauen kannst. Erstes Jahr und Erste zwei Jahre zählen nach dem Jahr im Spielkalender, in einem älteren Spielstand kann der ruhige Start also schon vorbei sein. Befall, der schon auf deinen Feldern ist, entwickelt sich normal. Aus: Befall kann von Anfang an auftreten." />
         <text name="fh_setting_precisionFarming" text="Daten von Precision Farming" />
-        <text name="fh_setting_precisionFarming_desc" text="Ob die Stickstoff-, pH- und Bodenkarten von Precision Farming das Befallsrisiko verändern. Aus: Der Mod nutzt stattdessen die Grunddaten des Feldes aus dem Spiel, wie ohne Precision Farming. Ohne Precision Farming ändert diese Einstellung nichts." />
+        <text name="fh_setting_precisionFarming_desc" text="Ob die Stickstoff-, pH- und Bodenkarten von Precision Farming das Befallsrisiko verändern. Aus: Der Mod nutzt stattdessen die Grunddaten des Feldes aus dem Spiel, wie ohne Precision Farming." />
         <text name="fh_setting_aiSprayNeeded" text="KI spritzt nur, wo nötig" />
         <text name="fh_setting_aiSprayNeeded_desc" text="An: KI-Helfer mit Fungizid oder Insektizid spritzen nur wachsende Kulturen auf noch nicht geschützten Feldern und Stellen mit Befall, der Rest gilt als erledigt, das spart Mittel. Aus: Sie spritzen das ganze Feld, wie mit jeder anderen Flüssigkeit." />
         <text name="fh_setting_preSowingSpray" text="Spritzen vor der Aussaat" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Ob die Feldinfo das Krankheits- und Schädlingsrisiko des Feldes und seine Hauptursache zeigt. Aus: Nur Befall und Schutz werden gezeigt, die Feldinfo bleibt kürzer." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Gesamter Mod" />
-        <text name="fh_setting_enabled_desc" text="Schaltet Field Health ein oder aus. Aus: Es entstehen keine neuen Krankheiten oder Schädlinge, bestehender Befall entwickelt sich nicht weiter und zerstört keine Kulturen mehr, Feldinfo, Feldangaben auf der Karte und Minikarte zeigen nichts vom Mod, und KI-Helfer spritzen wie ohne ihn. Die Daten deiner Felder bleiben erhalten, nach dem Einschalten geht alles weiter." />
+        <text name="fh_setting_enabled_desc" text="Schaltet Field Health ein oder aus. Aus: Es entstehen keine neuen Krankheiten oder Schädlinge, bestehender Befall entwickelt sich nicht weiter und zerstört keine Kulturen mehr, Feldinfo und Minikarte zeigen nichts vom Mod, und KI-Helfer spritzen wie ohne ihn. Die Daten deiner Felder bleiben erhalten, nach dem Einschalten geht alles weiter." />
         <text name="fh_setting_diseaseChance" text="Krankheitschance pro Saison" />
         <text name="fh_setting_diseaseChance_desc" text="Grundwahrscheinlichkeit, dass ein normal bewirtschaftetes Feld in einer Saison (von der Aussaat bis zur Ernte) erkrankt. Sie ist nur ein Ausgangswert: Gute Bewirtschaftung (Mist, Zwischenfrüchte, Fruchtfolge, passender pH-Wert und Stickstoff) senkt sie, Vernachlässigung (keine Düngung, Monokultur, kein Pflügen, saurer Boden) vervielfacht sie. Wer Fungizid spritzt, bevor eine Krankheit auftritt, senkt sie bis zur Ernte auf null. 0 % schaltet Krankheiten ab." />
         <text name="fh_setting_pestChance" text="Schädlingschance pro Saison" />
@@ -299,7 +294,7 @@ Der Mod ist realistisch, aber nachsichtig für entspanntes Spielen: Befall erfas
         <text name="fh_help_intro_06" text="Standardwerte. Der Admin kann jeden davon in den Einstellungen ändern (letzte Spalte)." />
         <text name="fh_help_intro_08" text="Wo du deine Felder prüfst" />
         <text name="fh_help_intro_09" text="– Das Fenster „Krankheiten und Schädlinge“ unten rechts (wenn du auf einem Feld bist): Befall mit Stärke, Risiko und seine Hauptursache, Schutz des Feldes, zerstörter Bestand.
-– Karte (ESC &gt; Karte &gt; Pflanzenschutz): sechs Ebenen – Schutz, Krankheiten, Schädlinge, Krankheitsarten, Schädlingsarten und Feldübersicht.
+– Karte (ESC &gt; Karte &gt; Pflanzenschutz): fünf Ebenen – Schutz, Krankheiten, Schädlinge, Krankheitsarten und Schädlingsarten.
 – Minikarte: Ebene mit Alt links + \ umschalten.
 – Meldungen: über neuen Befall, über das starke Stadium, über Befall, der von einem Nachbarfeld übergegriffen hat, und über das Ende des Schutzes, wenn eine Spritzung nicht bis zur Ernte wirkt. Sie erscheinen im Fenster unten am Bildschirm und bleiben, bis du sie mit der linken Maustaste schließt.
 Eine kranke Kultur sieht im Spiel normal aus, deshalb siehst du Befall nur an diesen Stellen und nicht an den Pflanzen. Kurze Tipps unten am Bildschirm führen dich Schritt für Schritt hindurch (du kannst sie in den Einstellungen ausschalten)." />
@@ -371,7 +366,7 @@ Befall tritt nicht an einem zufälligen Tag auf. Jeden Tag berechnet der Mod den
 – Zerstörter Bestand: wie viel Bestand das starke Stadium in dieser Saison zerstört hat (Fläche und Anteil des Feldes).
 Jeder Spieler wählt in den Einstellungen („Größe der Feldanzeige“), ob das Fenster vollständig, kurz (nur Befall und Schutz) oder aus ist." />
         <text name="fh_help_map_03" text="Karte" />
-        <text name="fh_help_map_04" text="Wähle unter ESC &gt; Karte die Seite „Pflanzenschutz“. Unter ihrem Titel schaltet eine zweite Auswahl mit Pfeilen zwischen sechs Ebenen um. Ein Klick auf einen Legendeneintrag blendet ihn auf der Karte aus. Angezeigt werden nur Felder deines Betriebs mit wachsender Kultur. Klicke auf ein Grundstück, um Befall und Schutz seiner Felder zu sehen. Felder mit einer Kultur, die keinen Befall bekommen kann (z. B. Wiesen, Gras und Zwischenfrüchte oder eine in den Einstellungen ausgeschaltete Kultur), werden nicht angezeigt, und auf einem Feld mit mehreren Kulturen siehst du nur den Teil mit der Kultur der Saison. Die Ebene „Feldübersicht“ zeigt jedes Feld in einer Farbe und listet deine Felder unter der Legende auf, die dringendsten zuerst. Ein Klick auf ein Feld in dieser Liste bewegt die Karte dorthin." />
+        <text name="fh_help_map_04" text="Wähle unter ESC &gt; Karte die Seite „Pflanzenschutz“. Unter ihrem Titel schaltet eine zweite Auswahl mit Pfeilen zwischen fünf Ebenen um. Ein Klick auf einen Legendeneintrag blendet ihn auf der Karte aus. Angezeigt werden nur Felder deines Betriebs mit wachsender Kultur. Felder mit einer Kultur, die keinen Befall bekommen kann (z. B. Wiesen, Gras und Zwischenfrüchte oder eine in den Einstellungen ausgeschaltete Kultur), werden nicht angezeigt, und auf einem Feld mit mehreren Kulturen siehst du nur den Teil mit der Kultur der Saison." />
         <text name="fh_help_map_06" text="Farben der Befallsarten" />
         <text name="fh_help_map_08" text="Minikarte" />
         <text name="fh_help_map_09" text="Alt links + \ schaltet die Ebene der Minikarte um: Schutz, Krankheiten, Schädlinge und keine Ebene. Die Tasten kannst du während des Spiels unter ESC &gt; Einstellungen &gt; Steuerung ändern, Eintrag „Field Health – Pflanzenschutz-Ebene auf der Minikarte“ (das Hauptmenü zeigt keine Mod-Tasten, weil Mods erst mit dem Spielstand geladen werden). Wenn du in einem laufenden Traktor mit einer Spritze voll Fungizid oder Insektizid sitzt und die Minikarten-Ebene aus ist, schaltet sich die Schutz-Ebene von selbst ein und geht einige Sekunden nach dem Abstellen des Motors oder dem Aussteigen wieder aus. Drückst du in der Zeit die Taste, bleibt deine Wahl. Jeder Tastendruck zeigt den Namen der Ebene auf dem Bildschirm. Jeder Spieler kann dieses automatische Einschalten in den Einstellungen abstellen („Automatische Ebene auf der Minikarte“)." />
@@ -379,7 +374,7 @@ Jeder Spieler wählt in den Einstellungen („Größe der Feldanzeige“), ob da
         <text name="fh_help_pf_01" text="Mit Precision Farming arbeitet Field Health als dessen Erweiterung und nutzt seine Bodenkarten. Statt der Düngung allgemein zählt der Stickstoff im Vergleich zum Sollwert und statt der Kalkung allgemein der pH-Wert des Bodens." />
         <text name="fh_help_pf_03" text="Der beste Schutz ist dieselbe Arbeit, die du für den Ertrag machst: Düngen auf den Sollwert, Kalken auf den optimalen pH-Wert und Zwischenfrüchte. Der Konsolenbefehl fhPrecisionFarming schreibt ins Log, wie der Mod die Daten von Precision Farming liest." />
         <text name="fh_help_settings" text="Einstellungen" />
-        <text name="fh_help_settings_01" text="Die Mod-Einstellungen findest du unter ESC &gt; Einstellungen in einem eigenen Reiter „Field Health“, der in Abschnitte gegliedert ist. Sie werden mit dem Spielstand gespeichert. Jeder Spieler sieht sie, im Mehrspielermodus kann sie aber nur der Admin ändern (auf einem dedizierten Server melde dich zuerst als Admin an). Fahre mit der Maus über eine Option, um ihre Beschreibung zu sehen. „Schwierigkeitsgrad“ oben im Reiter stellt acht Optionen auf einmal ein (Tabelle unten), und „Benutzerdefiniert“ heißt, dass eine davon einen anderen Wert hat. Der Abschnitt „Kulturen“ schaltet den Befall einzelner Kulturen der Karte aus. Der Abschnitt „Einstellungen des Spielers“ gilt für jeden Spieler einzeln und wird nicht im Spielstand gespeichert: Er schaltet die kurzen Tipps unten am Bildschirm ein oder aus, legt fest, wie oft sie kommen, und startet sie auf Wunsch neu. Außerdem regelt er die Größe der Feldanzeige und die automatische Ebene der Minikarte. Dort wählst du auch, wie Meldungen über Befall erscheinen: im Fenster unten am Bildschirm, als kleine Meldung des Spiels oder gar nicht. Tipps und Meldungen im Fenster schließt du mit der linken Maustaste." />
+        <text name="fh_help_settings_01" text="Die Mod-Einstellungen findest du unter ESC &gt; Einstellungen in einem eigenen Reiter „Field Health“, der in Abschnitte gegliedert ist. Sie werden mit dem Spielstand gespeichert. Jeder Spieler sieht sie, im Mehrspielermodus kann sie aber nur der Admin ändern (auf einem dedizierten Server melde dich zuerst als Admin an). Fahre mit der Maus über eine Option, um ihre Beschreibung zu sehen. „Schwierigkeitsgrad“ oben im Reiter stellt acht Optionen auf einmal ein (Tabelle unten), und „Benutzerdefiniert“ heißt, dass eine davon einen anderen Wert hat. Realistisch belohnt gute Bewirtschaftung und rechtzeitiges Spritzen, Brutal verzeiht keine Fehler: Beide stellen auch den Einfluss von Bewirtschaftung und Wetter, die Wirkungsdauer der Spritzung, den Befall von Klee und Luzerne und einige weitere Optionen ein. Kehrst du zu einer Casual-Stufe zurück, werden auch diese Optionen zurückgestellt. Der Abschnitt „Zusammenarbeit mit Mods“ erscheint nur, wenn ein Mod aktiv ist, mit dem Field Health zusammenarbeitet, und schaltet diese Zusammenarbeit auf Wunsch aus. Der Abschnitt „Kulturen“ schaltet den Befall einzelner Kulturen der Karte aus. Der Abschnitt „Einstellungen des Spielers“ gilt für jeden Spieler einzeln und wird nicht im Spielstand gespeichert: Er schaltet die kurzen Tipps unten am Bildschirm ein oder aus, legt fest, wie oft sie kommen, und startet sie auf Wunsch neu. Außerdem regelt er die Größe der Feldanzeige und die automatische Ebene der Minikarte. Dort wählst du auch, wie Meldungen über Befall erscheinen: im Fenster unten am Bildschirm, als kleine Meldung des Spiels oder gar nicht. Tipps und Meldungen im Fenster schließt du mit der linken Maustaste." />
         <text name="fh_help_tips" text="Tipps" />
         <text name="fh_help_tips_01" text="Ein Plan für gesunde Felder" />
         <text name="fh_help_tips_02" text="1. Dünge nach Bedarf, kalke und säe nicht zwei Jahre hintereinander dieselbe Kultur. Säe zwischen den Hauptkulturen eine Zwischenfrucht.
@@ -511,10 +506,10 @@ Der Tippverlauf jedes Spielers liegt in seinem Spielprofil (modSettings/FS25_Fie
         <text name="fh_hud_damage" text="Zerstörter Bestand" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Schwierigkeitsgrad" />
-        <text name="fh_setting_difficulty_desc" text="Stellt mehrere der Optionen unten auf einmal ein: den ruhigen Start, die Krankheits- und Schädlingschance, Entwicklung und Ausdehnung des Befalls, das Übergreifen auf Nachbarfelder, die Schäden am Bestand und die Abdeckung für vollen Schutz. Alle anderen Einstellungen bleiben, wie sie sind. Jede dieser Optionen kannst du danach einzeln ändern, dann steht hier Benutzerdefiniert." />
-        <text name="fh_set_diffEasy" text="Leicht" />
-        <text name="fh_set_diffNormal" text="Normal" />
-        <text name="fh_set_diffHard" text="Schwer" />
+        <text name="fh_setting_difficulty_desc" text="Stellt mehrere der Optionen unten auf einmal ein: den ruhigen Start, die Krankheits- und Schädlingschance, Entwicklung und Ausdehnung des Befalls, das Übergreifen auf Nachbarfelder, die Schäden am Bestand und die Abdeckung für vollen Schutz. Realistisch belohnt gute Bewirtschaftung und rechtzeitiges Spritzen, Brutal verzeiht keine Fehler: Beide stellen auch den Einfluss von Bewirtschaftung und Wetter, die Wirkungsdauer der Spritzung, den Befall von Klee und Luzerne und einige weitere Optionen ein. Kehrst du zu einer Casual-Stufe zurück, werden auch diese Optionen zurückgestellt. Alle anderen Einstellungen bleiben, wie sie sind. Jede dieser Optionen kannst du danach einzeln ändern, dann steht hier Benutzerdefiniert." />
+        <text name="fh_set_diffEasy" text="Leicht (Casual)" />
+        <text name="fh_set_diffNormal" text="Normal (Casual)" />
+        <text name="fh_set_diffHard" text="Schwer (Casual)" />
         <text name="fh_set_diffCustom" text="Benutzerdefiniert" />
         <text name="fh_setting_ownFields" text="Von Spielern angelegte Felder" />
         <text name="fh_setting_ownFields_desc" text="Ob Felder, die Spieler abseits der Felder der Karte neu angelegt haben, von Krankheiten und Schädlingen befallen werden können. Ein solches Feld bekommt die Nummer des Grundstücks, auf dem es liegt (mit einem Buchstaben, wenn dort mehrere Felder sind), und seine Saison zählt ab dem Tag, an dem der Mod es findet. Aus: Bestände außerhalb der Felder der Karte bleiben gesund." />
@@ -527,14 +522,22 @@ Der Tippverlauf jedes Spielers liegt in seinem Spielprofil (modSettings/FS25_Fie
         <text name="fh_alert_title_expired" text="Schutz abgelaufen" />
         <text name="fh_alert_expiredDisease" text="Feld %s (%s): Der Schutz vor Krankheiten ist abgelaufen. Erneut spritzen: %s." />
         <text name="fh_alert_expiredPest" text="Feld %s (%s): Der Schutz vor Schädlingen ist abgelaufen. Erneut spritzen: %s." />
-        <text name="fh_map_layerFields" text="Feldübersicht" />
-        <text name="fh_map_fieldThreat" text="Befall" />
-        <text name="fh_map_fieldUnprotected" text="Nicht voll geschützt" />
-        <text name="fh_map_fieldFine" text="Alles in Ordnung" />
-        <text name="fh_tip_overview_title" text="Alle Felder in einer Liste" />
-        <text name="fh_tip_overview" text="Bei vielen Feldern verliert man leicht den Überblick, deshalb hat die Kartenseite %s eine Ebene namens %s. Dort hat jedes Feld eine Farbe: Rot steht für Befall, Gelb für fehlenden vollen Schutz und Grün für ein Feld, das gerade nichts braucht. Unter der Legende stehen deine Felder mit ihrem Befall, die dringendsten zuerst. Klicke auf ein Feld in der Liste, und die Karte springt dorthin." />
         <text name="fh_tip_ownField_title" text="Dein eigenes Feld" />
         <text name="fh_tip_ownField" text="Field Health hat ein neu angelegtes Feld gefunden und ihm die Nummer %s gegeben, nach dem Grundstück, auf dem es liegt. Ab jetzt verhält es sich wie jedes andere Feld: Es kann Krankheiten und Schädlinge bekommen, hat seinen eigenen Schutz und ist auf der Karte und in Meldungen zu sehen. Seine Saison beginnt heute, was vorher war, zählt also nicht gegen das Feld. In den Einstellungen des Mods lassen sich solche Felder abschalten." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="Staunässe" />
+        <text name="fh_cause_compaction" text="verdichteter Boden" />
+        <text name="fh_cause_drought" text="Trockenheit" />
+        <text name="fh_cause_weakRoots" text="schwache Wurzeln" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Realistisch" />
+        <text name="fh_set_diffBrutal" text="Brutal" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Zusammenarbeit mit Mods" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Ob Field Health mit Realistic Water &amp; Soil Management zusammenarbeitet: Bodenwasser, Staunässe, verdichteter Boden, Trockenheit und schwache Wurzeln verändern das Risiko und die Stellen, an denen Befall beginnt, und der andere Mod erfährt von zerstörten Beständen. Aus: Beide Mods arbeiten für sich." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Ob die Ebenen von Field Health Seiten der Minikarte von MiniMap Plus sind. Aus: Du wechselst sie nur mit ihrer eigenen Taste. Gilt nur für dich und wird nicht im Spielstand gespeichert." />
 
 
 

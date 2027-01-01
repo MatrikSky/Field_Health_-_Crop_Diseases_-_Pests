@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Low" />
         <text name="fh_map_medium" text="Medium" />
         <text name="fh_map_high" text="Severe" />
-        <text name="fh_map_diseaseLabel" text="Disease:" />
-        <text name="fh_map_pestLabel" text="Pests:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Disease protection:" />
-        <text name="fh_map_pestProtectionLabel" text="Pest protection:" />
-        <text name="fh_map_protectedUntilHarvest" text="active" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – crop protection layer on the minimap" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Calm start" />
         <text name="fh_setting_gracePeriod_desc" text="No new diseases or pests in the first years of the game, so you can get your farm going first. First year and First two years count by the year in the game calendar, so in an older savegame the calm start may already be over. Threats already on your fields develop as usual. Off: threats can appear from the start." />
         <text name="fh_setting_precisionFarming" text="Precision Farming data" />
-        <text name="fh_setting_precisionFarming_desc" text="Whether the nitrogen, pH and soil maps of Precision Farming change the risk of threats. Off: the mod uses the basic field data of the game instead, as without Precision Farming. Without Precision Farming this setting changes nothing." />
+        <text name="fh_setting_precisionFarming_desc" text="Whether the nitrogen, pH and soil maps of Precision Farming change the risk of threats. Off: the mod uses the basic field data of the game instead, as without Precision Farming." />
         <text name="fh_setting_aiSprayNeeded" text="AI sprays only where needed" />
         <text name="fh_setting_aiSprayNeeded_desc" text="On: AI helpers with fungicide or insecticide spray only growing crops of fields that are not protected yet and spots with threats, the rest counts as done, which saves product. Off: they spray the whole field, like with any other liquid." />
         <text name="fh_setting_preSowingSpray" text="Spraying before sowing" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Whether the field info box shows the disease and pest risk of the field and its main cause. Off: only threats and protection are shown, so the box stays shorter." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Whole mod" />
-        <text name="fh_setting_enabled_desc" text="Switches Field Health on or off. Off: no new diseases or pests appear, the existing ones stop developing and destroying crops, the field info box, the field details on the map and the minimap show nothing of the mod, and AI helpers spray like without it. The data of your fields is kept, so everything continues when you switch the mod on again." />
+        <text name="fh_setting_enabled_desc" text="Switches Field Health on or off. Off: no new diseases or pests appear, the existing ones stop developing and destroying crops, the field info box and the minimap show nothing of the mod, and AI helpers spray like without it. The data of your fields is kept, so everything continues when you switch the mod on again." />
         <text name="fh_setting_diseaseChance" text="Disease chance per season" />
         <text name="fh_setting_diseaseChance_desc" text="Base chance that a normally farmed field gets a disease during one season (from sowing to harvest). It is only a starting point: good farming (manure, catch crops, crop rotation, right pH and nitrogen) lowers it, neglect (no fertilizer, monoculture, no plowing, acidic soil) raises it several times. Spraying fungicide before a disease appears reduces it to zero until harvest. 0% turns diseases off." />
         <text name="fh_setting_pestChance" text="Pest chance per season" />
@@ -299,7 +294,7 @@ The mod is realistic but forgiving for casual play: a threat never covers the wh
         <text name="fh_help_intro_06" text="Default values. The admin can change each of them in the settings (last column)." />
         <text name="fh_help_intro_08" text="Where to check your fields" />
         <text name="fh_help_intro_09" text="– The “Diseases and pests” box at the bottom right (while you are on a field): threats with their severity, the risk and its main cause, the field's protection, destroyed crop.
-– Map (ESC &gt; Map &gt; Crop protection): six layers – protection, diseases, pests, disease types, pest types and an overview of your fields.
+– Map (ESC &gt; Map &gt; Crop protection): five layers – protection, diseases, pests, disease types and pest types.
 – Minimap: switch the layer with Left Alt + \.
 – Notifications: about a new threat, about the severe stage, about a threat that came from a neighbouring field and about the end of the protection when spraying does not last until the harvest. They appear in the panel at the bottom of the screen and stay until you close them with the left mouse button.
 A sick crop looks normal in the game, so you see threats only in these places, not on the plants. Short tips at the bottom of the screen guide you through it step by step (you can turn them off in the settings)." />
@@ -371,7 +366,7 @@ A threat does not appear on a random day. Every day the mod works out the infect
 – Destroyed crop: how much crop the severe stage destroyed this season (area and share of the field).
 Each player chooses in the settings (“Size of the field box”) whether the box is full, short (only threats and protection) or off." />
         <text name="fh_help_map_03" text="Map" />
-        <text name="fh_help_map_04" text="In ESC &gt; Map choose the page “Crop protection”. Below its title a second selector with arrows switches between six layers. Clicking a legend entry hides it on the map. Only fields of your farm with a growing crop are shown. Click a farmland to see the threats and the protection of its fields. Fields with a crop that cannot get threats (e.g. meadows, grass and catch crops, or a crop switched off in the settings) are not shown, and on a field split into several crops only the part with the season's crop is shown. The layer “Field overview” shows every field in one colour and lists your fields below the legend, the most urgent ones first. A click on a field in that list moves the map to it." />
+        <text name="fh_help_map_04" text="In ESC &gt; Map choose the page “Crop protection”. Below its title a second selector with arrows switches between five layers. Clicking a legend entry hides it on the map. Only fields of your farm with a growing crop are shown. Fields with a crop that cannot get threats (e.g. meadows, grass and catch crops, or a crop switched off in the settings) are not shown, and on a field split into several crops only the part with the season's crop is shown." />
         <text name="fh_help_map_06" text="Colours of the threat types" />
         <text name="fh_help_map_08" text="Minimap" />
         <text name="fh_help_map_09" text="Left Alt + \ switches the minimap layer: protection, diseases, pests and no layer. You can change the keys during the game in ESC &gt; Settings &gt; Controls, entry “Field Health – crop protection layer on the minimap” (the main menu does not list mod keys, because mods are loaded with the savegame). When you sit in a running tractor with a sprayer of fungicide or insecticide while the minimap layer is off, the protection layer turns on by itself and goes off a few seconds after you stop the motor or leave the tractor. If you press the key in the meantime, your choice stays. Each press of the key shows the name of the layer on the screen. Each player can turn this automatic switching off in the settings (“Automatic minimap layer”)." />
@@ -379,7 +374,7 @@ Each player chooses in the settings (“Size of the field box”) whether the bo
         <text name="fh_help_pf_01" text="With Precision Farming, Field Health works as its extension and uses its soil maps. Instead of fertilizing in general the nitrogen compared with the target counts, and instead of liming in general the soil pH." />
         <text name="fh_help_pf_03" text="The best protection is the same work you do for the yield: fertilizing to the target, liming to the optimal pH and catch crops. The console command fhPrecisionFarming writes to the log how the mod reads Precision Farming data." />
         <text name="fh_help_settings" text="Settings" />
-        <text name="fh_help_settings_01" text="You find the mod settings in ESC &gt; Settings, in a tab of their own called “Field Health”, divided into sections. They are saved with the savegame. Every player can see them, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Move over an option to see its description. “Difficulty level” at the top of the tab sets eight options at once (table below), and “Custom” means that one of them has another value. The “Crops” section switches off threats for chosen crops of the map. The “Player settings” section is separate for every player and is not stored in the savegame: it turns the short tips at the bottom of the screen on or off, sets how often they come and lets you start them over, and it also sets the size of the field box and the automatic minimap layer. There you also choose how alerts about threats are shown: in the panel at the bottom of the screen, as a small game notification, or off. You close tips and alerts in the panel with the left mouse button." />
+        <text name="fh_help_settings_01" text="You find the mod settings in ESC &gt; Settings, in a tab of their own called “Field Health”, divided into sections. They are saved with the savegame. Every player can see them, but in multiplayer only the admin can change them (on a dedicated server, log in as admin first). Move over an option to see its description. “Difficulty level” at the top of the tab sets eight options at once (table below), and “Custom” means that one of them has another value. Realistic rewards good farming and spraying in time, and Brutal forgives no mistakes: both also set the influence of farming and weather, how long a spray works, threats on clover and alfalfa and a few other options. When you go back to a Casual level, these options go back too. The “Cooperation with mods” section appears only while a mod that Field Health works with is active, and lets you switch that cooperation off. The “Crops” section switches off threats for chosen crops of the map. The “Player settings” section is separate for every player and is not stored in the savegame: it turns the short tips at the bottom of the screen on or off, sets how often they come and lets you start them over, and it also sets the size of the field box and the automatic minimap layer. There you also choose how alerts about threats are shown: in the panel at the bottom of the screen, as a small game notification, or off. You close tips and alerts in the panel with the left mouse button." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="A plan for healthy fields" />
         <text name="fh_help_tips_02" text="1. Fertilize as needed, lime and do not sow the same crop two years in a row. Sow a catch crop between main crops.
@@ -511,10 +506,10 @@ Each player's tip history is kept in their game profile (modSettings/FS25_FieldH
         <text name="fh_hud_damage" text="Destroyed crop" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Difficulty level" />
-        <text name="fh_setting_difficulty_desc" text="Sets several of the options below at once: the calm start, the chance of diseases and pests, how fast threats progress and how far they spread, the spread to neighbouring fields, the crop damage and the coverage for full protection. All other settings stay as they are. You can still change each of these options on its own, and this setting then shows Custom." />
-        <text name="fh_set_diffEasy" text="Easy" />
-        <text name="fh_set_diffNormal" text="Normal" />
-        <text name="fh_set_diffHard" text="Hard" />
+        <text name="fh_setting_difficulty_desc" text="Sets several of the options below at once: the calm start, the chance of diseases and pests, how fast threats progress and how far they spread, the spread to neighbouring fields, the crop damage and the coverage for full protection. Realistic rewards good farming and spraying in time, and Brutal forgives no mistakes: both also set the influence of farming and weather, how long a spray works, threats on clover and alfalfa and a few other options. When you go back to a Casual level, these options go back too. All other settings stay as they are. You can still change each of these options on its own, and this setting then shows Custom." />
+        <text name="fh_set_diffEasy" text="Easy (Casual)" />
+        <text name="fh_set_diffNormal" text="Normal (Casual)" />
+        <text name="fh_set_diffHard" text="Hard (Casual)" />
         <text name="fh_set_diffCustom" text="Custom" />
         <text name="fh_setting_ownFields" text="Fields made by players" />
         <text name="fh_setting_ownFields_desc" text="Whether fields that players made from scratch, away from the fields of the map, can get diseases and pests. Such a field gets the number of the farmland it lies on (with a letter when there are more fields on it), and its season counts from the day the mod finds it. When switched off, crops outside the fields of the map stay healthy." />
@@ -527,14 +522,22 @@ Each player's tip history is kept in their game profile (modSettings/FS25_FieldH
         <text name="fh_alert_title_expired" text="Protection ended" />
         <text name="fh_alert_expiredDisease" text="Field %s (%s): the protection against diseases has ended. Spray again: %s." />
         <text name="fh_alert_expiredPest" text="Field %s (%s): the protection against pests has ended. Spray again: %s." />
-        <text name="fh_map_layerFields" text="Field overview" />
-        <text name="fh_map_fieldThreat" text="Threat" />
-        <text name="fh_map_fieldUnprotected" text="Not fully protected" />
-        <text name="fh_map_fieldFine" text="All fine" />
-        <text name="fh_tip_overview_title" text="All your fields in one list" />
-        <text name="fh_tip_overview" text="With many fields it is easy to lose track, so the %s map page has a layer called %s. There every field has one colour: red for a threat, yellow for a field without full protection and green for one that needs nothing right now. Below the legend you find your fields with their threats, the most urgent ones first. Click a field on the list and the map moves to it." />
         <text name="fh_tip_ownField_title" text="A field of your own" />
         <text name="fh_tip_ownField" text="Field Health found a field that was made from scratch and gave it the number %s, after the farmland it lies on. From now on it works like every other field: it can get diseases and pests, it has its own protection, and you see it on the map and in notifications. Its season starts today, so nothing from the past counts against it. Such fields can be switched off in the settings of the mod." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="waterlogged soil" />
+        <text name="fh_cause_compaction" text="compacted soil" />
+        <text name="fh_cause_drought" text="drought" />
+        <text name="fh_cause_weakRoots" text="weak roots" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Realistic" />
+        <text name="fh_set_diffBrutal" text="Brutal" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Cooperation with mods" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Whether Field Health works together with Realistic Water &amp; Soil Management: soil water, waterlogged and compacted soil, drought and weak roots change the risk and the places where threats start, and that mod is told about destroyed crop. Off: both mods work on their own." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Whether the layers of Field Health are pages of the minimap of MiniMap Plus. Off: you change them only with their own key. It applies to you only and is not stored in the savegame." />
 
 
 

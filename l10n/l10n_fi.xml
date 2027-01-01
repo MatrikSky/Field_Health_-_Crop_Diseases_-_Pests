@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Lievä" />
         <text name="fh_map_medium" text="Kohtalainen" />
         <text name="fh_map_high" text="Vakava" />
-        <text name="fh_map_diseaseLabel" text="Tauti:" />
-        <text name="fh_map_pestLabel" text="Tuholaiset:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Tautisuojaus:" />
-        <text name="fh_map_pestProtectionLabel" text="Tuholaissuojaus:" />
-        <text name="fh_map_protectedUntilHarvest" text="voimassa" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – kasvinsuojelutaso minikartalla" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Rauhallinen alku" />
         <text name="fh_setting_gracePeriod_desc" text="Pelin ensimmäisinä vuosina ei tule uusia tauteja eikä tuholaisia, joten voit ensin saada tilasi käyntiin. Ensimmäinen vuosi ja Kaksi ensimmäistä vuotta lasketaan pelin kalenterin vuoden mukaan, joten vanhemmassa tallennuksessa rauhallinen alku voi olla jo ohi. Pelloillasi jo olevat uhat kehittyvät tavalliseen tapaan. Pois: uhkia voi tulla heti alusta." />
         <text name="fh_setting_precisionFarming" text="Täsmäviljelyn tiedot" />
-        <text name="fh_setting_precisionFarming_desc" text="Muuttavatko Täsmäviljelyn typpi-, pH- ja maaperäkartat uhkien riskiä. Pois: modi käyttää niiden sijaan pelin pellon perustietoja, kuten ilman Täsmäviljelyä. Ilman Täsmäviljelyä tämä asetus ei muuta mitään." />
+        <text name="fh_setting_precisionFarming_desc" text="Muuttavatko Täsmäviljelyn typpi-, pH- ja maaperäkartat uhkien riskiä. Pois: modi käyttää niiden sijaan pelin pellon perustietoja, kuten ilman Täsmäviljelyä." />
         <text name="fh_setting_aiSprayNeeded" text="AI ruiskuttaa vain tarvittaessa" />
         <text name="fh_setting_aiSprayNeeded_desc" text="Päällä: fungisidia tai insektisidiä levittävät AI-työntekijät ruiskuttavat vain vielä suojaamattomien peltojen kasvavan kasvuston ja uhkien kohdat, loput lasketaan tehdyksi, mikä säästää ainetta. Pois: ne ruiskuttavat koko pellon kuten minkä tahansa muun nesteen." />
         <text name="fh_setting_preSowingSpray" text="Ruiskutus ennen kylvöä" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Näyttävätkö peltotiedot pellon tauti- ja tuholaisriskin ja sen pääsyyn. Pois: näkyvät vain uhat ja suojaus, joten ruutu pysyy lyhyempänä." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Koko modi" />
-        <text name="fh_setting_enabled_desc" text="Kytkee Field Healthin päälle tai pois. Pois: uusia tauteja tai tuholaisia ei tule, nykyiset lakkaavat kehittymästä ja tuhoamasta kasvustoa, peltotiedot, pellon tiedot kartalla ja minikartta eivät näytä modista mitään, ja AI-työntekijät ruiskuttavat kuin ilman sitä. Peltojesi tiedot säilyvät, joten kaikki jatkuu, kun kytket modin taas päälle." />
+        <text name="fh_setting_enabled_desc" text="Kytkee Field Healthin päälle tai pois. Pois: uusia tauteja tai tuholaisia ei tule, nykyiset lakkaavat kehittymästä ja tuhoamasta kasvustoa, peltotiedot ja minikartta eivät näytä modista mitään, ja AI-työntekijät ruiskuttavat kuin ilman sitä. Peltojesi tiedot säilyvät, joten kaikki jatkuu, kun kytket modin taas päälle." />
         <text name="fh_setting_diseaseChance" text="Taudin todennäköisyys kaudessa" />
         <text name="fh_setting_diseaseChance_desc" text="Perustodennäköisyys sille, että tavallisesti hoidettu pelto saa taudin yhden kauden aikana (kylvöstä korjuuseen). Se on vain lähtökohta: hyvä hoito (lanta, kerääjäkasvit, viljelykierto, oikea pH ja typpi) laskee sitä, laiminlyönti (ei lannoitusta, monokulttuuri, ei kyntöä, hapan maa) nostaa sitä moninkertaiseksi. Fungisidin ruiskutus ennen taudin ilmaantumista laskee sen nollaan korjuuseen asti. 0 % poistaa taudit käytöstä." />
         <text name="fh_setting_pestChance" text="Tuholaisten todennäköisyys kaudessa" />
@@ -299,7 +294,7 @@ Modi on realistinen mutta anteeksiantava rennolle pelaamiselle: uhka ei koskaan 
         <text name="fh_help_intro_06" text="Oletusarvot. Ylläpitäjä voi muuttaa jokaista niistä asetuksissa (viimeinen sarake)." />
         <text name="fh_help_intro_08" text="Mistä tarkistat peltosi" />
         <text name="fh_help_intro_09" text="– Ruutu ”Taudit ja tuholaiset” oikeassa alakulmassa (kun olet pellolla): uhat asteineen, riski ja sen pääsyy, pellon suojaus, tuhoutunut kasvusto.
-– Kartta (ESC &gt; Kartta &gt; Kasvinsuojelu): kuusi tasoa – suojaus, taudit, tuholaiset, tautilajit, tuholaislajit ja peltojen yleiskuva.
+– Kartta (ESC &gt; Kartta &gt; Kasvinsuojelu): viisi tasoa – suojaus, taudit, tuholaiset, tautilajit ja tuholaislajit.
 – Minikartta: vaihda tasoa näppäimillä vasen Alt + \.
 – Ilmoitukset: uudesta uhasta, vakavasta asteesta, naapuripellolta tulleesta uhasta ja suojauksen päättymisestä, jos ruiskutus ei vaikuta sadonkorjuuseen asti. Ne näkyvät näytön alareunan paneelissa ja pysyvät, kunnes suljet ne hiiren vasemmalla painikkeella.
 Sairas kasvusto näyttää pelissä tavalliselta, joten uhat näet vain näistä paikoista etkä kasveista. Lyhyet vinkit näytön alareunassa opastavat sinua askel askeleelta (voit poistaa ne käytöstä asetuksissa)." />
@@ -371,7 +366,7 @@ Uhka ei ilmaannu satunnaisena päivänä. Joka päivä modi laskee pellon tartun
 – Tuhoutunut kasvusto: kuinka paljon kasvustoa vakava aste on tuhonnut tällä kaudella (pinta-ala ja osuus pellosta).
 Jokainen pelaaja valitsee asetuksissa (”Peltoruudun koko”), onko ruutu täysi, lyhyt (vain uhat ja suojaus) vai pois päältä." />
         <text name="fh_help_map_03" text="Kartta" />
-        <text name="fh_help_map_04" text="Valitse ESC &gt; Kartta -näkymässä sivu ”Kasvinsuojelu”. Sen otsikon alla toinen nuolilla varustettu valitsin vaihtaa kuuden tason välillä. Selitteen kohdan napsauttaminen piilottaa sen kartalta. Vain tilasi pellot, joilla kasvaa kasvusto, näytetään. Napsauta maa-aluetta nähdäksesi sen peltojen uhat ja suojauksen. Pellot, joiden kasvi ei voi saada uhkia (esim. niityt, nurmi ja kerääjäkasvit tai asetuksissa käytöstä poistettu kasvi), eivät näy, ja useaan kasviin jaetulla pellolla näkyy vain kauden kasvin osa. Taso ”Peltojen yleiskuva” näyttää jokaisen pellon yhdellä värillä ja luettelee peltosi selitteen alla, kiireellisimmät ensin. Kun napsautat peltoa luettelossa, kartta siirtyy sen kohdalle." />
+        <text name="fh_help_map_04" text="Valitse ESC &gt; Kartta -näkymässä sivu ”Kasvinsuojelu”. Sen otsikon alla toinen nuolilla varustettu valitsin vaihtaa viiden tason välillä. Selitteen kohdan napsauttaminen piilottaa sen kartalta. Vain tilasi pellot, joilla kasvaa kasvusto, näytetään. Pellot, joiden kasvi ei voi saada uhkia (esim. niityt, nurmi ja kerääjäkasvit tai asetuksissa käytöstä poistettu kasvi), eivät näy, ja useaan kasviin jaetulla pellolla näkyy vain kauden kasvin osa." />
         <text name="fh_help_map_06" text="Uhkalajien värit" />
         <text name="fh_help_map_08" text="Minikartta" />
         <text name="fh_help_map_09" text="Vasen Alt + \ vaihtaa minikartan tasoa: suojaus, taudit, tuholaiset ja ei tasoa. Voit muuttaa näppäimiä pelin aikana kohdassa ESC &gt; Asetukset &gt; Ohjaimet, kohta ”Field Health – kasvinsuojelutaso minikartalla” (päävalikko ei näytä modien näppäimiä, koska modit ladataan tallennuksen mukana). Kun istut käynnissä olevassa traktorissa, jossa on fungisidia tai insektisidia sisältävä ruisku, ja minikartan taso on pois päältä, suojaustaso kytkeytyy päälle itsestään ja katoaa muutama sekunti sen jälkeen, kun sammutat moottorin tai nouset traktorista. Jos painat näppäintä sillä välin, valintasi pysyy. Jokainen näppäimen painallus näyttää tason nimen näytöllä. Jokainen pelaaja voi poistaa tämän automaattisen kytkeytymisen asetuksista (”Automaattinen taso minikartalla”)." />
@@ -379,7 +374,7 @@ Jokainen pelaaja valitsee asetuksissa (”Peltoruudun koko”), onko ruutu täys
         <text name="fh_help_pf_01" text="Täsmäviljelyn kanssa Field Health toimii sen laajennuksena ja käyttää sen maaperäkarttoja. Yleisen lannoituksen sijaan lasketaan typpi tavoitteeseen verrattuna, ja yleisen kalkituksen sijaan maan pH." />
         <text name="fh_help_pf_03" text="Paras suoja on sama työ, jonka teet sadon eteen: lannoitus tavoitteeseen, kalkitus optimaaliseen pH:hon ja kerääjäkasvit. Konsolikomento fhPrecisionFarming kirjoittaa lokiin, miten modi lukee Täsmäviljelyn tietoja." />
         <text name="fh_help_settings" text="Asetukset" />
-        <text name="fh_help_settings_01" text="Modin asetukset löydät kohdasta ESC &gt; Asetukset, omalta ”Field Health” -välilehdeltä, joka on jaettu osioihin. Ne tallennetaan tallennuksen mukana. Jokainen pelaaja näkee ne, mutta moninpelissä vain ylläpitäjä voi muuttaa niitä (omistetulla palvelimella kirjaudu ensin sisään ylläpitäjänä). Vie osoitin vaihtoehdon päälle nähdäksesi sen kuvauksen. Välilehden yläosan ”Vaikeustaso” säätää kahdeksan asetusta kerralla (taulukko alla), ja ”Mukautettu” tarkoittaa, että jollakin niistä on muu arvo. Osio ”Viljelykasvit” poistaa uhat käytöstä valituilta kartan kasveilta. Osio ”Pelaajan asetukset” on jokaisella pelaajalla oma, eikä sitä tallenneta pelitallennukseen: se ottaa käyttöön tai poistaa käytöstä lyhyet vinkit näytön alareunassa, säätää niiden tiheyden, antaa aloittaa ne alusta ja säätää myös peltoruudun koon ja automaattisen tason minikartalla. Siellä valitset myös, miten uhista kertovat ilmoitukset näytetään: näytön alareunan paneelissa, pelin pienenä ilmoituksena tai pois päältä. Paneelin vinkit ja ilmoitukset suljet hiiren vasemmalla painikkeella." />
+        <text name="fh_help_settings_01" text="Modin asetukset löydät kohdasta ESC &gt; Asetukset, omalta ”Field Health” -välilehdeltä, joka on jaettu osioihin. Ne tallennetaan tallennuksen mukana. Jokainen pelaaja näkee ne, mutta moninpelissä vain ylläpitäjä voi muuttaa niitä (omistetulla palvelimella kirjaudu ensin sisään ylläpitäjänä). Vie osoitin vaihtoehdon päälle nähdäksesi sen kuvauksen. Välilehden yläosan ”Vaikeustaso” säätää kahdeksan asetusta kerralla (taulukko alla), ja ”Mukautettu” tarkoittaa, että jollakin niistä on muu arvo. Realistinen palkitsee hyvän hoidon ja ajoissa tehdyn ruiskutuksen, ja Armoton ei anna virheitä anteeksi: molemmat säätävät myös hoidon ja sään vaikutusta, ruiskutuksen kestoa, apilan ja sinimailasen uhkia ja muutamaa muuta asetusta. Kun palaat Casual-tasolle, myös nämä asetukset palautuvat. Osio ”Yhteistyö modien kanssa” näkyy vain, kun käytössä on modi, jonka kanssa Field Health toimii yhdessä, ja sen avulla yhteistyön voi poistaa käytöstä. Osio ”Viljelykasvit” poistaa uhat käytöstä valituilta kartan kasveilta. Osio ”Pelaajan asetukset” on jokaisella pelaajalla oma, eikä sitä tallenneta pelitallennukseen: se ottaa käyttöön tai poistaa käytöstä lyhyet vinkit näytön alareunassa, säätää niiden tiheyden, antaa aloittaa ne alusta ja säätää myös peltoruudun koon ja automaattisen tason minikartalla. Siellä valitset myös, miten uhista kertovat ilmoitukset näytetään: näytön alareunan paneelissa, pelin pienenä ilmoituksena tai pois päältä. Paneelin vinkit ja ilmoitukset suljet hiiren vasemmalla painikkeella." />
         <text name="fh_help_tips" text="Vinkit" />
         <text name="fh_help_tips_01" text="Suunnitelma terveille pelloille" />
         <text name="fh_help_tips_02" text="1. Lannoita tarpeen mukaan, kalkitse äläkä kylvä samaa kasvia kahtena vuonna peräkkäin. Kylvä pääkasvien väliin kerääjäkasvi.
@@ -511,10 +506,10 @@ Jokaisen pelaajan vinkkihistoria on hänen peliprofiilissaan (modSettings/FS25_F
         <text name="fh_hud_damage" text="Tuhoutunut kasvusto" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Vaikeustaso" />
-        <text name="fh_setting_difficulty_desc" text="Säätää kerralla useita alla olevista asetuksista: rauhallisen alun, tautien ja tuholaisten todennäköisyyden, uhkien etenemisen ja leviämisen, leviämisen naapuripelloille, kasvustovahingot ja peiton täyteen suojaukseen. Muut asetukset pysyvät ennallaan. Voit sen jälkeen muuttaa jokaista niistä erikseen, jolloin tässä lukee Mukautettu." />
-        <text name="fh_set_diffEasy" text="Helppo" />
-        <text name="fh_set_diffNormal" text="Normaali" />
-        <text name="fh_set_diffHard" text="Vaikea" />
+        <text name="fh_setting_difficulty_desc" text="Säätää kerralla useita alla olevista asetuksista: rauhallisen alun, tautien ja tuholaisten todennäköisyyden, uhkien etenemisen ja leviämisen, leviämisen naapuripelloille, kasvustovahingot ja peiton täyteen suojaukseen. Realistinen palkitsee hyvän hoidon ja ajoissa tehdyn ruiskutuksen, ja Armoton ei anna virheitä anteeksi: molemmat säätävät myös hoidon ja sään vaikutusta, ruiskutuksen kestoa, apilan ja sinimailasen uhkia ja muutamaa muuta asetusta. Kun palaat Casual-tasolle, myös nämä asetukset palautuvat. Muut asetukset pysyvät ennallaan. Voit sen jälkeen muuttaa jokaista niistä erikseen, jolloin tässä lukee Mukautettu." />
+        <text name="fh_set_diffEasy" text="Helppo (Casual)" />
+        <text name="fh_set_diffNormal" text="Normaali (Casual)" />
+        <text name="fh_set_diffHard" text="Vaikea (Casual)" />
         <text name="fh_set_diffCustom" text="Mukautettu" />
         <text name="fh_setting_ownFields" text="Pelaajien perustamat pellot" />
         <text name="fh_setting_ownFields_desc" text="Voivatko pelaajien alusta asti perustamat pellot, jotka eivät kuulu kartan peltoihin, saada tauteja ja tuholaisia. Tällainen pelto saa sen maa-alueen numeron, jolla se on (ja kirjaimen, jos alueella on useita peltoja), ja sen kausi lasketaan päivästä, jona modi löytää sen. Kun asetus on pois päältä, kasvit kartan peltojen ulkopuolella pysyvät terveinä." />
@@ -527,14 +522,22 @@ Jokaisen pelaajan vinkkihistoria on hänen peliprofiilissaan (modSettings/FS25_F
         <text name="fh_alert_title_expired" text="Suojaus päättyi" />
         <text name="fh_alert_expiredDisease" text="Pelto %s (%s): suojaus tauteja vastaan on päättynyt. Ruiskuta uudelleen: %s." />
         <text name="fh_alert_expiredPest" text="Pelto %s (%s): suojaus tuholaisia vastaan on päättynyt. Ruiskuta uudelleen: %s." />
-        <text name="fh_map_layerFields" text="Peltojen yleiskuva" />
-        <text name="fh_map_fieldThreat" text="Uhka" />
-        <text name="fh_map_fieldUnprotected" text="Ei täysin suojattu" />
-        <text name="fh_map_fieldFine" text="Kaikki kunnossa" />
-        <text name="fh_tip_overview_title" text="Kaikki pellot yhdessä luettelossa" />
-        <text name="fh_tip_overview" text="Kun peltoja on paljon, kokonaiskuva katoaa helposti, joten karttasivulla %s on taso %s. Siinä jokaisella pellolla on yksi väri: punainen, jos pellolla on uhka, keltainen, jos täysi suojaus puuttuu, ja vihreä, jos pelto ei juuri nyt tarvitse mitään. Selitteen alla on luettelo pelloistasi ja niiden uhista, kiireellisimmät ensin. Napsauta peltoa luettelossa, niin kartta siirtyy sen kohdalle." />
         <text name="fh_tip_ownField_title" text="Oma peltosi" />
         <text name="fh_tip_ownField" text="Field Health löysi alusta asti perustetun pellon ja antoi sille numeron %s sen maa-alueen mukaan, jolla pelto on. Tästä lähtien se toimii kuten muutkin pellot: siihen voi tulla tauteja ja tuholaisia, sillä on oma suojauksensa, ja näet sen kartalla ja ilmoituksissa. Sen kausi alkaa tänään, joten mikään aiempi ei ole sille haitaksi. Tällaiset pellot voi kytkeä pois modin asetuksista." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="vettynyt maa" />
+        <text name="fh_cause_compaction" text="tiivistynyt maa" />
+        <text name="fh_cause_drought" text="kuivuus" />
+        <text name="fh_cause_weakRoots" text="heikot juuret" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Realistinen" />
+        <text name="fh_set_diffBrutal" text="Armoton" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Yhteistyö modien kanssa" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Toimiiko Field Health yhdessä modin Realistic Water &amp; Soil Management kanssa: maan vesi, vettynyt ja tiivistynyt maa, kuivuus ja heikot juuret muuttavat riskiä ja paikkoja, joista uhat alkavat, ja toinen modi saa tiedon tuhoutuneesta kasvustosta. Pois: kumpikin modi toimii erikseen." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Ovatko Field Healthin tasot MiniMap Plus -modin minikartan sivuja. Pois: vaihdat niitä vain niiden omalla näppäimellä. Koskee vain sinua eikä tallennu pelitallennukseen." />
 
 
 

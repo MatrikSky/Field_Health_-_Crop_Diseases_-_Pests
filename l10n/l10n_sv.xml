@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Lindrig" />
         <text name="fh_map_medium" text="Måttlig" />
         <text name="fh_map_high" text="Svår" />
-        <text name="fh_map_diseaseLabel" text="Sjukdom:" />
-        <text name="fh_map_pestLabel" text="Skadedjur:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Sjukdomsskydd:" />
-        <text name="fh_map_pestProtectionLabel" text="Skadedjursskydd:" />
-        <text name="fh_map_protectedUntilHarvest" text="aktivt" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – växtskyddslager på minikartan" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Lugn start" />
         <text name="fh_setting_gracePeriod_desc" text="Inga nya sjukdomar eller skadedjur under spelets första år, så att du först kan få igång gården. Första året och Första två åren räknas efter året i spelets kalender, så i ett äldre sparat spel kan den lugna starten redan vara över. Hot som redan finns på dina fält utvecklas som vanligt. Av: hot kan uppstå från början." />
         <text name="fh_setting_precisionFarming" text="Data från Precision Farming" />
-        <text name="fh_setting_precisionFarming_desc" text="Om kväve-, pH- och jordkartorna från Precision Farming ändrar risken för hot. Av: modden använder i stället fältets grunddata från spelet, som utan Precision Farming. Utan Precision Farming ändrar den här inställningen ingenting." />
+        <text name="fh_setting_precisionFarming_desc" text="Om kväve-, pH- och jordkartorna från Precision Farming ändrar risken för hot. Av: modden använder i stället fältets grunddata från spelet, som utan Precision Farming." />
         <text name="fh_setting_aiSprayNeeded" text="AI besprutar bara där det behövs" />
         <text name="fh_setting_aiSprayNeeded_desc" text="På: AI-arbetare med fungicid eller insekticid besprutar bara växande grödor på fält som ännu inte är skyddade och fläckar med hot, resten räknas som klart, vilket sparar medel. Av: de besprutar hela fältet, som med vilken annan vätska som helst." />
         <text name="fh_setting_preSowingSpray" text="Besprutning före sådd" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Om fältinfo visar fältets risk för sjukdomar och skadedjur och den främsta orsaken. Av: bara hot och skydd visas, så rutan blir kortare." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Hela modden" />
-        <text name="fh_setting_enabled_desc" text="Slår på eller av Field Health. Av: inga nya sjukdomar eller skadedjur uppstår, befintliga slutar utvecklas och förstöra grödan, fältinfo, fältets uppgifter på kartan och minikartan visar ingenting från modden, och AI-arbetare besprutar som utan den. Dina fälts data sparas, så allt fortsätter när du slår på modden igen." />
+        <text name="fh_setting_enabled_desc" text="Slår på eller av Field Health. Av: inga nya sjukdomar eller skadedjur uppstår, befintliga slutar utvecklas och förstöra grödan, fältinfo och minikartan visar ingenting från modden, och AI-arbetare besprutar som utan den. Dina fälts data sparas, så allt fortsätter när du slår på modden igen." />
         <text name="fh_setting_diseaseChance" text="Sjukdomschans per säsong" />
         <text name="fh_setting_diseaseChance_desc" text="Grundchansen att ett normalt skött fält får en sjukdom under en säsong (från sådd till skörd). Den är bara en utgångspunkt: bra skötsel (naturgödsel, fånggrödor, växtföljd, rätt pH och kväve) sänker den, försummelse (ingen gödsling, monokultur, ingen plöjning, sur jord) höjer den flera gånger. Att spruta svampmedel innan en sjukdom syns sänker den till noll fram till skörd. 0 % stänger av sjukdomar." />
         <text name="fh_setting_pestChance" text="Skadedjurschans per säsong" />
@@ -299,7 +294,7 @@ Modden är realistisk men förlåtande för avslappnat spelande: ett hot täcker
         <text name="fh_help_intro_06" text="Standardvärden. Administratören kan ändra vart och ett av dem i inställningarna (sista kolumnen)." />
         <text name="fh_help_intro_08" text="Var du kontrollerar dina fält" />
         <text name="fh_help_intro_09" text="– Rutan ”Sjukdomar och skadedjur” nere till höger (när du står på ett fält): hot med deras stadium, risken och dess huvudorsak, fältets skydd, förstörd gröda.
-– Karta (ESC &gt; Karta &gt; Växtskydd): sex lager – skydd, sjukdomar, skadedjur, typer av sjukdomar, typer av skadedjur och en fältöversikt.
+– Karta (ESC &gt; Karta &gt; Växtskydd): fem lager – skydd, sjukdomar, skadedjur, typer av sjukdomar och typer av skadedjur.
 – Minikarta: byt lager med vänster Alt + \.
 – Aviseringar: om ett nytt hot, om det svåra stadiet, om ett hot som kom från ett grannfält och om att skyddet har upphört när besprutningen inte räcker fram till skörden. De visas i panelen längst ner på skärmen och ligger kvar tills du stänger dem med vänster musknapp.
 En sjuk gröda ser normal ut i spelet, så hot ser du bara på de här ställena och inte på plantorna. Korta tips längst ned på skärmen guidar dig steg för steg (du kan stänga av dem i inställningarna)." />
@@ -371,7 +366,7 @@ Ett hot dyker inte upp en slumpmässig dag. Varje dag räknar modden ut smittryc
 – Förstörd gröda: hur mycket gröda det svåra stadiet har förstört den här säsongen (areal och andel av fältet).
 Varje spelare väljer i inställningarna (”Fältrutans storlek”) om rutan är full, kort (bara hot och skydd) eller avstängd." />
         <text name="fh_help_map_03" text="Karta" />
-        <text name="fh_help_map_04" text="Välj sidan ”Växtskydd” i ESC &gt; Karta. Under dess rubrik byter en andra väljare med pilar mellan sex lager. Ett klick på en post i teckenförklaringen döljer den på kartan. Bara din gårds fält med en växande gröda visas. Klicka på ett markområde för att se hoten och skyddet på dess fält. Fält med en gröda som inte kan få hot (t.ex. ängar, gräs och fånggrödor eller en gröda som stängts av i inställningarna) visas inte, och på ett fält delat mellan flera grödor syns bara delen med säsongens gröda. Lagret ”Fältöversikt” visar varje fält i en enda färg och listar dina fält under teckenförklaringen, de mest brådskande först. Ett klick på ett fält i listan flyttar kartan dit." />
+        <text name="fh_help_map_04" text="Välj sidan ”Växtskydd” i ESC &gt; Karta. Under dess rubrik byter en andra väljare med pilar mellan fem lager. Ett klick på en post i teckenförklaringen döljer den på kartan. Bara din gårds fält med en växande gröda visas. Fält med en gröda som inte kan få hot (t.ex. ängar, gräs och fånggrödor eller en gröda som stängts av i inställningarna) visas inte, och på ett fält delat mellan flera grödor syns bara delen med säsongens gröda." />
         <text name="fh_help_map_06" text="Färger för typerna av hot" />
         <text name="fh_help_map_08" text="Minikarta" />
         <text name="fh_help_map_09" text="Vänster Alt + \ byter minikartans lager: skydd, sjukdomar, skadedjur och inget lager. Du kan ändra tangenterna under spelet i ESC &gt; Inställningar &gt; Kontroller, posten ”Field Health – växtskyddslager på minikartan” (huvudmenyn visar inte moddarnas tangenter, eftersom moddar laddas med sparfilen). När du sitter i en traktor med motorn igång och en spruta med svampmedel eller insektsmedel och minikartans lager är avstängt, slås skyddslagret på av sig självt och försvinner några sekunder efter att du stängt av motorn eller klivit ur traktorn. Trycker du på tangenten under tiden ligger ditt val kvar. Varje tryck på tangenten visar lagrets namn på skärmen. Varje spelare kan stänga av den här automatiken i inställningarna (”Automatiskt lager på minikartan”)." />
@@ -379,7 +374,7 @@ Varje spelare väljer i inställningarna (”Fältrutans storlek”) om rutan ä
         <text name="fh_help_pf_01" text="Med Precision Farming fungerar Field Health som ett tillägg till det och använder dess jordkartor. I stället för gödsling i allmänhet räknas kvävet jämfört med målet, och i stället för kalkning i allmänhet jordens pH." />
         <text name="fh_help_pf_03" text="Det bästa skyddet är samma arbete som du gör för skörden: gödsling till målet, kalkning till optimalt pH och fånggrödor. Konsolkommandot fhPrecisionFarming skriver i loggen hur modden läser data från Precision Farming." />
         <text name="fh_help_settings" text="Inställningar" />
-        <text name="fh_help_settings_01" text="Du hittar moddens inställningar i ESC &gt; Inställningar, på en egen flik, ”Field Health”, uppdelad i avsnitt. De sparas med sparfilen. Alla spelare ser dem, men i flerspelarläge kan bara administratören ändra dem (på en dedikerad server loggar du först in som administratör). För markören över ett alternativ för att se dess beskrivning. ”Svårighetsgrad” högst upp på fliken ställer in åtta alternativ på en gång (tabellen nedan), och ”Anpassad” betyder att ett av dem har ett annat värde. Avsnittet ”Grödor” stänger av hot för valda grödor på kartan. Avsnittet ”Spelarens inställningar” är eget för varje spelare och sparas inte i det sparade spelet: det slår på eller av de korta tipsen längst ned på skärmen, ställer in hur ofta de kommer, låter dig börja om dem och ställer även in fältrutans storlek och det automatiska lagret på minikartan. Där väljer du också hur aviseringar om hot visas: i panelen längst ner på skärmen, som en liten avisering från spelet eller avstängda. Tips och aviseringar i panelen stänger du med vänster musknapp." />
+        <text name="fh_help_settings_01" text="Du hittar moddens inställningar i ESC &gt; Inställningar, på en egen flik, ”Field Health”, uppdelad i avsnitt. De sparas med sparfilen. Alla spelare ser dem, men i flerspelarläge kan bara administratören ändra dem (på en dedikerad server loggar du först in som administratör). För markören över ett alternativ för att se dess beskrivning. ”Svårighetsgrad” högst upp på fliken ställer in åtta alternativ på en gång (tabellen nedan), och ”Anpassad” betyder att ett av dem har ett annat värde. Realistisk belönar god skötsel och besprutning i tid, och Brutal förlåter inga misstag: båda ställer också in inverkan av skötsel och väder, hur länge en besprutning verkar, hot på klöver och lusern och några andra alternativ. När du går tillbaka till en Casual-nivå återställs även de. Avsnittet ”Samarbete med moddar” visas bara när en modd som Field Health samarbetar med är aktiv, och låter dig stänga av samarbetet. Avsnittet ”Grödor” stänger av hot för valda grödor på kartan. Avsnittet ”Spelarens inställningar” är eget för varje spelare och sparas inte i det sparade spelet: det slår på eller av de korta tipsen längst ned på skärmen, ställer in hur ofta de kommer, låter dig börja om dem och ställer även in fältrutans storlek och det automatiska lagret på minikartan. Där väljer du också hur aviseringar om hot visas: i panelen längst ner på skärmen, som en liten avisering från spelet eller avstängda. Tips och aviseringar i panelen stänger du med vänster musknapp." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="En plan för friska fält" />
         <text name="fh_help_tips_02" text="1. Gödsla efter behov, kalka och så inte samma gröda två år i rad. Så en fånggröda mellan huvudgrödorna.
@@ -511,10 +506,10 @@ Varje spelares tipshistorik sparas i spelarens spelprofil (modSettings/FS25_Fiel
         <text name="fh_hud_damage" text="Förstörd gröda" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Svårighetsgrad" />
-        <text name="fh_setting_difficulty_desc" text="Ställer in flera av alternativen nedan på en gång: den lugna starten, chansen för sjukdomar och skadedjur, hotens utveckling och spridning, spridningen till grannfält, skadorna på grödan och täckningen för fullt skydd. Alla andra inställningar förblir som de är. Sedan kan du ändra vart och ett av dem för sig, och då står det Anpassad här." />
-        <text name="fh_set_diffEasy" text="Lätt" />
-        <text name="fh_set_diffNormal" text="Normal" />
-        <text name="fh_set_diffHard" text="Svår" />
+        <text name="fh_setting_difficulty_desc" text="Ställer in flera av alternativen nedan på en gång: den lugna starten, chansen för sjukdomar och skadedjur, hotens utveckling och spridning, spridningen till grannfält, skadorna på grödan och täckningen för fullt skydd. Realistisk belönar god skötsel och besprutning i tid, och Brutal förlåter inga misstag: båda ställer också in inverkan av skötsel och väder, hur länge en besprutning verkar, hot på klöver och lusern och några andra alternativ. När du går tillbaka till en Casual-nivå återställs även de. Alla andra inställningar förblir som de är. Sedan kan du ändra vart och ett av dem för sig, och då står det Anpassad här." />
+        <text name="fh_set_diffEasy" text="Lätt (Casual)" />
+        <text name="fh_set_diffNormal" text="Normal (Casual)" />
+        <text name="fh_set_diffHard" text="Svår (Casual)" />
         <text name="fh_set_diffCustom" text="Anpassad" />
         <text name="fh_setting_ownFields" text="Fält som spelare har anlagt" />
         <text name="fh_setting_ownFields_desc" text="Om fält som spelare har anlagt från grunden, utanför kartans fält, kan få sjukdomar och skadedjur. Ett sådant fält får numret på markområdet det ligger på (med en bokstav om det finns flera fält där), och dess säsong räknas från den dag modden hittar det. När det är avstängt förblir grödor utanför kartans fält friska." />
@@ -527,14 +522,22 @@ Varje spelares tipshistorik sparas i spelarens spelprofil (modSettings/FS25_Fiel
         <text name="fh_alert_title_expired" text="Skyddet har upphört" />
         <text name="fh_alert_expiredDisease" text="Fält %s (%s): skyddet mot sjukdomar har upphört. Spruta igen: %s." />
         <text name="fh_alert_expiredPest" text="Fält %s (%s): skyddet mot skadedjur har upphört. Spruta igen: %s." />
-        <text name="fh_map_layerFields" text="Fältöversikt" />
-        <text name="fh_map_fieldThreat" text="Hot" />
-        <text name="fh_map_fieldUnprotected" text="Inte fullt skyddat" />
-        <text name="fh_map_fieldFine" text="Allt i ordning" />
-        <text name="fh_tip_overview_title" text="Alla fält i en lista" />
-        <text name="fh_tip_overview" text="Med många fält är det lätt att tappa överblicken, därför har kartsidan %s ett lager som heter %s. Där har varje fält en enda färg: rött vid ett hot, gult utan fullt skydd och grönt när det inte behöver något just nu. Under teckenförklaringen finns listan över dina fält med deras hot, de mest brådskande först. Klicka på ett fält i listan så flyttas kartan dit." />
         <text name="fh_tip_ownField_title" text="Ditt eget fält" />
         <text name="fh_tip_ownField" text="Field Health har hittat ett fält som anlagts från grunden och gett det nummer %s efter markområdet det ligger på. Från och med nu fungerar det som alla andra fält: det kan få sjukdomar och skadedjur, har sitt eget skydd och syns på kartan och i aviseringar. Dess säsong börjar i dag, så inget från tidigare räknas emot det. Sådana fält kan stängas av i moddens inställningar." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="vattensjuk jord" />
+        <text name="fh_cause_compaction" text="packad jord" />
+        <text name="fh_cause_drought" text="torka" />
+        <text name="fh_cause_weakRoots" text="svaga rötter" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Realistisk" />
+        <text name="fh_set_diffBrutal" text="Brutal" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Samarbete med moddar" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Om Field Health samarbetar med Realistic Water &amp; Soil Management: vatten i marken, vattensjuk och packad jord, torka och svaga rötter ändrar risken och platserna där hot börjar, och den modden får veta om förstörd gröda. Av: båda moddarna fungerar var för sig." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Om lagren från Field Health är sidor på minikartan i MiniMap Plus. Av: du byter dem bara med deras egen tangent. Gäller bara dig och sparas inte i det sparade spelet." />
 
 
 

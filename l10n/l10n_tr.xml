@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Hafif" />
         <text name="fh_map_medium" text="Orta" />
         <text name="fh_map_high" text="Şiddetli" />
-        <text name="fh_map_diseaseLabel" text="Hastalık:" />
-        <text name="fh_map_pestLabel" text="Zararlılar:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Hastalık koruması:" />
-        <text name="fh_map_pestProtectionLabel" text="Zararlı koruması:" />
-        <text name="fh_map_protectedUntilHarvest" text="etkin" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – mini haritada bitki koruma katmanı" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Sakin başlangıç" />
         <text name="fh_setting_gracePeriod_desc" text="Oyunun ilk yıllarında yeni hastalık ve zararlı çıkmaz, böylece önce çiftliğini kurabilirsin. İlk yıl ve İlk iki yıl oyun takvimindeki yıla göre sayılır, yani eski bir kayıtta sakin başlangıç çoktan bitmiş olabilir. Tarlalarında zaten olan tehditler normal şekilde gelişir. Kapalı: tehditler en baştan çıkabilir." />
         <text name="fh_setting_precisionFarming" text="Hassas Tarım verileri" />
-        <text name="fh_setting_precisionFarming_desc" text="Hassas Tarım'ın azot, pH ve toprak haritalarının tehdit riskini değiştirip değiştirmediği. Kapalı: mod bunların yerine oyunun temel tarla verilerini kullanır, Hassas Tarım yokmuş gibi. Hassas Tarım olmadan bu ayar hiçbir şeyi değiştirmez." />
+        <text name="fh_setting_precisionFarming_desc" text="Hassas Tarım'ın azot, pH ve toprak haritalarının tehdit riskini değiştirip değiştirmediği. Kapalı: mod bunların yerine oyunun temel tarla verilerini kullanır, Hassas Tarım yokmuş gibi." />
         <text name="fh_setting_aiSprayNeeded" text="YZ yalnızca gereken yeri ilaçlar" />
         <text name="fh_setting_aiSprayNeeded_desc" text="Açık: fungisit veya insektisitli YZ işçileri yalnızca henüz korunmayan tarlalardaki büyüyen ürünleri ve tehdit olan yerleri ilaçlar, gerisi yapılmış sayılır ve böylece ilaçtan tasarruf edilir. Kapalı: başka herhangi bir sıvıda olduğu gibi bütün tarlayı ilaçlarlar." />
         <text name="fh_setting_preSowingSpray" text="Ekimden önce ilaçlama" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Tarla bilgisinin tarladaki hastalık ve zararlı riskini ve bunun ana nedenini gösterip göstermediği. Kapalı: yalnızca tehditler ve koruma görünür, böylece kutu daha kısa kalır." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Modun tamamı" />
-        <text name="fh_setting_enabled_desc" text="Field Health'i açar veya kapatır. Kapalı: yeni hastalık ve zararlı çıkmaz, mevcut olanlar gelişmeyi ve ürünü yok etmeyi bırakır, tarla bilgisi, haritadaki tarla bilgileri ve mini harita moddan hiçbir şey göstermez, YZ işçileri de mod yokmuş gibi ilaçlar. Tarlalarının verileri korunur, modu yeniden açınca her şey kaldığı yerden devam eder." />
+        <text name="fh_setting_enabled_desc" text="Field Health'i açar veya kapatır. Kapalı: yeni hastalık ve zararlı çıkmaz, mevcut olanlar gelişmeyi ve ürünü yok etmeyi bırakır, tarla bilgisi ve mini harita moddan hiçbir şey göstermez, YZ işçileri de mod yokmuş gibi ilaçlar. Tarlalarının verileri korunur, modu yeniden açınca her şey kaldığı yerden devam eder." />
         <text name="fh_setting_diseaseChance" text="Sezon başına hastalık şansı" />
         <text name="fh_setting_diseaseChance_desc" text="Normal bakılan bir tarlanın bir sezonda (ekimden hasada kadar) hastalanma temel şansı. Bu yalnızca bir başlangıç noktası: iyi bakım (doğal gübre, ara ürünler, ekim nöbeti, doğru pH ve nitrojen) onu düşürür, ihmal (gübresizlik, monokültür, sürüm yapmamak, asidik toprak) birkaç kat artırır. Hastalık çıkmadan önce fungisit uygulamak şansı hasada kadar sıfıra indirir. %0 hastalıkları kapatır." />
         <text name="fh_setting_pestChance" text="Sezon başına zararlı şansı" />
@@ -299,7 +294,7 @@ Mod gerçekçidir ama rahat oyun için hoşgörülüdür: bir tehdit asla bütü
         <text name="fh_help_intro_06" text="Varsayılan değerler. Yönetici her birini ayarlardan değiştirebilir (son sütun)." />
         <text name="fh_help_intro_08" text="Tarlalarını nerede kontrol edersin" />
         <text name="fh_help_intro_09" text="– Sağ alttaki “Hastalıklar ve zararlılar” kutusu (bir tarladayken): aşamalarıyla tehditler, risk ve ana nedeni, tarlanın koruması, yok olan ürün.
-– Harita (ESC &gt; Harita &gt; Bitki koruma): altı katman – koruma, hastalıklar, zararlılar, hastalık türleri, zararlı türleri ve tarlalara genel bakış.
+– Harita (ESC &gt; Harita &gt; Bitki koruma): beş katman – koruma, hastalıklar, zararlılar, hastalık türleri ve zararlı türleri.
 – Mini harita: katmanı Sol Alt + \ ile değiştir.
 – Bildirimler: yeni bir tehdit, şiddetli aşama, komşu tarladan gelen bir tehdit ve ilaçlama hasada kadar sürmüyorsa korumanın bitişi hakkında. Ekranın altındaki panelde çıkarlar ve farenin sol tuşuyla kapatana kadar kalırlar.
 Hasta ürün oyunda normal görünür, bu yüzden tehditleri bitkilerde değil, yalnızca bu yerlerde görürsün. Ekranın altındaki kısa ipuçları sana adım adım yol gösterir (ayarlardan kapatabilirsin)." />
@@ -371,7 +366,7 @@ Bir tehdit rastgele bir günde çıkmaz. Mod her gün tarladaki enfeksiyon bask�
 – Yok olan ürün: şiddetli aşamanın bu sezon ne kadar ürünü yok ettiği (alan ve tarlanın payı).
 Her oyuncu ayarlarda (“Tarla panelinin boyutu”) panelin tam, kısa (yalnızca tehditler ve koruma) ya da kapalı olmasını seçer." />
         <text name="fh_help_map_03" text="Harita" />
-        <text name="fh_help_map_04" text="ESC &gt; Harita'da “Bitki koruma” sayfasını seç. Başlığının altındaki oklu ikinci bir seçici altı katman arasında geçiş yapar. Bir lejant öğesine tıklamak onu haritada gizler. Yalnızca çiftliğinin büyüyen ürünü olan tarlaları gösterilir. Bir araziye tıklayınca tarlalarının tehditlerini ve korumasını görürsün. Tehdit alamayan bir ürünün olduğu tarlalar (ör. çayırlar, çim ve ara ürünler ya da ayarlarda kapatılan bir ürün) gösterilmez. Birkaç ürüne bölünmüş bir tarlada ise yalnızca sezonun ürününün olduğu kısım görünür. “Tarlalara genel bakış” katmanı her tarlayı tek renkle gösterir ve lejantın altında tarlalarını listeler, en acil olanlar en üsttedir. Bu listedeki bir tarlaya tıklamak haritayı oraya götürür." />
+        <text name="fh_help_map_04" text="ESC &gt; Harita'da “Bitki koruma” sayfasını seç. Başlığının altındaki oklu ikinci bir seçici beş katman arasında geçiş yapar. Bir lejant öğesine tıklamak onu haritada gizler. Yalnızca çiftliğinin büyüyen ürünü olan tarlaları gösterilir. Tehdit alamayan bir ürünün olduğu tarlalar (ör. çayırlar, çim ve ara ürünler ya da ayarlarda kapatılan bir ürün) gösterilmez. Birkaç ürüne bölünmüş bir tarlada ise yalnızca sezonun ürününün olduğu kısım görünür." />
         <text name="fh_help_map_06" text="Tehdit türlerinin renkleri" />
         <text name="fh_help_map_08" text="Mini harita" />
         <text name="fh_help_map_09" text="Sol Alt + \ mini haritanın katmanını değiştirir: koruma, hastalıklar, zararlılar ve katmansız. Tuşları oyun sırasında ESC &gt; Ayarlar &gt; Kontroller'de, “Field Health – mini haritada bitki koruma katmanı” girdisinde değiştirebilirsin (ana menü mod tuşlarını göstermez, çünkü modlar kayıtla birlikte yüklenir). Fungisit ya da insektisit yüklü bir pülverizatörle çalışan bir traktörde otururken mini harita katmanı kapalıysa koruma katmanı kendiliğinden açılır ve motoru durdurduktan ya da traktörden indikten birkaç saniye sonra kaybolur. Bu sırada tuşa basarsan senin seçimin kalır. Tuşa her basış katmanın adını ekranda gösterir. Her oyuncu bu otomatik açılmayı ayarlardan kapatabilir (“Mini haritada otomatik katman”)." />
@@ -379,7 +374,7 @@ Her oyuncu ayarlarda (“Tarla panelinin boyutu”) panelin tam, kısa (yalnızc
         <text name="fh_help_pf_01" text="Hassas Tarım ile birlikte Field Health onun bir uzantısı gibi çalışır ve toprak haritalarını kullanır. Genel olarak gübreleme yerine hedefe göre nitrojen, genel olarak kireçleme yerine toprağın pH değeri sayılır." />
         <text name="fh_help_pf_03" text="En iyi koruma, verim için yaptığın işin aynısıdır: hedefe kadar gübreleme, en uygun pH'a kadar kireçleme ve ara ürünler. fhPrecisionFarming konsol komutu, modun Hassas Tarım verilerini nasıl okuduğunu günlüğe yazar." />
         <text name="fh_help_settings" text="Ayarlar" />
-        <text name="fh_help_settings_01" text="Modun ayarlarını ESC &gt; Ayarlar'da, bölümlere ayrılmış kendi “Field Health” sekmesinde bulursun. Kayıtla birlikte saklanırlar. Her oyuncu onları görür, ama çok oyunculu oyunda yalnızca yönetici değiştirebilir (özel sunucuda önce yönetici olarak giriş yap). Açıklamasını görmek için bir seçeneğin üzerine gel. Sekmenin en üstündeki “Zorluk seviyesi” aynı anda sekiz seçeneği ayarlar (aşağıdaki tablo), “Özel” ise bunlardan birinin değerinin farklı olduğu anlamına gelir. “Ürünler” bölümü haritadaki bazı ürünlerin tehditlerini kapatır. “Oyuncu ayarları” bölümü her oyuncuya ayrıdır ve kayda yazılmaz: ekranın altındaki kısa ipuçlarını açıp kapatır, ne sıklıkla çıkacaklarını ayarlar, onları baştan başlatmanı sağlar, ayrıca tarla panelinin boyutunu ve mini haritadaki otomatik katmanı ayarlar. Orada tehdit bildirimlerinin nasıl gösterileceğini de seçersin: ekranın altındaki panelde, oyunun küçük bildirimi olarak ya da kapalı. Paneldeki ipuçlarını ve bildirimleri farenin sol tuşuyla kapatırsın." />
+        <text name="fh_help_settings_01" text="Modun ayarlarını ESC &gt; Ayarlar'da, bölümlere ayrılmış kendi “Field Health” sekmesinde bulursun. Kayıtla birlikte saklanırlar. Her oyuncu onları görür, ama çok oyunculu oyunda yalnızca yönetici değiştirebilir (özel sunucuda önce yönetici olarak giriş yap). Açıklamasını görmek için bir seçeneğin üzerine gel. Sekmenin en üstündeki “Zorluk seviyesi” aynı anda sekiz seçeneği ayarlar (aşağıdaki tablo), “Özel” ise bunlardan birinin değerinin farklı olduğu anlamına gelir. Gerçekçi iyi bakımı ve zamanında ilaçlamayı ödüllendirir, Acımasız ise hataları affetmez: ikisi de bakımın ve havanın etkisini, ilaçlamanın etki süresini, yonca ve üçgül tehditlerini ve birkaç seçeneği daha ayarlar. Bir Casual seviyesine dönünce bu seçenekler de eski haline döner. “Modlarla birlikte çalışma” bölümü yalnızca Field Health'in birlikte çalıştığı bir mod etkinken görünür ve bu iş birliğini kapatmanı sağlar. “Ürünler” bölümü haritadaki bazı ürünlerin tehditlerini kapatır. “Oyuncu ayarları” bölümü her oyuncuya ayrıdır ve kayda yazılmaz: ekranın altındaki kısa ipuçlarını açıp kapatır, ne sıklıkla çıkacaklarını ayarlar, onları baştan başlatmanı sağlar, ayrıca tarla panelinin boyutunu ve mini haritadaki otomatik katmanı ayarlar. Orada tehdit bildirimlerinin nasıl gösterileceğini de seçersin: ekranın altındaki panelde, oyunun küçük bildirimi olarak ya da kapalı. Paneldeki ipuçlarını ve bildirimleri farenin sol tuşuyla kapatırsın." />
         <text name="fh_help_tips" text="İpuçları" />
         <text name="fh_help_tips_01" text="Sağlıklı tarlalar için bir plan" />
         <text name="fh_help_tips_02" text="1. İhtiyaca göre gübrele, kireçle ve aynı ürünü iki yıl üst üste ekme. Ana ürünler arasına ara ürün ek.
@@ -511,10 +506,10 @@ Her oyuncunun ipucu geçmişi kayıt dosyasında değil, kendi oyun profilinde t
         <text name="fh_hud_damage" text="Yok olan ürün" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Zorluk seviyesi" />
-        <text name="fh_setting_difficulty_desc" text="Aşağıdaki seçeneklerden birkaçını aynı anda ayarlar: sakin başlangıç, hastalık ve zararlı şansı, tehdidin ilerlemesi ve yayılması, komşu tarlalara yayılma, ürün hasarı ve tam koruma için kaplama. Diğer ayarlar olduğu gibi kalır. Bu seçeneklerin her birini sonradan tek tek değiştirebilirsin, o zaman burada Özel yazar." />
-        <text name="fh_set_diffEasy" text="Kolay" />
-        <text name="fh_set_diffNormal" text="Normal" />
-        <text name="fh_set_diffHard" text="Zor" />
+        <text name="fh_setting_difficulty_desc" text="Aşağıdaki seçeneklerden birkaçını aynı anda ayarlar: sakin başlangıç, hastalık ve zararlı şansı, tehdidin ilerlemesi ve yayılması, komşu tarlalara yayılma, ürün hasarı ve tam koruma için kaplama. Gerçekçi iyi bakımı ve zamanında ilaçlamayı ödüllendirir, Acımasız ise hataları affetmez: ikisi de bakımın ve havanın etkisini, ilaçlamanın etki süresini, yonca ve üçgül tehditlerini ve birkaç seçeneği daha ayarlar. Bir Casual seviyesine dönünce bu seçenekler de eski haline döner. Diğer ayarlar olduğu gibi kalır. Bu seçeneklerin her birini sonradan tek tek değiştirebilirsin, o zaman burada Özel yazar." />
+        <text name="fh_set_diffEasy" text="Kolay (Casual)" />
+        <text name="fh_set_diffNormal" text="Normal (Casual)" />
+        <text name="fh_set_diffHard" text="Zor (Casual)" />
         <text name="fh_set_diffCustom" text="Özel" />
         <text name="fh_setting_ownFields" text="Oyuncuların açtığı tarlalar" />
         <text name="fh_setting_ownFields_desc" text="Oyuncuların haritadaki tarlaların dışında sıfırdan açtığı tarlalarda hastalık ve zararlı çıkıp çıkamayacağı. Böyle bir tarla, üzerinde bulunduğu arazinin numarasını alır (orada birden fazla tarla varsa bir harfle birlikte), sezonu da modun onu bulduğu günden itibaren sayılır. Kapatılırsa haritadaki tarlaların dışındaki ürünler sağlıklı kalır." />
@@ -527,14 +522,22 @@ Her oyuncunun ipucu geçmişi kayıt dosyasında değil, kendi oyun profilinde t
         <text name="fh_alert_title_expired" text="Koruma sona erdi" />
         <text name="fh_alert_expiredDisease" text="Tarla %s (%s): hastalıklara karşı koruma sona erdi. Yeniden ilaçla: %s." />
         <text name="fh_alert_expiredPest" text="Tarla %s (%s): zararlılara karşı koruma sona erdi. Yeniden ilaçla: %s." />
-        <text name="fh_map_layerFields" text="Tarlalara genel bakış" />
-        <text name="fh_map_fieldThreat" text="Tehdit" />
-        <text name="fh_map_fieldUnprotected" text="Tam korunmuyor" />
-        <text name="fh_map_fieldFine" text="Sorun yok" />
-        <text name="fh_tip_overview_title" text="Bütün tarlalar tek listede" />
-        <text name="fh_tip_overview" text="Çok tarlan varsa takip etmek zorlaşır, bu yüzden %s harita sayfasında %s adlı bir katman vardır. Orada her tarlanın tek bir rengi olur: tehdit varsa kırmızı, tam koruması yoksa sarı, şu an hiçbir şeye ihtiyacı yoksa yeşil. Lejantın altında tarlaların tehditleriyle birlikte listelenir, en acil olanlar en üsttedir. Listedeki bir tarlaya tıkla, harita oraya gider." />
         <text name="fh_tip_ownField_title" text="Kendi tarlan" />
         <text name="fh_tip_ownField" text="Field Health sıfırdan açılmış bir tarla buldu ve ona, üzerinde bulunduğu araziye göre %s numarasını verdi. Artık diğer tarlalar gibi çalışır: hastalık ve zararlı çıkabilir, kendi koruması vardır, haritada ve bildirimlerde yer alır. Sezonu bugün başlar, yani geçmişteki hiçbir şey aleyhine sayılmaz. Bu tür tarlalar modun ayarlarından kapatılabilir." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="suya doymuş toprak" />
+        <text name="fh_cause_compaction" text="sıkışmış toprak" />
+        <text name="fh_cause_drought" text="kuraklık" />
+        <text name="fh_cause_weakRoots" text="zayıf kökler" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Gerçekçi" />
+        <text name="fh_set_diffBrutal" text="Acımasız" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Modlarla birlikte çalışma" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Field Health'in Realistic Water &amp; Soil Management ile birlikte çalışıp çalışmadığı: topraktaki su, suya doymuş ve sıkışmış toprak, kuraklık ve zayıf kökler riski ve tehditlerin başladığı yerleri değiştirir, o mod da yok olan üründen haberdar olur. Kapalı: iki mod ayrı ayrı çalışır." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Field Health katmanlarının MiniMap Plus mini haritasının sayfaları olup olmadığı. Kapalı: onları yalnızca kendi tuşlarıyla değiştirirsin. Yalnızca seni etkiler ve kayda yazılmaz." />
 
 
 

@@ -1,7 +1,5 @@
 -- Field Health: map layers. Each layer colours one part of FHDisplayMap and
--- has a legend; the in-game map shows all of them, the minimap the first
--- three. The last one is an overview: a colour per field, and below the legend
--- a row for every growing field of the farm.
+-- has a legend; the in-game map shows all of them, the minimap the first three.
 FHMapLayers = {}
 
 FHMapLayers.RESOLUTION = 1024
@@ -37,86 +35,12 @@ end
 -- Rows of the legend list in the map menu.
 function Layer:getLegendRows()
     if self.rows == nil then
-        local rows, colors = {}, {}
-        local function add(color, text)
-            rows[#rows + 1] = {colors = {[false] = {color}, [true] = {color}}, description = text}
+        self.rows = {}
+        for i, item in ipairs(self.legend) do
+            self.rows[i] = {colors = {[false] = {item.color}, [true] = {item.color}}, description = FHUtil.text(item.text)}
         end
-        for _, item in ipairs(self.legend) do
-            add(item.color, FHUtil.text(item.text))
-            colors[item.value] = item.color
-        end
-        for i = #self.filter, #self.legend + 1, -1 do
-            self.filter[i] = nil
-        end
-        for _, item in ipairs(self.fields or {}) do
-            add(colors[item.status], item.text)
-            self.filter[#rows] = true
-        end
-        self.rows = rows
     end
     return self.rows
-end
-
--- "12: Septoria (medium)", or the crop of a field without threats.
-local function describeField(fieldId, entry)
-    local threats = {}
-    for _, category in ipairs(FHThreats.CATEGORIES) do
-        if FHSettings.isCategoryOn(category) then
-            threats[#threats + 1] = FHFieldInfo.threatText(entry, category)
-        end
-    end
-    return FHUtil.getFieldLabel(fieldId) .. ": " .. (threats[1] ~= nil and table.concat(threats, ", ") or FHUtil.getCropTitle(entry.cropFruitName))
-end
-
--- The fields of the overview, those with threats first. Returns true when its
--- rows changed.
-function Layer:updateFields()
-    if self.fields == nil then
-        return false
-    end
-    local items, texts = {}, {}
-    for _, field in ipairs(FHUtil.getFields()) do
-        if FHDisplayMap:getShownCrop(field) ~= nil then
-            local fieldId = FHUtil.getFieldId(field)
-            local entry = FHSimulation:getEntry(fieldId)
-            items[#items + 1] = {field = field, fieldId = fieldId, number = field.farmland ~= nil and field.farmland.id or fieldId,
-                status = FHSimulation:getFieldStatus(entry), text = describeField(fieldId, entry)}
-        end
-    end
-    table.sort(items, function(a, b)
-        if a.status ~= b.status then
-            return a.status > b.status
-        elseif a.number ~= b.number then
-            return a.number < b.number
-        end
-        return a.fieldId < b.fieldId
-    end)
-    for i, item in ipairs(items) do
-        texts[i] = item.status .. item.text
-    end
-    local key = table.concat(texts, "|")
-    -- equal rows may belong to a field that was found again
-    self.fields = items
-    if key == self.fieldsKey then
-        return false
-    end
-    self.fieldsKey, self.rows = key, nil
-    return true
-end
-
--- A click on a row switches its entry off. The row of a field has nothing to
--- switch: it is switched on again. Returns whether there was such a row and
--- its field, which the map then shows (nil when all rows were switched off).
-function Layer:takeClickedField()
-    local clicked, count = nil, 0
-    for i, item in ipairs(self.fields or {}) do
-        local row = #self.legend + i
-        if not self.filter[row] then
-            self.filter[row] = true
-            clicked, count = item.field, count + 1
-        end
-    end
-    return count > 0, count == 1 and self:countVisible() > 0 and clicked or nil
 end
 
 function Layer:countVisible()
@@ -178,14 +102,8 @@ FHMapLayers.LIST = {
     newLayer("fh_map_layerDiseases", "disease", severityLegend()),
     newLayer("fh_map_layerPests", "pest", severityLegend()),
     newLayer("fh_map_layerDiseaseTypes", "threatType", typeLegend("disease")),
-    newLayer("fh_map_layerPestTypes", "threatType", typeLegend("pest")),
-    newLayer("fh_map_layerFields", "field", {
-        {value = FHSimulation.STATUS.threat, text = "fh_map_fieldThreat", color = FHMapLayers.COLORS.high},
-        {value = FHSimulation.STATUS.unprotected, text = "fh_map_fieldUnprotected", color = FHMapLayers.COLORS.low},
-        {value = FHSimulation.STATUS.fine, text = "fh_map_fieldFine", color = FHMapLayers.COLORS.bothProducts}
-    })
+    newLayer("fh_map_layerPestTypes", "threatType", typeLegend("pest"))
 }
-FHMapLayers.LIST[#FHMapLayers.LIST].fields = {}
 
 -- An overlay drawn from the display map, generated again when the map changes.
 -- The game makes the picture over several frames; until it is finished the

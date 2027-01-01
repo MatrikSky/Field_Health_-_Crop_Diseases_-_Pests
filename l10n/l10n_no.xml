@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Lett" />
         <text name="fh_map_medium" text="Middels" />
         <text name="fh_map_high" text="Alvorlig" />
-        <text name="fh_map_diseaseLabel" text="Sykdom:" />
-        <text name="fh_map_pestLabel" text="Skadedyr:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Sykdomsvern:" />
-        <text name="fh_map_pestProtectionLabel" text="Skadedyrvern:" />
-        <text name="fh_map_protectedUntilHarvest" text="aktivt" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – plantevernlag på minikartet" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Rolig start" />
         <text name="fh_setting_gracePeriod_desc" text="Ingen nye sykdommer eller skadedyr i spillets første år, slik at du først kan få gården i gang. Første år og Første to år telles etter året i spillets kalender, så i et eldre lagret spill kan den rolige starten allerede være over. Trusler som allerede er på åkrene dine, utvikler seg som vanlig. Av: trusler kan dukke opp fra starten." />
         <text name="fh_setting_precisionFarming" text="Data fra Presisjonsgårdbruk" />
-        <text name="fh_setting_precisionFarming_desc" text="Om nitrogen-, pH- og jordkartene fra Presisjonsgårdbruk endrer risikoen for trusler. Av: modden bruker i stedet åkerens grunndata fra spillet, som uten Presisjonsgårdbruk. Uten Presisjonsgårdbruk endrer denne innstillingen ingenting." />
+        <text name="fh_setting_precisionFarming_desc" text="Om nitrogen-, pH- og jordkartene fra Presisjonsgårdbruk endrer risikoen for trusler. Av: modden bruker i stedet åkerens grunndata fra spillet, som uten Presisjonsgårdbruk." />
         <text name="fh_setting_aiSprayNeeded" text="AI sprøyter bare der det trengs" />
         <text name="fh_setting_aiSprayNeeded_desc" text="På: AI-hjelpere med fungicid eller insekticid sprøyter bare voksende avling på åkrer som ikke er vernet ennå, og flekker med trusler, resten regnes som ferdig, noe som sparer middel. Av: de sprøyter hele åkeren, som med enhver annen væske." />
         <text name="fh_setting_preSowingSpray" text="Sprøyting før såing" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Om åkerinfo viser åkerens risiko for sykdommer og skadedyr og hovedårsaken. Av: bare trusler og vern vises, så boksen blir kortere." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Hele modden" />
-        <text name="fh_setting_enabled_desc" text="Slår Field Health på eller av. Av: ingen nye sykdommer eller skadedyr dukker opp, eksisterende slutter å utvikle seg og ødelegge avlingen, åkerinfo, åkerens opplysninger på kartet og minikartet viser ingenting fra modden, og AI-hjelpere sprøyter som uten den. Dataene for åkrene dine beholdes, så alt fortsetter når du slår modden på igjen." />
+        <text name="fh_setting_enabled_desc" text="Slår Field Health på eller av. Av: ingen nye sykdommer eller skadedyr dukker opp, eksisterende slutter å utvikle seg og ødelegge avlingen, åkerinfo og minikartet viser ingenting fra modden, og AI-hjelpere sprøyter som uten den. Dataene for åkrene dine beholdes, så alt fortsetter når du slår modden på igjen." />
         <text name="fh_setting_diseaseChance" text="Sykdomssjanse per sesong" />
         <text name="fh_setting_diseaseChance_desc" text="Grunnsjansen for at en åker med vanlig stell får en sykdom i løpet av én sesong (fra såing til innhøsting). Den er bare et utgangspunkt: godt stell (møkk, fangvekster, vekstskifte, riktig pH og nitrogen) senker den, forsømmelse (ingen gjødsling, monokultur, ingen pløying, sur jord) øker den flere ganger. Sprøyting med soppmiddel før en sykdom viser seg, senker den til null fram til innhøsting. 0 % slår av sykdommer." />
         <text name="fh_setting_pestChance" text="Skadedyrsjanse per sesong" />
@@ -299,7 +294,7 @@ Modden er realistisk, men tilgivende for avslappet spilling: en trussel dekker a
         <text name="fh_help_intro_06" text="Standardverdier. Administratoren kan endre hver av dem i innstillingene (siste kolonne)." />
         <text name="fh_help_intro_08" text="Hvor du sjekker åkrene dine" />
         <text name="fh_help_intro_09" text="– Boksen «Sykdommer og skadedyr» nederst til høyre (mens du er på en åker): trusler og stadiet deres, risikoen og hovedårsaken, åkerens vern, ødelagt avling.
-– Kart (ESC &gt; Kart &gt; Plantevern): seks lag – vern, sykdommer, skadedyr, sykdomstyper, skadedyrtyper og en åkeroversikt.
+– Kart (ESC &gt; Kart &gt; Plantevern): fem lag – vern, sykdommer, skadedyr, sykdomstyper og skadedyrtyper.
 – Minikart: bytt lag med venstre Alt + \.
 – Varsler: om en ny trussel, om det alvorlige stadiet, om en trussel som kom fra en naboåker, og om at vernet er slutt når sprøytingen ikke virker helt til innhøsting. De vises i panelet nederst på skjermen og blir stående til du lukker dem med venstre museknap.
 En syk vekst ser normal ut i spillet, så trusler ser du bare disse stedene og ikke på plantene. Korte tips nederst på skjermen viser deg vei steg for steg (du kan slå dem av i innstillingene)." />
@@ -371,7 +366,7 @@ En trussel dukker ikke opp på en tilfeldig dag. Hver dag regner modden ut smitt
 – Ødelagt avling: hvor mye avling det alvorlige stadiet har ødelagt denne sesongen (areal og andel av åkeren).
 Hver spiller velger i innstillingene («Størrelse på åkerboksen») om boksen er full, kort (bare trusler og vern) eller slått av." />
         <text name="fh_help_map_03" text="Kart" />
-        <text name="fh_help_map_04" text="Velg siden «Plantevern» i ESC &gt; Kart. Under tittelen bytter en annen velger med piler mellom seks lag. Et klikk på et punkt i tegnforklaringen skjuler det på kartet. Bare åkre på gården din med en voksende avling vises. Klikk på et jordstykke for å se truslene og vernet på åkrene der. Åkre med en vekst som ikke kan få trusler (f.eks. eng, gress og fangvekster eller en vekst som er slått av i innstillingene) vises ikke, og på en åker delt mellom flere vekster ser du bare delen med sesongens vekst. Laget «Åkeroversikt» viser hver åker i én farge og lister opp åkrene dine under tegnforklaringen, de som haster mest først. Et klikk på en åker i listen flytter kartet dit." />
+        <text name="fh_help_map_04" text="Velg siden «Plantevern» i ESC &gt; Kart. Under tittelen bytter en annen velger med piler mellom fem lag. Et klikk på et punkt i tegnforklaringen skjuler det på kartet. Bare åkre på gården din med en voksende avling vises. Åkre med en vekst som ikke kan få trusler (f.eks. eng, gress og fangvekster eller en vekst som er slått av i innstillingene) vises ikke, og på en åker delt mellom flere vekster ser du bare delen med sesongens vekst." />
         <text name="fh_help_map_06" text="Fargene til trusseltypene" />
         <text name="fh_help_map_08" text="Minikart" />
         <text name="fh_help_map_09" text="Venstre Alt + \ bytter laget på minikartet: vern, sykdommer, skadedyr og ingen lag. Du kan endre tastene under spillet i ESC &gt; Innstillinger &gt; Kontroller, punktet «Field Health – plantevernlag på minikartet» (hovedmenyen viser ikke taster for modder, fordi modder lastes med lagringen). Når du sitter i en traktor med motoren i gang og en sprøyte med soppmiddel eller insektmiddel, og minikartets lag er slått av, slås vernlaget på av seg selv og forsvinner noen sekunder etter at du slår av motoren eller går ut av traktoren. Trykker du på tasten i mellomtiden, blir valget ditt stående. Hvert trykk på tasten viser lagets navn på skjermen. Hver spiller kan slå av denne automatikken i innstillingene («Automatisk lag på minikartet»)." />
@@ -379,7 +374,7 @@ Hver spiller velger i innstillingene («Størrelse på åkerboksen») om boksen 
         <text name="fh_help_pf_01" text="Med Presisjonsgårdbruk fungerer Field Health som en utvidelse av det og bruker jordkartene. I stedet for gjødsling generelt teller nitrogenet sammenlignet med målet, og i stedet for kalking generelt jordens pH." />
         <text name="fh_help_pf_03" text="Det beste vernet er det samme arbeidet du gjør for avlingen: gjødsling til målet, kalking til optimal pH og fangvekster. Konsollkommandoen fhPrecisionFarming skriver i loggen hvordan modden leser data fra Presisjonsgårdbruk." />
         <text name="fh_help_settings" text="Innstillinger" />
-        <text name="fh_help_settings_01" text="Du finner innstillingene for modden i ESC &gt; Innstillinger, på en egen fane, «Field Health», delt inn i deler. De lagres med lagringen. Alle spillere ser dem, men i flerspiller kan bare administratoren endre dem (på en dedikert server logger du først inn som administrator). Hold pekeren over et valg for å se beskrivelsen. «Vanskelighetsgrad» øverst på fanen stiller inn åtte valg på én gang (tabellen nedenfor), og «Egendefinert» betyr at ett av dem har en annen verdi. Delen «Vekster» slår av trusler for utvalgte vekster på kartet. Delen «Spillerens innstillinger» er egen for hver spiller og lagres ikke i det lagrede spillet: den slår de korte tipsene nederst på skjermen av eller på, stiller inn hvor ofte de kommer, lar deg starte dem på nytt og stiller også inn størrelsen på åkerboksen og det automatiske laget på minikartet. Der velger du også hvordan varsler om trusler vises: i panelet nederst på skjermen, som et lite varsel fra spillet eller slått av. Tips og varsler i panelet lukker du med venstre museknap." />
+        <text name="fh_help_settings_01" text="Du finner innstillingene for modden i ESC &gt; Innstillinger, på en egen fane, «Field Health», delt inn i deler. De lagres med lagringen. Alle spillere ser dem, men i flerspiller kan bare administratoren endre dem (på en dedikert server logger du først inn som administrator). Hold pekeren over et valg for å se beskrivelsen. «Vanskelighetsgrad» øverst på fanen stiller inn åtte valg på én gang (tabellen nedenfor), og «Egendefinert» betyr at ett av dem har en annen verdi. Realistisk belønner godt stell og sprøyting i tide, og Brutal tilgir ingen feil: begge stiller også inn innvirkningen fra stell og vær, hvor lenge en sprøyting virker, trusler på kløver og luserne og noen få andre valg. Når du går tilbake til et Casual-nivå, går disse også tilbake. Delen «Samarbeid med modder» vises bare når en modd som Field Health samarbeider med er aktiv, og lar deg slå av samarbeidet. Delen «Vekster» slår av trusler for utvalgte vekster på kartet. Delen «Spillerens innstillinger» er egen for hver spiller og lagres ikke i det lagrede spillet: den slår de korte tipsene nederst på skjermen av eller på, stiller inn hvor ofte de kommer, lar deg starte dem på nytt og stiller også inn størrelsen på åkerboksen og det automatiske laget på minikartet. Der velger du også hvordan varsler om trusler vises: i panelet nederst på skjermen, som et lite varsel fra spillet eller slått av. Tips og varsler i panelet lukker du med venstre museknap." />
         <text name="fh_help_tips" text="Tips" />
         <text name="fh_help_tips_01" text="En plan for friske åkre" />
         <text name="fh_help_tips_02" text="1. Gjødsle etter behov, kalk, og ikke så samme vekst to år på rad. Så en fangvekst mellom hovedvekstene.
@@ -511,10 +506,10 @@ Tipshistorikken til hver spiller ligger i spillerens spillprofil (modSettings/FS
         <text name="fh_hud_damage" text="Ødelagt avling" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Vanskelighetsgrad" />
-        <text name="fh_setting_difficulty_desc" text="Stiller inn flere av valgene nedenfor på én gang: den rolige starten, sjansen for sykdommer og skadedyr, truslenes utvikling og utbredelse, spredningen til naboåkre, skaden på avlingen og dekningen for fullt vern. Alle andre innstillinger forblir som de er. Etterpå kan du endre hvert av dem for seg, og da står det Egendefinert her." />
-        <text name="fh_set_diffEasy" text="Lett" />
-        <text name="fh_set_diffNormal" text="Normal" />
-        <text name="fh_set_diffHard" text="Vanskelig" />
+        <text name="fh_setting_difficulty_desc" text="Stiller inn flere av valgene nedenfor på én gang: den rolige starten, sjansen for sykdommer og skadedyr, truslenes utvikling og utbredelse, spredningen til naboåkre, skaden på avlingen og dekningen for fullt vern. Realistisk belønner godt stell og sprøyting i tide, og Brutal tilgir ingen feil: begge stiller også inn innvirkningen fra stell og vær, hvor lenge en sprøyting virker, trusler på kløver og luserne og noen få andre valg. Når du går tilbake til et Casual-nivå, går disse også tilbake. Alle andre innstillinger forblir som de er. Etterpå kan du endre hvert av dem for seg, og da står det Egendefinert her." />
+        <text name="fh_set_diffEasy" text="Lett (Casual)" />
+        <text name="fh_set_diffNormal" text="Normal (Casual)" />
+        <text name="fh_set_diffHard" text="Vanskelig (Casual)" />
         <text name="fh_set_diffCustom" text="Egendefinert" />
         <text name="fh_setting_ownFields" text="Åkrer anlagt av spillere" />
         <text name="fh_setting_ownFields_desc" text="Om åkrer som spillere har anlagt fra bunnen av, utenfor kartets åkrer, kan få sykdommer og skadedyr. En slik åker får nummeret til jordstykket den ligger på (med en bokstav hvis det er flere åkrer der), og sesongen dens telles fra dagen modden finner den. Når dette er slått av, forblir avlinger utenfor kartets åkrer friske." />
@@ -527,14 +522,22 @@ Tipshistorikken til hver spiller ligger i spillerens spillprofil (modSettings/FS
         <text name="fh_alert_title_expired" text="Vernet er over" />
         <text name="fh_alert_expiredDisease" text="Åker %s (%s): vernet mot sykdommer er over. Sprøyt igjen: %s." />
         <text name="fh_alert_expiredPest" text="Åker %s (%s): vernet mot skadedyr er over. Sprøyt igjen: %s." />
-        <text name="fh_map_layerFields" text="Åkeroversikt" />
-        <text name="fh_map_fieldThreat" text="Trussel" />
-        <text name="fh_map_fieldUnprotected" text="Ikke fullt vern" />
-        <text name="fh_map_fieldFine" text="Alt i orden" />
-        <text name="fh_tip_overview_title" text="Alle åkrene på én liste" />
-        <text name="fh_tip_overview" text="Med mange åkrer er det lett å miste oversikten, derfor har kartsiden %s et lag som heter %s. Der har hver åker én farge: rød ved en trussel, gul uten fullt vern og grønn når den ikke trenger noe akkurat nå. Under tegnforklaringen står åkrene dine med truslene sine, de som haster mest først. Klikk på en åker i listen, så flytter kartet seg dit." />
         <text name="fh_tip_ownField_title" text="Din egen åker" />
         <text name="fh_tip_ownField" text="Field Health har funnet en åker som er anlagt fra bunnen av, og gitt den nummer %s etter jordstykket den ligger på. Fra nå av fungerer den som alle andre åkrer: den kan få sykdommer og skadedyr, har sitt eget vern, og du ser den på kartet og i varsler. Sesongen dens starter i dag, så ingenting fra fortiden teller mot den. Slike åkrer kan slås av i moddens innstillinger." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="vassmettet jord" />
+        <text name="fh_cause_compaction" text="pakket jord" />
+        <text name="fh_cause_drought" text="tørke" />
+        <text name="fh_cause_weakRoots" text="svake røtter" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Realistisk" />
+        <text name="fh_set_diffBrutal" text="Brutal" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Samarbeid med modder" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Om Field Health samarbeider med Realistic Water &amp; Soil Management: vann i jorda, vassmettet og pakket jord, tørke og svake røtter endrer risikoen og stedene der trusler starter, og den modden får beskjed om ødelagt avling. Av: begge moddene fungerer hver for seg." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Om lagene fra Field Health er sider på minikartet i MiniMap Plus. Av: du bytter dem bare med deres egen tast. Gjelder bare deg og lagres ikke i det lagrede spillet." />
 
 
 

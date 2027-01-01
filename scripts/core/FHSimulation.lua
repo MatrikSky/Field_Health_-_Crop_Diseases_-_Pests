@@ -120,6 +120,7 @@ end
 
 function FHSimulation:load()
     FHWeather:reset()
+    FHWaterSoil.reset()
     self.fields = {}
     self.farmThreats = {}
     self.dailyQueue = {}
@@ -508,11 +509,12 @@ function FHSimulation:getDailyHazards(snapshot, category, evaluation)
     local seasonPressure = -math.log(1 - math.min(chance, 0.99))
     local scale = FHSimulation.getCropPressureScale(evaluation.threats)
     local month, days = FHUtil.getMonth(), FHUtil.getDaysPerPeriod()
+    local wetnessShift = FHWaterSoil.getWetnessShift(FHWaterSoil.getSnapshotState(snapshot))
     for _, item in ipairs(evaluation.threats) do
         local threat = item.threat
         local timing = FHThreats.getTiming(threat, snapshot.stage, month)
         if timing > 0 then
-            local hazard = seasonPressure * scale * threat.prevalence * item.multiplier * timing * FHWeather:getFactor(threat)
+            local hazard = seasonPressure * scale * threat.prevalence * item.multiplier * timing * FHWeather:getFactor(threat, wetnessShift)
                 / (threat.exposure * days)
             hazards[#hazards + 1] = {threat = threat, weight = hazard}
             total = total + hazard
@@ -555,10 +557,10 @@ function FHSimulation:buildPressure(field, entry, snapshot, category, evaluation
         return
     end
     local threat = FHRisk.pickCandidate(hazards)
-    self:startThreat(field, entry, threat, farmId, FHRisk.getWeedSpots(threat, snapshot, entry))
+    self:startThreat(field, entry, threat, farmId, FHRisk.getOutbreakSpots(threat, snapshot, entry))
 end
 
--- spots: places where the outbreak starts (weeds that brought it), or nil
+-- spots: places where the outbreak starts (FHRisk.getOutbreakSpots), or nil
 function FHSimulation:startThreat(field, entry, threat, farmId, spots)
     if threat == nil or self:placeOutbreak(field, threat, 1, spots) <= 0 then
         return false
@@ -601,7 +603,7 @@ function FHSimulation:placeOutbreak(field, threat, severity, spots)
             local patch = FHFieldMap.newPatch(self:rollPatchRadius(field))
             local x, z = nil, nil
             if spots ~= nil and #spots > 0 and attempt <= 4 then
-                local spot = spots[math.random(#spots)]
+                local spot = FHRisk.pickSpot(spots)
                 x, z = FHFieldMap:usablePoint(field, spot.x, spot.z, threat.category)
             end
             if x == nil then
@@ -1069,50 +1071,6 @@ function FHSimulation:isSprayNeeded(sx, sz, wx, wz, hx, hz, category)
     return false
 end
 
--- State of a growing field for the overview on the map.
-FHSimulation.STATUS = {fine = 1, unprotected = 2, threat = 3}
-
-function FHSimulation:getFieldStatus(entry)
-    local status = FHSimulation.STATUS.fine
-    for _, category in ipairs(FHThreats.CATEGORIES) do
-        if FHSettings.isCategoryOn(category) then
-            if self:getActiveThreat(entry, category) ~= nil then
-                return FHSimulation.STATUS.threat
-            elseif not entry.stageProtected and FHSimulation.needsProtection(entry, category)
-                and self:getProtection(entry, category) < FHSettings.get("protectionThreshold") then
-                status = FHSimulation.STATUS.unprotected
-            end
-        end
-    end
-    return status
-end
-
--- Lowest protection of the growing fields of a farmland, nil without crops
--- that can get threats. Crops without threats of a category leave it out.
-function FHSimulation:getFarmlandProtection(farmlandId)
-    local disease, pest, found = 1, 1, false
-    for _, field in ipairs(FHUtil.getFields()) do
-        if field.farmland ~= nil and field.farmland.id == farmlandId then
-            local entry = self:getEntry(FHUtil.getFieldId(field))
-            if entry ~= nil and entry.cropActive and FHThreats.canGetThreats(entry.cropFruitName) then
-                found = true
-                if not entry.stageProtected then
-                    if FHSimulation.needsProtection(entry, "disease") then
-                        disease = math.min(disease, entry.diseaseProtection or 0)
-                    end
-                    if FHSimulation.needsProtection(entry, "pest") then
-                        pest = math.min(pest, entry.pestProtection or 0)
-                    end
-                end
-            end
-        end
-    end
-    if found then
-        return disease, pest
-    end
-    return nil
-end
-
 ---------------------------------------------------------------------------
 -- Alerts
 ---------------------------------------------------------------------------
@@ -1192,7 +1150,8 @@ function FHSimulation:forceThreat(fieldId, threatKey, severity)
     end
     severity = FHUtil.clamp(tonumber(severity) or 1, 1, FHThreats.MAX_SEVERITY)
     FHFieldMap.cropFilter = self:getCropFilter(entry)
-    local placed = self:placeOutbreak(field, threat, severity)
+    local placed = self:placeOutbreak(field, threat, severity,
+        FHRisk.getOutbreakSpots(threat, FHRisk.getFieldSnapshot(field, entry.cropFruitName), entry))
     FHFieldMap.cropFilter = nil
     if placed <= 0 then
         self:clearThreat(entry, threat.category)

@@ -153,11 +153,6 @@
         <text name="fh_map_low" text="Ușor" />
         <text name="fh_map_medium" text="Mediu" />
         <text name="fh_map_high" text="Grav" />
-        <text name="fh_map_diseaseLabel" text="Boală:" />
-        <text name="fh_map_pestLabel" text="Dăunători:" />
-        <text name="fh_map_diseaseProtectionLabel" text="Protecție – boli:" />
-        <text name="fh_map_pestProtectionLabel" text="Protecție – dăunători:" />
-        <text name="fh_map_protectedUntilHarvest" text="activă" />
         <text name="input_FH_MINIMAP_LAYER" text="Field Health – stratul protecției plantelor pe minihartă" />
 
         <!-- Settings -->
@@ -177,7 +172,7 @@
         <text name="fh_setting_gracePeriod" text="Început liniștit" />
         <text name="fh_setting_gracePeriod_desc" text="Fără boli sau dăunători noi în primii ani de joc, ca să-ți poți pune mai întâi ferma pe picioare. Primul an și Primii doi ani se numără după anul din calendarul jocului, așa că într-o salvare mai veche începutul liniștit poate fi deja încheiat. Amenințările care sunt deja pe parcele evoluează normal. Dezactivat: amenințările pot apărea de la început." />
         <text name="fh_setting_precisionFarming" text="Datele Agriculturii de precizie" />
-        <text name="fh_setting_precisionFarming_desc" text="Dacă hărțile de azot, pH și sol ale Agriculturii de precizie modifică riscul amenințărilor. Dezactivat: modul folosește în schimb datele de bază ale parcelei din joc, ca fără Agricultura de precizie. Fără Agricultura de precizie această setare nu schimbă nimic." />
+        <text name="fh_setting_precisionFarming_desc" text="Dacă hărțile de azot, pH și sol ale Agriculturii de precizie modifică riscul amenințărilor. Dezactivat: modul folosește în schimb datele de bază ale parcelei din joc, ca fără Agricultura de precizie." />
         <text name="fh_setting_aiSprayNeeded" text="IA stropește doar unde e nevoie" />
         <text name="fh_setting_aiSprayNeeded_desc" text="Activat: ajutoarele IA cu fungicid sau insecticid stropesc doar culturile în creștere de pe parcelele încă neprotejate și focarele, restul contează ca făcut, ceea ce economisește produs. Dezactivat: stropesc toată parcela, ca cu orice alt lichid." />
         <text name="fh_setting_preSowingSpray" text="Stropire înainte de semănat" />
@@ -188,7 +183,7 @@
         <text name="fh_setting_fieldInfoRisk_desc" text="Dacă informațiile parcelei arată riscul de boli și dăunători al parcelei și cauza lui principală. Dezactivat: se văd doar amenințările și protecția, așa că fereastra rămâne mai scurtă." />
         <text name="fh_settings_tab" text="Field Health" />
         <text name="fh_setting_enabled" text="Tot modul" />
-        <text name="fh_setting_enabled_desc" text="Pornește sau oprește Field Health. Dezactivat: nu mai apar boli sau dăunători noi, cele existente nu mai evoluează și nu mai distrug culturile, informațiile parcelei, datele parcelei pe hartă și minimapa nu mai arată nimic din mod, iar ajutoarele IA stropesc ca fără el. Datele parcelelor tale se păstrează, așa că totul continuă când pornești din nou modul." />
+        <text name="fh_setting_enabled_desc" text="Pornește sau oprește Field Health. Dezactivat: nu mai apar boli sau dăunători noi, cele existente nu mai evoluează și nu mai distrug culturile, informațiile parcelei și minimapa nu mai arată nimic din mod, iar ajutoarele IA stropesc ca fără el. Datele parcelelor tale se păstrează, așa că totul continuă când pornești din nou modul." />
         <text name="fh_setting_diseaseChance" text="Șansa de boală pe sezon" />
         <text name="fh_setting_diseaseChance_desc" text="Șansa de bază ca o parcelă lucrată normal să se îmbolnăvească într-un sezon (de la semănat la recoltare). Este doar un punct de plecare: o tehnologie bună (gunoi de grajd, culturi intermediare, rotația culturilor, pH și azot potrivite) o scade, neglijența (fără fertilizare, monocultură, fără arătură, sol acid) o crește de câteva ori. Stropirea cu fungicid înainte să apară o boală o reduce la zero până la recoltare. 0% dezactivează bolile." />
         <text name="fh_setting_pestChance" text="Șansa de dăunători pe sezon" />
@@ -299,7 +294,7 @@ Modul este realist, dar îngăduitor cu jocul relaxat: o amenințare nu acoperă
         <text name="fh_help_intro_06" text="Valori implicite. Administratorul poate schimba fiecare dintre ele în setări (ultima coloană)." />
         <text name="fh_help_intro_08" text="Unde verifici parcelele" />
         <text name="fh_help_intro_09" text="– Panoul „Boli și dăunători” din dreapta jos (când ești pe o parcelă): amenințările cu stadiul lor, riscul și cauza lui principală, protecția parcelei, cultura distrusă.
-– Harta (ESC &gt; Hartă &gt; Protecția plantelor): șase straturi – protecție, boli, dăunători, tipuri de boli, tipuri de dăunători și starea parcelelor.
+– Harta (ESC &gt; Hartă &gt; Protecția plantelor): cinci straturi – protecție, boli, dăunători, tipuri de boli și tipuri de dăunători.
 – Miniharta: schimbi stratul cu Alt stânga + \.
 – Notificări: despre o amenințare nouă, despre stadiul grav, despre o amenințare venită de pe o parcelă vecină și despre sfârșitul protecției, când stropirea nu ține până la recoltare. Apar în panoul din partea de jos a ecranului și rămân până le închizi cu butonul stâng al mouse-ului.
 O cultură bolnavă arată normal în joc, așa că amenințările le vezi doar în aceste locuri, nu pe plante. Sfaturi scurte în partea de jos a ecranului te ghidează pas cu pas (le poți opri din setări)." />
@@ -371,7 +366,7 @@ O amenințare nu apare într-o zi oarecare. În fiecare zi modul calculează pre
 – Cultură distrusă: câtă cultură a distrus stadiul grav în acest sezon (suprafața și partea din parcelă).
 Fiecare jucător alege în setări („Mărimea panoului parcelei”) dacă panoul este complet, scurt (doar amenințări și protecție) sau oprit." />
         <text name="fh_help_map_03" text="Harta" />
-        <text name="fh_help_map_04" text="În ESC &gt; Hartă alege pagina „Protecția plantelor”. Sub titlul ei, un al doilea selector cu săgeți comută între șase straturi. Un clic pe o intrare din legendă o ascunde pe hartă. Sunt afișate doar parcelele fermei tale cu o cultură în creștere. Dă clic pe un teren ca să vezi amenințările și protecția parcelelor lui. Parcelele cu o cultură care nu poate primi amenințări (de ex. pajiști, iarbă și culturi intermediare sau o cultură oprită din setări) nu sunt afișate, iar pe o parcelă împărțită între mai multe culturi se vede doar partea cu cultura sezonului. Stratul „Starea parcelelor” arată fiecare parcelă într-o singură culoare și îți enumeră parcelele sub legendă, cele mai urgente primele. Un clic pe o parcelă din această listă mută harta la ea." />
+        <text name="fh_help_map_04" text="În ESC &gt; Hartă alege pagina „Protecția plantelor”. Sub titlul ei, un al doilea selector cu săgeți comută între cinci straturi. Un clic pe o intrare din legendă o ascunde pe hartă. Sunt afișate doar parcelele fermei tale cu o cultură în creștere. Parcelele cu o cultură care nu poate primi amenințări (de ex. pajiști, iarbă și culturi intermediare sau o cultură oprită din setări) nu sunt afișate, iar pe o parcelă împărțită între mai multe culturi se vede doar partea cu cultura sezonului." />
         <text name="fh_help_map_06" text="Culorile tipurilor de amenințări" />
         <text name="fh_help_map_08" text="Miniharta" />
         <text name="fh_help_map_09" text="Alt stânga + \ schimbă stratul minihărții: protecție, boli, dăunători și niciun strat. Poți schimba tastele în timpul jocului în ESC &gt; Setări &gt; Comenzi, la intrarea „Field Health – stratul protecției plantelor pe minihartă” (meniul principal nu arată tastele modurilor, pentru că modurile se încarcă împreună cu jocul salvat). Când stai într-un tractor pornit cu o mașină de stropit cu fungicid sau insecticid și stratul de pe minihartă este oprit, stratul de protecție pornește singur și dispare la câteva secunde după ce oprești motorul sau cobori din tractor. Dacă între timp apeși tasta, rămâne alegerea ta. Fiecare apăsare a tastei arată pe ecran numele stratului. Fiecare jucător poate opri această pornire automată din setări („Strat automat pe minihartă”)." />
@@ -379,7 +374,7 @@ Fiecare jucător alege în setări („Mărimea panoului parcelei”) dacă pano
         <text name="fh_help_pf_01" text="Cu Agricultură de precizie, Field Health funcționează ca o extensie a lui și folosește hărțile lui de sol. În loc de fertilizare în general contează azotul comparat cu valoarea țintă, iar în loc de aplicarea varului în general, pH-ul solului." />
         <text name="fh_help_pf_03" text="Cea mai bună protecție este aceeași muncă pe care o faci pentru producție: fertilizare până la valoarea țintă, aplicarea varului până la pH-ul optim și culturi intermediare. Comanda de consolă fhPrecisionFarming scrie în log cum citește modul datele din Agricultură de precizie." />
         <text name="fh_help_settings" text="Setări" />
-        <text name="fh_help_settings_01" text="Setările modului se află în ESC &gt; Setări, într-o filă proprie numită „Field Health”, împărțită în secțiuni. Sunt salvate odată cu jocul. Le vede orice jucător, dar în multiplayer doar administratorul le poate schimba (pe un server dedicat, conectează-te mai întâi ca administrator). Treci cu mouse-ul peste o opțiune ca să vezi descrierea ei. „Nivel de dificultate”, în partea de sus a filei, setează opt opțiuni dintr-odată (tabelul de mai jos), iar „Personalizat” înseamnă că una dintre ele are altă valoare. Secțiunea „Culturi” oprește amenințările unor culturi de pe hartă. Secțiunea „Setările jucătorului” este separată pentru fiecare jucător și nu intră în salvare: pornește sau oprește sfaturile scurte din partea de jos a ecranului, le setează frecvența, le poate reporni și setează și mărimea panoului parcelei și stratul automat de pe minihartă. Tot acolo alegi cum sunt afișate notificările despre amenințări: în panoul din partea de jos a ecranului, ca o notificare mică a jocului sau oprite. Sfaturile și notificările din panou le închizi cu butonul stâng al mouse-ului." />
+        <text name="fh_help_settings_01" text="Setările modului se află în ESC &gt; Setări, într-o filă proprie numită „Field Health”, împărțită în secțiuni. Sunt salvate odată cu jocul. Le vede orice jucător, dar în multiplayer doar administratorul le poate schimba (pe un server dedicat, conectează-te mai întâi ca administrator). Treci cu mouse-ul peste o opțiune ca să vezi descrierea ei. „Nivel de dificultate”, în partea de sus a filei, setează opt opțiuni dintr-odată (tabelul de mai jos), iar „Personalizat” înseamnă că una dintre ele are altă valoare. Realist răsplătește tehnologia bună și stropirea la timp, iar Brutal nu iartă greșelile: ambele setează și influența tehnologiei și a vremii, durata de acțiune a stropirii, amenințările trifoiului și lucernei și alte câteva opțiuni. Când revii la un nivel Casual, revin și aceste opțiuni. Secțiunea „Cooperarea cu alte moduri” apare doar când este activ un mod cu care cooperează Field Health și permite oprirea acestei cooperări. Secțiunea „Culturi” oprește amenințările unor culturi de pe hartă. Secțiunea „Setările jucătorului” este separată pentru fiecare jucător și nu intră în salvare: pornește sau oprește sfaturile scurte din partea de jos a ecranului, le setează frecvența, le poate reporni și setează și mărimea panoului parcelei și stratul automat de pe minihartă. Tot acolo alegi cum sunt afișate notificările despre amenințări: în panoul din partea de jos a ecranului, ca o notificare mică a jocului sau oprite. Sfaturile și notificările din panou le închizi cu butonul stâng al mouse-ului." />
         <text name="fh_help_tips" text="Sfaturi" />
         <text name="fh_help_tips_01" text="Un plan pentru parcele sănătoase" />
         <text name="fh_help_tips_02" text="1. Fertilizează după nevoie, aplică var și nu semăna aceeași cultură doi ani la rând. Între culturile principale seamănă o cultură intermediară.
@@ -511,10 +506,10 @@ Istoricul sfaturilor fiecărui jucător e păstrat în profilul lui de joc (modS
         <text name="fh_hud_damage" text="Cultură distrusă" />
         <!-- 1.7 -->
         <text name="fh_setting_difficulty" text="Nivel de dificultate" />
-        <text name="fh_setting_difficulty_desc" text="Setează dintr-odată mai multe dintre opțiunile de mai jos: începutul liniștit, șansa de boli și dăunători, evoluția și extinderea amenințărilor, răspândirea pe parcelele vecine, pagubele la cultură și acoperirea pentru protecție completă. Celelalte setări rămân cum sunt. Poți schimba apoi fiecare dintre aceste opțiuni separat, iar atunci aici apare Personalizat." />
-        <text name="fh_set_diffEasy" text="Ușor" />
-        <text name="fh_set_diffNormal" text="Normal" />
-        <text name="fh_set_diffHard" text="Greu" />
+        <text name="fh_setting_difficulty_desc" text="Setează dintr-odată mai multe dintre opțiunile de mai jos: începutul liniștit, șansa de boli și dăunători, evoluția și extinderea amenințărilor, răspândirea pe parcelele vecine, pagubele la cultură și acoperirea pentru protecție completă. Realist răsplătește tehnologia bună și stropirea la timp, iar Brutal nu iartă greșelile: ambele setează și influența tehnologiei și a vremii, durata de acțiune a stropirii, amenințările trifoiului și lucernei și alte câteva opțiuni. Când revii la un nivel Casual, revin și aceste opțiuni. Celelalte setări rămân cum sunt. Poți schimba apoi fiecare dintre aceste opțiuni separat, iar atunci aici apare Personalizat." />
+        <text name="fh_set_diffEasy" text="Ușor (Casual)" />
+        <text name="fh_set_diffNormal" text="Normal (Casual)" />
+        <text name="fh_set_diffHard" text="Greu (Casual)" />
         <text name="fh_set_diffCustom" text="Personalizat" />
         <text name="fh_setting_ownFields" text="Parcele create de jucători" />
         <text name="fh_setting_ownFields_desc" text="Dacă parcelele create de jucători de la zero, în afara parcelelor hărții, pot avea boli și dăunători. O astfel de parcelă primește numărul terenului pe care se află (cu o literă dacă sunt mai multe parcele), iar sezonul ei se numără din ziua în care o găsește modul. Cu opțiunea dezactivată, culturile din afara parcelelor hărții rămân sănătoase." />
@@ -527,14 +522,22 @@ Istoricul sfaturilor fiecărui jucător e păstrat în profilul lui de joc (modS
         <text name="fh_alert_title_expired" text="Protecția s-a încheiat" />
         <text name="fh_alert_expiredDisease" text="Parcela %s (%s): protecția împotriva bolilor s-a încheiat. Tratament nou: %s." />
         <text name="fh_alert_expiredPest" text="Parcela %s (%s): protecția împotriva dăunătorilor s-a încheiat. Tratament nou: %s." />
-        <text name="fh_map_layerFields" text="Starea parcelelor" />
-        <text name="fh_map_fieldThreat" text="Amenințare" />
-        <text name="fh_map_fieldUnprotected" text="Fără protecție completă" />
-        <text name="fh_map_fieldFine" text="Totul în regulă" />
-        <text name="fh_tip_overview_title" text="Toate parcelele într-o listă" />
-        <text name="fh_tip_overview" text="Când ai multe parcele, e ușor să pierzi șirul, de aceea pagina hărții %s are un strat numit %s. Acolo fiecare parcelă are o singură culoare: roșu pentru o amenințare, galben pentru o parcelă fără protecție completă și verde pentru una care acum nu are nevoie de nimic. Sub legendă este lista parcelelor tale cu amenințările lor, cele mai urgente primele. Dă clic pe o parcelă din listă și harta se mută la ea." />
         <text name="fh_tip_ownField_title" text="Propria ta parcelă" />
         <text name="fh_tip_ownField" text="Field Health a găsit o parcelă creată de la zero și i-a dat numărul %s, după terenul pe care se află. De acum funcționează ca oricare alta: poate avea boli și dăunători, are propria protecție și o vezi pe hartă și în notificări. Sezonul ei începe azi, așa că nimic din trecut nu îi dăunează. Astfel de parcele pot fi dezactivate în setările modului." />
+        <!-- Realistic Water & Soil Management -->
+        <text name="fh_cause_waterlogged" text="sol îmbibat cu apă" />
+        <text name="fh_cause_compaction" text="sol compactat" />
+        <text name="fh_cause_drought" text="secetă" />
+        <text name="fh_cause_weakRoots" text="rădăcini slabe" />
+        <!-- Difficulty levels (1.8) -->
+        <text name="fh_set_diffRealistic" text="Realist" />
+        <text name="fh_set_diffBrutal" text="Brutal" />
+        <!-- Cooperation with other mods -->
+        <text name="fh_settings_section_mods" text="Cooperarea cu alte moduri" />
+        <text name="fh_setting_waterSoil" text="Realistic Water &amp; Soil Management" />
+        <text name="fh_setting_waterSoil_desc" text="Dacă Field Health cooperează cu Realistic Water &amp; Soil Management: apa din sol, solul îmbibat cu apă sau compactat, seceta și rădăcinile slabe schimbă riscul și locurile în care încep amenințările, iar celălalt mod află despre cultura distrusă. Dezactivat: fiecare mod funcționează separat." />
+        <text name="fh_setting_miniMapPlus" text="MiniMap Plus" />
+        <text name="fh_setting_miniMapPlus_desc" text="Dacă straturile Field Health sunt pagini ale minihărții din MiniMap Plus. Dezactivat: le schimbi doar cu tasta lor. Se aplică doar ție și nu intră în salvare." />
 
 
 

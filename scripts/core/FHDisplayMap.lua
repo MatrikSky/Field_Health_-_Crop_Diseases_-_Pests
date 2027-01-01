@@ -6,15 +6,13 @@
 --   protection (bits 0-1): 1 = not sprayed, 2 = one product, 3 = both products
 --   disease    (bits 2-4): 1 = healthy, 2..4 = severity low, medium, high
 --   pest       (bits 5-7): same as disease
---   field      (bits 8-9): state of the whole field (FHSimulation.STATUS)
 FHDisplayMap = {}
 
-FHDisplayMap.BITS = 10
+FHDisplayMap.BITS = 8
 FHDisplayMap.LAYERS = {
     protection = {first = 0, bits = 2},
     disease = {first = 2, bits = 3},
     pest = {first = 5, bits = 3},
-    field = {first = 8, bits = 2},
     threatType = {first = 0, bits = FHThreats.ID_BITS, typeMap = true}
 }
 -- Fields are checked this often for sowing, harvest and owner changes (ms).
@@ -53,7 +51,7 @@ end
 
 function FHDisplayMap:forgetFields()
     self.visible = {} -- what a field shows: {[field id] = text}, nil = not drawn
-    self.views = {} -- how its cells are drawn: {test, fullProtection, enough, status}
+    self.views = {} -- how its cells are drawn: {test, fullProtection, enough}
     self.crops = {} -- grid points with the crop: {crop, count, points, isOld}
     self.jobs = {}
     self.scanTimer = 0
@@ -98,7 +96,6 @@ function FHDisplayMap:drawCells(view, z, first, last)
             if view.fullProtection or protectionOf[raw] == view.enough then
                 value = value - value % 4 + 3
             end
-            value = value + view.status * 256
         end
         if value ~= startValue or threatId ~= startThreat then
             if startValue ~= nil then
@@ -259,14 +256,14 @@ function FHDisplayMap:scan()
 end
 
 function FHDisplayMap:setView(field, fieldId, crop)
-    local text, entry, status, enough = nil, FHSimulation:getEntry(fieldId), 0, nil
+    local text, entry, enough = nil, FHSimulation:getEntry(fieldId), nil
     if crop ~= nil and entry ~= nil then
         -- while a part is harvested the number of points changes and the
         -- field is drawn again
         local isPart = crop.count < crop.points
-        status, enough = FHSimulation:getFieldStatus(entry), getEnough(entry)
+        enough = getEnough(entry)
         text = crop.name .. "|" .. (isPart and "part" .. crop.count or "all") .. (entry.stageProtected and "|ripe" or "")
-            .. (enough ~= nil and "|one" .. enough or "") .. "|" .. status
+            .. (enough ~= nil and "|one" .. enough or "")
     end
     if text == self.visible[fieldId] then
         return
@@ -275,7 +272,7 @@ function FHDisplayMap:setView(field, fieldId, crop)
     self.views[fieldId] = nil
     if crop ~= nil and entry ~= nil then
         local filter = crop.count < crop.points and FHSimulation:getCropFilter(entry) or nil
-        self.views[fieldId] = {test = filter or isGround, fullProtection = entry.stageProtected == true, enough = enough, status = status}
+        self.views[fieldId] = {test = filter or isGround, fullProtection = entry.stageProtected == true, enough = enough}
     end
     self:queueField(fieldId, FHFieldMap:getFieldRuns(field))
 end

@@ -41,9 +41,14 @@ function FHCropDamage.destroyAt(field, x, z, radius)
             local turn = MathUtil.randomFloat(0, math.pi * 0.5)
             local ux, uz = math.cos(turn) * size, math.sin(turn) * size
             local sx, sz = cx - ux + uz, cz - uz - ux
-            modifier:setParallelogramWorldCoords(sx, sz, sx + 2 * ux, sz + 2 * uz, sx - 2 * uz, sz + 2 * ux, DensityCoordType.POINT_POINT_POINT)
+            local wx, wz, hx, hz = sx + 2 * ux, sz + 2 * uz, sx - 2 * uz, sz + 2 * ux
+            modifier:setParallelogramWorldCoords(sx, sz, wx, wz, hx, hz, DensityCoordType.POINT_POINT_POINT)
             local _, pieceChanged = modifier:executeSetWithStats(0, filter)
-            changed = changed + (pieceChanged or 0)
+            pieceChanged = pieceChanged or 0
+            changed = changed + pieceChanged
+            if pieceChanged > 0 then
+                FHWaterSoil.onCropRemoved(sx, sz, wx, wz, hx, hz)
+            end
         end
     end
     return changed

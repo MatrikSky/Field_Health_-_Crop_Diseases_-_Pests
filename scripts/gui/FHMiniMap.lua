@@ -41,18 +41,26 @@ function FHMiniMap:getLayer()
 end
 
 function FHMiniMap:setLayer(index)
+    local old = self.layerIndex
     self.layerIndex = index
     local layer = self:getLayer()
     if layer ~= nil then
         self.overlay:show(layer)
     end
+    FHUtil.protect("MiniMap Plus", FHMiniMapPlus.onLayerChanged, FHMiniMapPlus, old, index)
 end
 
-function FHMiniMap:switchLayer()
+-- The player chooses a layer, so the automatic one stays away until the
+-- sprayer is left.
+function FHMiniMap:keepChoice()
     if self.sprayHold > 0 then
         self.manual = true
         self.autoShown = false
     end
+end
+
+function FHMiniMap:switchLayer()
+    self:keepChoice()
     self:setLayer((self.layerIndex + 1) % (FHMapLayers.MINIMAP_COUNT + 1))
     self:notifyLayer()
 end
@@ -225,7 +233,8 @@ end
 function FHMiniMap:drawLabel(map)
     local layer = self:getLayer()
     local layout = map.layout
-    if layer == nil or not FHSettings.isOn("enabled") or not isMinimap(map) or layout.drawCoordinates == nil then
+    if layer == nil or not FHSettings.isOn("enabled") or not isMinimap(map) or layout.drawCoordinates == nil
+        or FHMiniMapPlus:isActive() then
         return
     end
     local offset = layout.coordOffsetY or 0

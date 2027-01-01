@@ -22,7 +22,7 @@ FHTips.FILE = "modSettings/FS25_FieldHealth/tips.xml"
 FHTips.FILE_VERSION = 1
 
 -- General tips in the order they are shown.
-FHTips.GENERAL = {"welcome", "monitoring", "products", "whenToSpray", "protection", "overview", "farming", "weather", "aiHelper", "settings"}
+FHTips.GENERAL = {"welcome", "monitoring", "products", "whenToSpray", "protection", "farming", "weather", "aiHelper", "settings"}
 -- Event tips in the order they are shown when several wait; threat tips
 -- (id THREAT_PREFIX .. threat name) come before all of them.
 FHTips.EVENTS = {"severe", "ownField", "sprayerReady", "spraying"}
@@ -30,7 +30,7 @@ FHTips.EVENTS = {"severe", "ownField", "sprayerReady", "spraying"}
 -- running vehicle with a sprayer of our liquid, "spraying" while spraying it.
 FHTips.CONTEXTS = {
     monitoring = "ready", products = "ready", whenToSpray = "ready", farming = "ready",
-    weather = "ready", aiHelper = "ready", settings = "ready", protection = "spraying", overview = "ready"
+    weather = "ready", aiHelper = "ready", settings = "ready", protection = "spraying"
 }
 -- the situation lasts this long before a general tip of it comes (ms)
 FHTips.CONTEXT_DELAY = 10000
@@ -89,6 +89,7 @@ function FHTips:load()
     self.alertStyle = FHTips.DEFAULT_ALERT_STYLE
     self.hudStyle = FHTips.DEFAULT_HUD_STYLE
     self.autoLayer = true
+    self.miniMapPlus = true
     self.seen = {}
     self.queue = {}
     self.alerts = {}
@@ -159,6 +160,10 @@ function FHTips:readFile()
     if autoLayer ~= nil then
         self.autoLayer = autoLayer
     end
+    local miniMapPlus = getXMLBool(xmlFile, "fieldHealthTips#miniMapPlus")
+    if miniMapPlus ~= nil then
+        self.miniMapPlus = miniMapPlus
+    end
     for id in string.gmatch(getXMLString(xmlFile, "fieldHealthTips#seen") or "", "%S+") do
         self.seen[id] = true
     end
@@ -189,6 +194,7 @@ function FHTips:writeFile()
     setXMLInt(xmlFile, "fieldHealthTips#alertStyle", self.alertStyle or FHTips.DEFAULT_ALERT_STYLE)
     setXMLInt(xmlFile, "fieldHealthTips#hudStyle", self.hudStyle or FHTips.DEFAULT_HUD_STYLE)
     setXMLBool(xmlFile, "fieldHealthTips#autoLayer", self.autoLayer ~= false)
+    setXMLBool(xmlFile, "fieldHealthTips#miniMapPlus", self.miniMapPlus ~= false)
     setXMLString(xmlFile, "fieldHealthTips#seen", table.concat(seen, " "))
     saveXMLFile(xmlFile)
     delete(xmlFile)
@@ -254,6 +260,16 @@ end
 
 function FHTips:isAutoLayerOn()
     return self.autoLayer ~= false
+end
+
+-- Whether our layers are pages of MiniMap Plus (FHMiniMapPlus).
+function FHTips:setMiniMapPlus(isOn)
+    self.miniMapPlus = isOn == true
+    self:writeFile()
+end
+
+function FHTips:isMiniMapPlusOn()
+    return self.miniMapPlus ~= false
 end
 
 -- Texts of a list of choices ({text = key}) for the menu.
@@ -362,8 +378,6 @@ function FHTips.getArguments(id, extra)
     local threshold = tostring(math.floor(FHSettings.get("protectionThreshold") * 100 + 0.5))
     if id == "monitoring" or id == "sprayerReady" then
         return {FHUtil.text("fh_map_page")}
-    elseif id == "overview" then
-        return {FHUtil.text("fh_map_page"), FHUtil.text("fh_map_layerFields")}
     elseif id == "ownField" then
         return {extra or "?"}
     elseif id == "protection" then

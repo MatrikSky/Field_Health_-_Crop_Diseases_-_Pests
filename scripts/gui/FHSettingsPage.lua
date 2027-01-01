@@ -108,13 +108,27 @@ local function deleteElement(element)
     end
 end
 
--- Names of the crops of the map, to see whether the crops section fits.
-local function cropKey(crops)
+-- Active mods Field Health works with, in this order; each can be switched off.
+-- The first two are settings of the game, MiniMap Plus is the choice of each
+-- player (FHTips).
+local function listMods()
+    local names = {}
+    for _, mod in ipairs({{"precisionFarming", FHPrecisionFarming.isActive}, {"waterSoil", FHWaterSoil.isLoaded}, {"miniMapPlus", FHMiniMapPlus.isLoaded}}) do
+        if mod[2]() then
+            names[#names + 1] = mod[1]
+        end
+    end
+    return names
+end
+
+-- Names of the crops of the map and of the active mods, to see whether the
+-- sections that depend on them fit.
+local function dynamicKey(crops)
     local names = {}
     for _, crop in ipairs(crops) do
         names[#names + 1] = crop.name
     end
-    return table.concat(names, " ")
+    return table.concat(names, " ") .. "|" .. table.concat(listMods(), " ")
 end
 
 -- Registers a text in the game's own text table (the menu header reads it
@@ -150,20 +164,21 @@ function FHSettingsPage:install()
         end
         self.difficulty = saved.difficulty
         self:bindDifficulty()
-        -- another map may have other crops: the crops and tips sections are
-        -- built again for it
+        -- another map may have other crops and another game other mods: these
+        -- sections are built again for it
         self.templates, self.dynamic = saved.templates, saved.dynamic
-        if self.templates ~= nil and saved.cropKey ~= cropKey(FHThreats.listMapCrops()) then
+        if self.templates ~= nil and saved.cropKey ~= dynamicKey(FHThreats.listMapCrops()) then
             for _, element in ipairs(self.dynamic or {}) do
                 deleteElement(element)
             end
             self:fillDynamic(self.layout)
             saved.dynamic, saved.cropKey = self.dynamic, self.cropKey
-            saved.cropOptions, saved.tipOptions = self.cropOptions, self.tipOptions
+            saved.cropOptions, saved.tipOptions, saved.modOptions = self.cropOptions, self.tipOptions, self.modOptions
             self.layout:invalidateLayout()
             self:registerFocus(frame, saved.page, saved.tab)
         else
             self.cropOptions, self.tipOptions, self.cropKey = saved.cropOptions or {}, saved.tipOptions or {}, saved.cropKey
+            self.modOptions = saved.modOptions or {}
             self:bindDynamic()
         end
         return true
@@ -224,7 +239,7 @@ function FHSettingsPage:install()
     local saved = frame.fieldHealthSettings
     saved.difficulty = self.difficulty
     saved.templates, saved.dynamic, saved.cropKey, saved.page, saved.tab = self.templates, self.dynamic, self.cropKey, page, tab
-    saved.cropOptions, saved.tipOptions = self.cropOptions, self.tipOptions
+    saved.cropOptions, saved.tipOptions, saved.modOptions = self.cropOptions, self.tipOptions, self.modOptions
     self:fitTabs(frame)
     return true
 end
@@ -384,7 +399,8 @@ function FHSettingsPage:bindDifficulty()
             if FHSettings.PRESETS[index] ~= nil then
                 if isMix then
                     FHSettingsPage.customMix = {}
-                    for name in pairs(FHSettings.PRESETS[index].values) do
+                    -- the last level sets every option a level can change
+                    for name in pairs(FHSettings.PRESETS[#FHSettings.PRESETS].values) do
                         FHSettingsPage.customMix[name] = FHSettings.getIndex(name)
                     end
                 end
@@ -419,13 +435,21 @@ end
 -- (FHTips), not in the savegame.
 FHSettingsPage.PLAYER_ROWS = {"tips", "tipsFrequency", "alertStyle", "hudStyle", "autoLayer", "tipsReset"}
 
--- Sections after the game settings: crops of the map (admin) and the choices
--- of the player (every player for himself, never locked).
+-- Sections after the game settings: cooperation with the active mods, crops of
+-- the map (admin) and the choices of the player (every player for himself, never locked).
 function FHSettingsPage:fillDynamic(layout)
     local templates = self.templates
-    self.dynamic, self.cropOptions, self.tipOptions = {}, {}, {}
+    self.dynamic, self.cropOptions, self.tipOptions, self.modOptions = {}, {}, {}, {}
     local crops = FHThreats.listMapCrops()
-    self.cropKey = cropKey(crops)
+    self.cropKey = dynamicKey(crops)
+    local mods = listMods()
+    if #mods > 0 then
+        addHeader(templates.header, layout, "fh_settings_section_mods", self.dynamic)
+        for _, name in ipairs(mods) do
+            self.modOptions[name] = addRow(templates.row, layout, FHUtil.text("fh_setting_" .. name), FHUtil.text("fh_setting_" .. name .. "_desc"),
+                "fieldHealth_" .. name, self.dynamic)
+        end
+    end
     if #crops > 0 then
         addHeader(templates.header, layout, "fh_settings_section_crops", self.dynamic)
         for _, crop in ipairs(crops) do
@@ -449,6 +473,13 @@ end
 function FHSettingsPage:bindDynamic()
     for name, option in pairs(self.cropOptions or {}) do
         bind(option, FHSettings.CROP_PREFIX .. name)
+    end
+    for name, option in pairs(self.modOptions or {}) do
+        if name == "miniMapPlus" then
+            onChange(option, function(state) FHTips:setMiniMapPlus(state == 1) end)
+        else
+            bind(option, name)
+        end
     end
     local tips = self.tipOptions or {}
     if tips.tips ~= nil then
@@ -528,7 +559,7 @@ function FHSettingsPage:refresh()
     self.editable = editable
     self:refreshDifficulty(editable)
     for _, setting in ipairs(FHSettings.OPTIONS) do
-        local option = self.options[setting.name]
+        local option = self.options[setting.name] or (self.modOptions or {})[setting.name]
         if option ~= nil then
             option:setTexts(FHSettings.getLabels(setting))
             option:setState(FHSettings.getIndex(setting.name))
@@ -544,6 +575,11 @@ function FHSettingsPage:refresh()
         if option.setDisabled ~= nil then
             option:setDisabled(not editable)
         end
+    end
+    local miniMapPlus = (self.modOptions or {}).miniMapPlus
+    if miniMapPlus ~= nil then
+        miniMapPlus:setTexts(onOff)
+        miniMapPlus:setState(FHTips:isMiniMapPlusOn() and 1 or 2)
     end
     local tips = self.tipOptions or {}
     if tips.tips ~= nil then

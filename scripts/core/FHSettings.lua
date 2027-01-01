@@ -32,7 +32,9 @@ FHSettings.OPTIONS = {
     {name = "careInfluence", section = "chances", values = {0, 0.5, 1, 1.5}, format = {"fh_set_none", "fh_set_low", "fh_set_normal", "fh_set_high"}, default = 3},
     {name = "weatherInfluence", section = "chances", values = {0, 0.5, 1, 1.5}, format = {"fh_set_none", "fh_set_low", "fh_set_normal", "fh_set_high"}, default = 3},
     {name = "stubbleRisk", section = "chances", values = {1, 0}, format = ON_OFF, default = 1},
-    {name = "precisionFarming", section = "chances", values = {1, 0}, format = ON_OFF, default = 1},
+    -- cooperation with other mods: shown only while the mod is active
+    {name = "precisionFarming", section = "mods", values = {1, 0}, format = ON_OFF, default = 1},
+    {name = "waterSoil", section = "mods", values = {1, 0}, format = ON_OFF, default = 1},
     {name = "progression", section = "development", values = {1.0, 0.5, 0.25}, format = {"fh_set_slow", "fh_set_normalPace", "fh_set_fast"}, default = 2},
     {name = "spread", section = "development", values = {0.5, 1, 2}, format = {"fh_set_small", "fh_set_medium", "fh_set_large"}, default = 2},
     {name = "patchSize", section = "development", values = {0.6, 1, 1.5}, format = {"fh_set_patchSmall", "fh_set_patchNormal", "fh_set_patchLarge"}, default = 2},
@@ -61,7 +63,9 @@ FHSettings.OPTIONS = {
 }
 
 -- Levels of difficulty: each sets these options at once, all others stay as
--- they are. The normal level has the defaults.
+-- they are. The casual levels set the same eight and the normal one has the
+-- defaults; the strict ones set more: how well the field is farmed and when it
+-- is sprayed decides there. Brutal also hides the risk from the field box.
 FHSettings.PRESET_NAME = "difficulty"
 FHSettings.PRESETS = {
     {text = "fh_set_diffEasy", values = {gracePeriod = 1, diseaseChance = 0.05, pestChance = 0.05, progression = 1.0, spread = 0.5,
@@ -69,10 +73,19 @@ FHSettings.PRESETS = {
     {text = "fh_set_diffNormal", values = {gracePeriod = 0, diseaseChance = 0.15, pestChance = 0.10, progression = 0.5, spread = 1,
         neighbourSpread = 1, damage = 3, protectionThreshold = 0.90}},
     {text = "fh_set_diffHard", values = {gracePeriod = 0, diseaseChance = 0.30, pestChance = 0.25, progression = 0.25, spread = 2,
-        neighbourSpread = 2, damage = 6, protectionThreshold = 0.95}}
+        neighbourSpread = 2, damage = 6, protectionThreshold = 0.95}},
+    {text = "fh_set_diffRealistic", strict = true, values = {gracePeriod = 0, diseaseChance = 0.20, pestChance = 0.15, progression = 0.5, spread = 1,
+        neighbourSpread = 1, damage = 3, protectionThreshold = 0.90,
+        fodderCrops = 1, farmLimit = 0, careInfluence = 1.5, weatherInfluence = 1.5, stubbleRisk = 1, patchSize = 1,
+        protectionDuration = 2, preSowingSpray = 0, stageProtection = 5, oneSpray = 0, fieldInfoRisk = 1}},
+    {text = "fh_set_diffBrutal", strict = true, values = {gracePeriod = 0, diseaseChance = 0.50, pestChance = 0.40, progression = 0.25, spread = 2,
+        neighbourSpread = 2, damage = 6, protectionThreshold = 0.95,
+        fodderCrops = 1, farmLimit = 0, careInfluence = 1.5, weatherInfluence = 1.5, stubbleRisk = 1, patchSize = 1.5,
+        protectionDuration = 1, preSowingSpray = 0, stageProtection = 0, oneSpray = 0, fieldInfoRisk = 0}}
 }
 
 -- Parts of the settings tab, in this order (header text fh_settings_section_<name>).
+-- The section "mods" depends on the active mods (FHSettingsPage:fillDynamic).
 FHSettings.SECTIONS = {"general", "chances", "development", "spraying", "prices", "display"}
 
 local optionByName = {}
@@ -85,6 +98,9 @@ FHSettings.selected = {}
 -- fits every map; a savegame without it keeps every crop on.
 FHSettings.cropsOff = {}
 FHSettings.CROP_PREFIX = "crop:"
+-- Indices of the options only strict levels set, from before such a level was
+-- chosen; known until the game is left.
+local beforeStrict = nil
 -- Called after any change (spray rates, shop prices); set by FHProducts.
 FHSettings.listeners = {}
 
@@ -133,6 +149,7 @@ function FHSettings.reset()
         FHSettings.selected[option.name] = option.default
     end
     FHSettings.cropsOff = {}
+    beforeStrict = nil
     notify()
 end
 
@@ -167,7 +184,50 @@ function FHSettings.getPreset()
     return nil
 end
 
+-- The strict level whose own options are still set, also when the player
+-- changed some of them since; nil when most of them differ.
+local function findStrict()
+    local best, bestShare = nil, 0.5
+    for _, preset in ipairs(FHSettings.PRESETS) do
+        if preset.strict then
+            local same, count = 0, 0
+            for name, value in pairs(preset.values) do
+                local option = optionByName[name]
+                -- an option at its default says nothing about the level
+                if FHSettings.PRESETS[1].values[name] == nil and value ~= option.values[option.default] then
+                    count = count + 1
+                    same = same + (FHSettings.get(name) == value and 1 or 0)
+                end
+            end
+            if same / count > bestShare then
+                best, bestShare = preset, same / count
+            end
+        end
+    end
+    return best
+end
+
+-- A casual level after a strict one: what the strict level set goes back to
+-- what it was (or to the default); what the player changed since stays.
+local function leaveStrict(strict)
+    for name, value in pairs(strict.values) do
+        if FHSettings.PRESETS[1].values[name] == nil and FHSettings.get(name) == value then
+            FHSettings.selected[name] = beforeStrict ~= nil and beforeStrict[name] or optionByName[name].default
+        end
+    end
+    beforeStrict = nil
+end
+
 local function applyPreset(preset)
+    local strict = findStrict()
+    if not preset.strict and strict ~= nil then
+        leaveStrict(strict)
+    elseif preset.strict and strict == nil then
+        beforeStrict = {}
+        for name in pairs(preset.values) do
+            beforeStrict[name] = FHSettings.getIndex(name)
+        end
+    end
     for name, value in pairs(preset.values) do
         for i, candidate in ipairs(optionByName[name].values) do
             if candidate == value then
